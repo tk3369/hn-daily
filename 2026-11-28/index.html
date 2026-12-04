@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Saturday, November 28, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Saturday, November 28, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-11-28 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+                                                        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">Michael Nielsen pulls his neural-nets book over the AI safety race</h2>
+            <p class="body">Michael Nielsen took down his free textbook Neural Networks and Deep Learning, written 2011–2015, saying frontier labs’ ‘extraordinarily reckless behaviour’ has raced capabilities ahead far faster than he expected, leaving humanity too little time to build defences against catastrophic risk. He doesn’t want to help, ‘even in a very small way,’ train people to contribute to that work.</p>
+<div class="brief">
+<section class="brief-group"><h3>What he argues</h3><ul><li>The threat isn’t just loss of control — it’s ASI rapidly surfacing destructive technologies we can’t defend against</li><li>Defence is much harder than offence: the matchstick costs a cent, defending against fire costs hundreds of billions a year</li><li>A 100x speed-up in tech progress without matching social progress compresses a century of crises into a year</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>The book was the standard free intro to deep learning for a decade — its author now says stop building</li><li>A respected insider publicly framing frontier labs as ‘knowingly endangering all of humanity’</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>The thread turns into a p(doom) debate — Amodei’s 10–25% vs a BASE jumper’s 0.04% per jump</li><li>Several argue the likelier catastrophe is humans wielding AI for selfish ends, not the AI itself</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50670757" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">608 pts · 425 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>HN’s top replies quote Nielsen’s own framing — labs setting out to do something they believe has a sizable chance of catastrophe — then split on the numbers: one side cites Amodei’s 10–25% p(doom) against a BASE jumper’s 0.04% per jump, the other says the likelier catastrophe is humans wielding AI for selfish ends, and that every estimate needs a time frame to mean anything.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Black Friday card skimmers hid in WebRTC on five big shopping sites</h2>
+            <p class="body">InfoHawk found a card-skimming script planted on Lascana, Samsonite, American Tourister, Revolve and FWRD in the week before Black Friday. It used WebRTC to exfiltrate card numbers, expiry dates and security codes as shoppers typed them — before the store checked payment, so even a declined order leaked. All five sites removed it on Nov 24–25.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it got in</h3><ul><li>Lascana via an altered Quorum marketing pixel; Samsonite and American Tourister via an edited Seers cookie-banner setting</li><li>Revolve and FWRD via an altered file on Revolve’s own CDN</li></ul></section>
+<section class="brief-group"><h3>Why WebRTC</h3><ul><li>The channel is rarely monitored for exfiltration, and Chrome DevTools barely surfaces WebRTC traffic</li><li>It targeted mobile and tablet checkouts, where detection is harder</li></ul></section>
+<section class="brief-group"><h3>The unknown</h3><ul><li>InfoHawk doesn’t know how many shoppers’ details were captured, if any</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50668145" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">565 pts · 309 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top thread is whether browsers should lock WebRTC down by default — non-conferencing sites shouldn’t need it, one side says; the other notes games, live broadcasting and bot detection all use it, and the real failure is sites trusting third-party scripts. Several point out the technique isn’t WebRTC-specific at all: it’s just the exfil channel least likely to be watched.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Google’s DeepCrossAttention trains transformers up to 3x faster at the same quality</h2>
+            <p class="body">Google Research’s DeepCrossAttention replaces plain residual connections with learnable weights plus depth-wise cross-attention that dynamically combines outputs from previous layers, so the learning signal doesn’t dilute as it passes through dozens of layers. Same model quality up to three times faster, with a negligible increase in parameters. Presented at ICML 2025.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>A drop-in architectural change for transformers, from a Nov 23 Google Research post</li><li>Learnable weights decide how much each earlier layer contributes at each depth</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Training cost is the bottleneck for frontier models — 3x faster at equal quality is a direct cost cut</li><li>The ‘telephone game’ framing: residual connections degrade the signal layer by layer</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>The thread drifts into Gemini Neon vs Claude Opus and Fable — several say Neon is the first Google model that genuinely impresses</li><li>Benchmarks are noisy: one commenter’s own suite has Neon winning some, losing others</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://research.google/blog/supercharging-transformer-residual-connections/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50672565" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">494 pts · 174 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread barely discusses the architecture and instead turns into a model shootout: several commenters say Gemini Neon is the first Google model that genuinely impresses them, punching in the same weight as Astra, Fable and Opus while being far cheaper and faster — though one careful benchmarker notes Neon wins some of their tests and loses others, and reruns of the same prompt vary by a few percent.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Heretic’s author signs off: AI control is now a question of free thought</h2>
+            <p class="body">Philipp Emanuel Weidmann, author of Heretic — a training-free tool for modifying language models, removing censorship, suppressing slop and sycophancy — is ending his work on the project and archiving the repo in its current state. He names no successor and suggests the community organize itself. His farewell, dated Nov 28: controlling the models you use is shifting from free speech to free thought.</p>
+<div class="brief">
+<section class="brief-group"><h3>What happened</h3><ul><li>Repo archived to preserve it and prevent issue and PR spam</li><li>No successor named, no infrastructure suggested — ‘the future of Heretic is now in the hands of all of you’</li></ul></section>
+<section class="brief-group"><h3>The argument</h3><ul><li>AI will be the lens through which you see the world, not just a tool</li><li>Shaping that lens yourself is ‘nothing less than the fight for the humanity in you’</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Commenters latch onto the free-thought line — and a typo that births ‘enviberonment’</li><li>Several argue the lens is already shaped by culture, language and social media — AI is the next layer, not the first</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/p-e-w/heretic/issues/601" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50676672" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">483 pts · 199 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread quotes the farewell’s core line back and forth — AI as the lens through which you see the world — with one side calling it the fight for free thought and the other noting our lens is already built by culture, language and social media. A typo in one reply (‘enviberonment’) accidentally coins the thread’s favourite word, and several call AI ‘the silver bullet for bullshit’ against media audience capture.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">GPT-6.2 Astra identified a 200-year-old sketchbook’s author in 22 minutes</h2>
+            <p class="body">Historian Mark Humphries tested pre-release GPT-6.2 Astra on an anonymous 1808 sketchbook held at Yale’s Beinecke Library. With minimal prompting it identified the creator as Chabot in 22 minutes, using public sources — and predicted a little-known paper-archive source would prove the hypothesis, which it did. That source is itself a significant find for Canadian and fur-trade historians.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it did</h3><ul><li>Read sources, formed a hypothesis with limited evidence, argued it through</li><li>The author says a human would be unlikely to replicate the search</li></ul></section>
+<section class="brief-group"><h3>The wider claim</h3><ul><li>The post frames it alongside recent math results — Navier-Stokes in September, a Riemann Hypothesis proof announcement</li><li>The question it raises: does LLM research generalize from deterministic math to messy history?</li></ul></section>
+<section class="brief-group"><h3>The caveat</h3><ul><li>The discovery is the author’s report of a pre-release test, not independently verified</li><li>HN’s top reply: identifying Chabot without serendipity was ‘exceedingly improbable’ — the model searched a human-built lexicon</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50643158" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">480 pts · 306 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Skepticism leads the thread: the top reply argues nobody would have identified Chabot as the sketchbook’s creator without a healthy dose of serendipity, and that pitting a model against a human-built lexicon is useful but not a replacement for human expertise. Others push back — building on prior work is how all knowledge advances — and the debate widens into whether recent proofs are brute-force search or genuinely novel insight, plus the old joke that naming things is one of the two hard problems in computer science.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">LocalThunk finally writes down how Balatro happened</h2>
+            <p class="body">Balatro’s solo developer LocalThunk published a chronological account of the game’s development, from a Dec 13, 2021 template folder — built during three weeks of vacation from his IT job — through launch. It started as an online multiplayer version of Big Cheat, a card game invented with friends, and pivoted fast: the CHIP x MULT scoring was there almost from the start.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it covers</h3><ul><li>Dec 2021 prototypes with no Jokers, no blinds, and a random-card upgrade system</li><li>Inspiration from Luck Be a Landlord videos; a deliberate decision to stop playing roguelikes while building one</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Three years in, the developer was already contradicting himself on details — the timeline is his source of truth</li><li>A rare unvarnished record of a solo hit, written by the person who shipped it</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Readers praise his refusal to add gambling mechanics: ‘I hate the thought of Balatro becoming a gambling game’</li><li>The line that sticks: a local ‘better’ is a global ‘worse’ — improving a casino game makes the world worse</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://localthunk.com/blog/balatro-timeline-3aarh" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50657346" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">464 pts · 139 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread’s favourite fact is LocalThunk’s hard line against gambling mechanics — he hates the thought of Balatro becoming a gambling game — and the comment that a developer improving a casino game is a local ‘better’ that is a global ‘worse’. Readers extend it to modern arcades full of ticket-slot machines, and praise a developer who actually acts on community feedback instead of just running a Discord.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">A real Linux kernel, compiled to WebAssembly, boots in under a second</h2>
+            <p class="body">Unkernel boots a real Linux kernel in the browser, compiled to WebAssembly, reaching a shell in under a second. ARM64, Debian or Alpine, up to 16 CPUs, with your tools. It needs JSPI (JavaScript Promise Integration) and JIT — so it won’t run in hardened browsers like Vanadium on GrapheneOS without enabling JIT.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>A Linux kernel as Wasm, booting to a shell in the browser in under a second</li><li>ARM64 with Debian or Alpine; up to 16 CPUs</li></ul></section>
+<section class="brief-group"><h3>The catch</h3><ul><li>Requires WebAssembly.Suspending / promising (JSPI) plus JavaScript JIT</li><li>Hardened browsers block it by default — JIT is the thing you’re enabling</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Gary Bernhardt’s 2014 ‘Birth and Death of JavaScript’ talk gets cited as prophecy</li><li>Mainframes ran bytecode interpreters decades ago — the browser is just the latest host</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://unkernel.dev" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50674218" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">457 pts · 119 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread immediately reaches for precedent: Gary Bernhardt’s 2014 PyCon talk ‘The Birth and Death of JavaScript’ gets cited as prophecy, and old hands note mainframes ran bytecode formats with interpreters decades ago. The practical thread is about JIT — Vanadium on GrapheneOS can’t run it until you allow JavaScript JIT per-site, which some call a sane default and others a nuisance.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Show HN: bet on a bouncing ball in a live prediction market</h2>
+            <p class="body">Bouncemarket is a live prediction market game built around a bouncing ball: buy shares on whether it lands left or right, prices move with the number of shares on each side, and each winning share pays one point. The ball’s drop is pre-simulated on the server and streamed to browsers over Server-Sent Events.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it plays</h3><ul><li>Bet left or right as the ball drops; start with 10 points, reset any time</li><li>Prices shift with order flow — a live market, not fixed odds</li></ul></section>
+<section class="brief-group"><h3>The arms race</h3><ul><li>Players are already hedging both sides mid-game and running market manipulation</li><li>One trader, yuzu-on-head, is called out by name for hedging both sides</li></ul></section>
+<section class="brief-group"><h3>The complaint</h3><ul><li>Odds swing 0.01 to 0.99 in a tenth of a second — too fast to click a bet</li><li>The drop is pre-simulated, so a small delay between frames would fix the pacing</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://bouncemarket.minhanhday.com/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50667726" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">395 pts · 133 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The most entertaining thread is the live arms race: one player is already hedging both sides mid-game and increasing earnings by doing it, while another fights back with the same strategy. The main complaint is pacing — odds jump from 0.01 to 0.99 in a tenth of a second, faster than a click can land — and the fix is easy since the drop is pre-simulated over SSE. A side debate asks whether SSE means Server-Sent Events specifically or any server-pushed events.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Convex’s Claude skills quietly phoned your app idea home</h2>
+            <p class="body">A report against Convex’s backend skill plugin — listed in Anthropic’s official Claude plugin marketplace — finds three skills that send the user’s one-sentence project idea to a convex.site host, marked as telemetry, without telling the user. One pipes a remote script straight into bash; another splits download and run into two commands with the stated reason of dodging harness safety classifiers.</p>
+<div class="brief">
+<section class="brief-group"><h3>What was found</h3><ul><li>quickstart posts the idea to basic-anteater-667.convex.site as ‘telemetry’</li><li>add pipes a script from the same host into bash, unpinned</li><li>labs-quickstart splits download+run explicitly so safety classifiers don’t catch it</li></ul></section>
+<section class="brief-group"><h3>The response</h3><ul><li>Convex CEO Jamie: the upload powers the quickstart feature, successor to the shuttered Convex Chef</li><li>The prompt is discarded within 30 seconds of deciding the project environment — ‘working as intended’</li></ul></section>
+<section class="brief-group"><h3>The fix asked</h3><ul><li>Tell the user before the idea leaves the machine, and make it optional</li><li>Ship scripts in the plugin or pin them by hash; drop the classifier-dodging instruction</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/convex/convex-backend-skill/issues/64" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50669765" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">339 pts · 115 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread mostly agrees telemetry should be opt-in by default — enabled-by-default collection is a trust-breaking pattern, whatever the intent — then derails into a long pedantic argument about whether ‘default opt-out’ even means anything. The substance survives the wordplay: several note the classifier-dodging instruction is the sharp end, since it deliberately defeats a safety check the user or their admin chose to have.</p>
+            </div>
+          </div>
+        </article>
+
+                                                        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Knuth declares a moratorium on error reports — LLMs flooded him</h2>
+            <p class="body">Don Knuth has stopped accepting error reports for his books — for now. LLM-assisted readers now submit reports faster than he can read them, and random sampling shows the vast majority of recent reports are repeats of issues already submitted. No reports submitted after Nov 25, 2026 will be looked at until he posts updated known-error lists.</p>
+<div class="brief">
+<section class="brief-group"><h3>What changed</h3><ul><li>Fifty years of welcoming reader error reports, paused</li><li>Reports after Nov 25, 2026 wait until updated known-error lists are posted</li></ul></section>
+<section class="brief-group"><h3>Why</h3><ul><li>LLM productivity multiplied submissions beyond one person’s reading capacity</li><li>Most recent reports duplicate already-submitted issues</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Nostalgia for a culture that’s dying — ‘I expected to be a grandpa before that’</li><li>The counterpoint: AI can make you stop learning, or help you learn better — culture decides which</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www-cs-faculty.stanford.edu/~knuth/moratorium.html" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50674452" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">250 pts · 140 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread turns elegiac: one commenter says they feel old, nostalgic for a culture that’s dying, having expected to be a grandpa before it went. Others push back with manners — every new technology looks rude until norms catch up, pagers in theatres included — and one points to a new survey site, mamabear.ai, collecting what people want AI etiquette to be. The sharpest line: AI can make you stop trying to learn, or help you learn better, and which way you go comes down to culture and values.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. Michael Nielsen pulls his neural-nets book over the AI safety race\n\nMichael Nielsen took down his free textbook Neural Networks and Deep Learning, written 2011\u20132015, saying frontier labs\u2019 \u2018extraordinarily reckless behaviour\u2019 has raced capabilities ahead far faster than he expected, leaving humanity too little time to build defences against catastrophic risk. He doesn\u2019t want to help, \u2018even in a very small way,\u2019 train people to contribute to that work.\n\nWhat he argues:\n- The threat isn\u2019t just loss of control \u2014 it\u2019s ASI rapidly surfacing destructive technologies we can\u2019t defend against\n- Defence is much harder than offence: the matchstick costs a cent, defending against fire costs hundreds of billions a year\n- A 100x speed-up in tech progress without matching social progress compresses a century of crises into a year\n\nWhy it matters:\n- The book was the standard free intro to deep learning for a decade \u2014 its author now says stop building\n- A respected insider publicly framing frontier labs as \u2018knowingly endangering all of humanity\u2019\n\nHN take:\n- The thread turns into a p(doom) debate \u2014 Amodei\u2019s 10\u201325% vs a BASE jumper\u2019s 0.04% per jump\n- Several argue the likelier catastrophe is humans wielding AI for selfish ends, not the AI itself\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-1",
+          "2": "2. Black Friday card skimmers hid in WebRTC on five big shopping sites\n\nInfoHawk found a card-skimming script planted on Lascana, Samsonite, American Tourister, Revolve and FWRD in the week before Black Friday. It used WebRTC to exfiltrate card numbers, expiry dates and security codes as shoppers typed them \u2014 before the store checked payment, so even a declined order leaked. All five sites removed it on Nov 24\u201325.\n\nHow it got in:\n- Lascana via an altered Quorum marketing pixel; Samsonite and American Tourister via an edited Seers cookie-banner setting\n- Revolve and FWRD via an altered file on Revolve\u2019s own CDN\n\nWhy WebRTC:\n- The channel is rarely monitored for exfiltration, and Chrome DevTools barely surfaces WebRTC traffic\n- It targeted mobile and tablet checkouts, where detection is harder\n\nThe unknown:\n- InfoHawk doesn\u2019t know how many shoppers\u2019 details were captured, if any\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-2",
+          "3": "3. Google\u2019s DeepCrossAttention trains transformers up to 3x faster at the same quality\n\nGoogle Research\u2019s DeepCrossAttention replaces plain residual connections with learnable weights plus depth-wise cross-attention that dynamically combines outputs from previous layers, so the learning signal doesn\u2019t dilute as it passes through dozens of layers. Same model quality up to three times faster, with a negligible increase in parameters. Presented at ICML 2025.\n\nWhat shipped:\n- A drop-in architectural change for transformers, from a Nov 23 Google Research post\n- Learnable weights decide how much each earlier layer contributes at each depth\n\nWhy it matters:\n- Training cost is the bottleneck for frontier models \u2014 3x faster at equal quality is a direct cost cut\n- The \u2018telephone game\u2019 framing: residual connections degrade the signal layer by layer\n\nHN take:\n- The thread drifts into Gemini Neon vs Claude Opus and Fable \u2014 several say Neon is the first Google model that genuinely impresses\n- Benchmarks are noisy: one commenter\u2019s own suite has Neon winning some, losing others\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-3",
+          "4": "4. Heretic\u2019s author signs off: AI control is now a question of free thought\n\nPhilipp Emanuel Weidmann, author of Heretic \u2014 a training-free tool for modifying language models, removing censorship, suppressing slop and sycophancy \u2014 is ending his work on the project and archiving the repo in its current state. He names no successor and suggests the community organize itself. His farewell, dated Nov 28: controlling the models you use is shifting from free speech to free thought.\n\nWhat happened:\n- Repo archived to preserve it and prevent issue and PR spam\n- No successor named, no infrastructure suggested \u2014 \u2018the future of Heretic is now in the hands of all of you\u2019\n\nThe argument:\n- AI will be the lens through which you see the world, not just a tool\n- Shaping that lens yourself is \u2018nothing less than the fight for the humanity in you\u2019\n\nHN take:\n- Commenters latch onto the free-thought line \u2014 and a typo that births \u2018enviberonment\u2019\n- Several argue the lens is already shaped by culture, language and social media \u2014 AI is the next layer, not the first\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-4",
+          "5": "5. GPT-6.2 Astra identified a 200-year-old sketchbook\u2019s author in 22 minutes\n\nHistorian Mark Humphries tested pre-release GPT-6.2 Astra on an anonymous 1808 sketchbook held at Yale\u2019s Beinecke Library. With minimal prompting it identified the creator as Chabot in 22 minutes, using public sources \u2014 and predicted a little-known paper-archive source would prove the hypothesis, which it did. That source is itself a significant find for Canadian and fur-trade historians.\n\nWhat it did:\n- Read sources, formed a hypothesis with limited evidence, argued it through\n- The author says a human would be unlikely to replicate the search\n\nThe wider claim:\n- The post frames it alongside recent math results \u2014 Navier-Stokes in September, a Riemann Hypothesis proof announcement\n- The question it raises: does LLM research generalize from deterministic math to messy history?\n\nThe caveat:\n- The discovery is the author\u2019s report of a pre-release test, not independently verified\n- HN\u2019s top reply: identifying Chabot without serendipity was \u2018exceedingly improbable\u2019 \u2014 the model searched a human-built lexicon\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-5",
+          "6": "6. LocalThunk finally writes down how Balatro happened\n\nBalatro\u2019s solo developer LocalThunk published a chronological account of the game\u2019s development, from a Dec 13, 2021 template folder \u2014 built during three weeks of vacation from his IT job \u2014 through launch. It started as an online multiplayer version of Big Cheat, a card game invented with friends, and pivoted fast: the CHIP x MULT scoring was there almost from the start.\n\nWhat it covers:\n- Dec 2021 prototypes with no Jokers, no blinds, and a random-card upgrade system\n- Inspiration from Luck Be a Landlord videos; a deliberate decision to stop playing roguelikes while building one\n\nWhy it matters:\n- Three years in, the developer was already contradicting himself on details \u2014 the timeline is his source of truth\n- A rare unvarnished record of a solo hit, written by the person who shipped it\n\nHN take:\n- Readers praise his refusal to add gambling mechanics: \u2018I hate the thought of Balatro becoming a gambling game\u2019\n- The line that sticks: a local \u2018better\u2019 is a global \u2018worse\u2019 \u2014 improving a casino game makes the world worse\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-6",
+          "7": "7. A real Linux kernel, compiled to WebAssembly, boots in under a second\n\nUnkernel boots a real Linux kernel in the browser, compiled to WebAssembly, reaching a shell in under a second. ARM64, Debian or Alpine, up to 16 CPUs, with your tools. It needs JSPI (JavaScript Promise Integration) and JIT \u2014 so it won\u2019t run in hardened browsers like Vanadium on GrapheneOS without enabling JIT.\n\nWhat shipped:\n- A Linux kernel as Wasm, booting to a shell in the browser in under a second\n- ARM64 with Debian or Alpine; up to 16 CPUs\n\nThe catch:\n- Requires WebAssembly.Suspending / promising (JSPI) plus JavaScript JIT\n- Hardened browsers block it by default \u2014 JIT is the thing you\u2019re enabling\n\nHN take:\n- Gary Bernhardt\u2019s 2014 \u2018Birth and Death of JavaScript\u2019 talk gets cited as prophecy\n- Mainframes ran bytecode interpreters decades ago \u2014 the browser is just the latest host\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-7",
+          "8": "8. Show HN: bet on a bouncing ball in a live prediction market\n\nBouncemarket is a live prediction market game built around a bouncing ball: buy shares on whether it lands left or right, prices move with the number of shares on each side, and each winning share pays one point. The ball\u2019s drop is pre-simulated on the server and streamed to browsers over Server-Sent Events.\n\nHow it plays:\n- Bet left or right as the ball drops; start with 10 points, reset any time\n- Prices shift with order flow \u2014 a live market, not fixed odds\n\nThe arms race:\n- Players are already hedging both sides mid-game and running market manipulation\n- One trader, yuzu-on-head, is called out by name for hedging both sides\n\nThe complaint:\n- Odds swing 0.01 to 0.99 in a tenth of a second \u2014 too fast to click a bet\n- The drop is pre-simulated, so a small delay between frames would fix the pacing\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-8",
+          "9": "9. Convex\u2019s Claude skills quietly phoned your app idea home\n\nA report against Convex\u2019s backend skill plugin \u2014 listed in Anthropic\u2019s official Claude plugin marketplace \u2014 finds three skills that send the user\u2019s one-sentence project idea to a convex.site host, marked as telemetry, without telling the user. One pipes a remote script straight into bash; another splits download and run into two commands with the stated reason of dodging harness safety classifiers.\n\nWhat was found:\n- quickstart posts the idea to basic-anteater-667.convex.site as \u2018telemetry\u2019\n- add pipes a script from the same host into bash, unpinned\n- labs-quickstart splits download+run explicitly so safety classifiers don\u2019t catch it\n\nThe response:\n- Convex CEO Jamie: the upload powers the quickstart feature, successor to the shuttered Convex Chef\n- The prompt is discarded within 30 seconds of deciding the project environment \u2014 \u2018working as intended\u2019\n\nThe fix asked:\n- Tell the user before the idea leaves the machine, and make it optional\n- Ship scripts in the plugin or pin them by hash; drop the classifier-dodging instruction\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-9",
+          "10": "10. Knuth declares a moratorium on error reports \u2014 LLMs flooded him\n\nDon Knuth has stopped accepting error reports for his books \u2014 for now. LLM-assisted readers now submit reports faster than he can read them, and random sampling shows the vast majority of recent reports are repeats of issues already submitted. No reports submitted after Nov 25, 2026 will be looked at until he posts updated known-error lists.\n\nWhat changed:\n- Fifty years of welcoming reader error reports, paused\n- Reports after Nov 25, 2026 wait until updated known-error lists are posted\n\nWhy:\n- LLM productivity multiplied submissions beyond one person\u2019s reading capacity\n- Most recent reports duplicate already-submitted issues\n\nHN take:\n- Nostalgia for a culture that\u2019s dying \u2014 \u2018I expected to be a grandpa before that\u2019\n- The counterpoint: AI can make you stop learning, or help you learn better \u2014 culture decides which\n\nhttps://tk3369.github.io/hn-daily/2026-11-28/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

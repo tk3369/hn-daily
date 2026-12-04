@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Tuesday, December 1, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Tuesday, December 1, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-01 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+                                                                                <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">CIRG&#x27;s verdict on Anthropic&#x27;s lattice-crypto findings: serious, not catastrophic</h2>
+            <p class="body">Anthropic shared lattice-cryptography results with cryptographers on November 16; the Cryptography Incident Review Group published its initial assessment on November 30. The headline claim is a quantum, quasi-polynomial-time algorithm for some module-lattice problems, including versions of Ring- and Module-LWE — the math behind NIST&#x27;s ML-KEM and ML-DSA standards. The reassurance: no improvement in classical attacks, no improvement against unstructured lattices, and the attack needs a quantum computer that does not exist yet.</p>
+<div class="brief">
+<section class="brief-group"><h3>What Anthropic found</h3><ul><li>Quantum quasi-polynomial algorithm for certain module-lattice problems</li><li>Touches some versions of Ring- and Module-LWE, basis of ML-KEM/ML-DSA</li><li>Other findings strengthen the case for unstructured-lattice crypto</li></ul></section>
+<section class="brief-group"><h3>What CIRG says</h3><ul><li>No improvement in classical attacks on any mainstream lattice system</li><li>No improvement in quantum attacks on unstructured lattices</li><li>Welcomes frontier-lab crypto research with responsible disclosure</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>The standards being adopted are the ones under scrutiny — migration still matters</li><li>Harvest-now-decrypt-later means today&#x27;s traffic is tomorrow&#x27;s risk</li><li>Unstructured lattices look like the safer long-term bet, at an efficiency cost</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://cirg.org/statements/1/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50707834" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">736 pts · 382 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top comment does the framing work: this is a ‘galactic algorithm for quantum computers’ that breaks a hypothetical, much bigger version of some preferred PQC algorithms — as far as breaks go, it could have been much worse. The thread&#x27;s practical consensus is to assume all internet traffic is susceptible to harvest-now-decrypt-later, whether via quantum progress, a future AI discovery, or a current one kept quiet. The good news, repeatedly noted: no cryptographically relevant quantum computer exists, optimized versions of the attack still could not run today, and unaffected PQC algorithms remain available.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Best Buy is putting 4K Blu-rays back on store shelves</h2>
+            <p class="body">Three years after taking movie discs off store shelves, Best Buy is selling 4K Ultra HD Blu-rays again, starting with Christopher Nolan&#x27;s The Odyssey. CEO Jason Bonfig confirmed the move on the November 24 earnings call, crediting ‘growing collector interest in physical media’ — alongside new immersive music shops in 14 stores this month.</p>
+<div class="brief">
+<section class="brief-group"><h3>What changed</h3><ul><li>4K UHD new-release movies back in most Best Buy stores</li><li>Launch title is Nolan&#x27;s The Odyssey, not a one-off, per the report</li><li>Immersive music shops opened in 14 stores this month</li></ul></section>
+<section class="brief-group"><h3>Why now</h3><ul><li>Collector demand for physical media is growing, per the CEO</li><li>Discs sidestep streaming&#x27;s bitrate squeeze entirely</li><li>A 4K disc holds far more data than any 4K stream delivers</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Streaming ‘4K’ is often a low-bitrate compromise, say commenters</li><li>Netflix&#x27;s VMAF work is cited as proof they know exactly what they ship</li><li>Sony Picture Core is the streaming exception — true 4K at ~115 Mbps</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50707866" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">550 pts · 398 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is mostly a streaming-quality grievance session with receipts: one commenter rewatched The Matrix Reloaded&#x27;s highway chase on a ‘4K’ Prime stream and found the bitrate so low it was ‘disrespectful to my eyes, to the OLED TV, to the Wachowski siblings’. The debate splits between cost-cutting and deliberate choice — Netflix&#x27;s encoding is technically excellent, commenters say, but targets a low quality level on purpose, since most customers do not notice and appreciate lower data use. The pragmatic ask: a ‘True 4K’ toggle with upfront buffering, for those willing to wait three minutes for the real thing.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">CrowdGPT wants to train a frontier model on your gaming PC</h2>
+            <p class="body">CrowdGPT is a community-driven AI lab building what it calls the world&#x27;s first $0, datacenterless, 100% open AI: one shared model trained on consumer GPUs people already own. A desktop app or headless client runs on Windows, Linux or macOS with CUDA, ROCm, MPS, XPU or CPU support, and the model belongs to everyone who helped build it.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>Distributed training across idle consumer GPUs, no new datacenters</li><li>Desktop app shows live predictions, loss history and training stats</li><li>Open model, open source, with a public roadmap and leaderboard</li></ul></section>
+<section class="brief-group"><h3>The pitch</h3><ul><li>Millions of gaming PCs sit idle while datacenters get built</li><li>Contributors can stop any time; the trained model is shared</li><li>GPU waste heat doubles as home heating in winter, say fans</li></ul></section>
+<section class="brief-group"><h3>The pushback</h3><ul><li>Datacenter hardware is far more efficient per unit of training, says the top reply</li><li>Home training could use hundreds of times more energy for the same work</li><li>The ‘more ecological’ claim hurts credibility, even if the project is worthwhile</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.crowdgpt.net/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50705136" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">538 pts · 204 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top comment is a correction, not a dismissal: drop the ‘more ecological’ claim, because datacenter-level optimization is impossible at home and the same training effort would take hundreds of times more energy and CO2 on consumer GPUs — the project is still worthwhile, just not for that reason. The counter-argument is the heating byproduct: 100% of a GPU&#x27;s energy becomes heat, so in winter, when the room needs heating anyway, the compute is effectively free. The thread&#x27;s honest middle: it works as a heating offset in cold months, and falls apart as an efficiency claim the rest of the year.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Hetzner launches an EU-hosted inference API</h2>
+            <p class="body">Hetzner has launched an AI Inference API hosted in the EU, serving open-weight models through an OpenAI-compatible API. The pitch is straightforward: a trusted European host, EU-only infrastructure, and transparent pricing — aimed at European companies that want inference without routing through US clouds or opaque aggregators.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Open-weight models behind an OpenAI-compatible inference API</li><li>Hosted in the EU, from a provider with a long credibility record</li><li>Usage-billed, no GPU server rental required</li></ul></section>
+<section class="brief-group"><h3>Why HN cares</h3><ul><li>EU companies want a reliable EU-only inference partner</li><li>OpenRouter users cite mixed-reputation providers behind the aggregator</li><li>Hetzner&#x27;s hosting reputation transfers directly to the new service</li></ul></section>
+<section class="brief-group"><h3>The gaps</h3><ul><li>Commenters want DeepSeek and Kimi models added — a switch trigger for some</li><li>European rivals exist: Privatemode, Infomaniak, Exoscale, Scaleway</li><li>Quality and pricing debates follow each alternative closely</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.hetzner.com/ai/inference-api/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50712416" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">353 pts · 126 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The welcome is warm but conditional: several commenters say they would switch immediately if Hetzner hosted DeepSeek and Kimi models, K3.1 and DeepSeek&#x27;s flash variants by name. The thread doubles as a survey of European inference options, with each rival getting a verdict — Infomaniak&#x27;s quality called rubbish, Exoscale requiring a full GPU server rental, Scaleway missing GLM 5.3 Flash and caching at higher prices. The liveliest exchange is over Privatemode: one commenter calls its audit claims sketchy for not naming auditors, and the founder shows up to say large audit firms bar clients from advertising the results.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Plug in a USB stick, get root on Linux — CVE-2026-98232</h2>
+            <p class="body">A malicious USB device can make the Linux kernel run a command of its choice as root — no login, no mount, no click. CVE-2026-98232 is a stack out-of-bounds bug in the Linux SCSI core, reached while the kernel automatically scans a newly connected USB storage device. Linux 6.5 and later is affected; fixes are in 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3. The researchers demonstrated root command execution on a stock Debian kernel with KASLR enabled.</p>
+<div class="brief">
+<section class="brief-group"><h3>The bug</h3><ul><li>Stack out-of-bounds in scsi_cdl_enable(), during USB device scan</li><li>Reads up to 64 bytes of kernel stack, overwrites one stack byte</li><li>Turned into root command execution over a real USB port</li></ul></section>
+<section class="brief-group"><h3>The impact</h3><ul><li>Works even locked, or booted with nobody logged in</li><li>Needs only brief physical access to a USB port</li><li>Defeats a LUKS + TPM + Secure Boot setup that trusts the login screen</li></ul></section>
+<section class="brief-group"><h3>The fix</h3><ul><li>Update the kernel — fixes shipped in five stable branches</li><li>Can&#x27;t yet? Stop usb-storage and uas from loading on untrusted ports</li><li>No remote vector: physical access is the whole attack</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://usb2shell.com/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50706614" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">327 pts · 142 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is calmer than the headline: this is a proper SCSI-driver exploit, not a rubber-duck HID trick, but it needs physical access, and the standard advice is just to update your kernel. The sharpest point is about the security model it breaks — a laptop with LUKS full-disk encryption unlocked by TPM that boots to a login screen is relying on that screen, and a USB dongle bypasses it. The jokes land anyway: the obligatory xkcd 538 reference, a ceiling-rope scenario, and the observation that the organizations that should worry most are still running floppy disks.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Bob&#x27;s Company: he fired 13 of 16 engineers and kept the vibe coder</h2>
+            <p class="body">Armin Ronacher&#x27;s parable of a small software business: Bob, a former engineer, built a niche company selling software to car enthusiasts over 27 years, employing 16 engineers he never paid well but never fired. In the last nine months he got obsessed with Claude and Codex, decided revenue per employee was poor, and fired all but three engineers. The skeleton crew now spends its days reviewing PRs sent by Bob and his agent — while the business slowly fails and his marriage ends.</p>
+<div class="brief">
+<section class="brief-group"><h3>The story</h3><ul><li>27-year-old niche software company, 16 engineers, stable but modest</li><li>Bob vibe-codes on the side for nine months, then fires 13 people</li><li>Three survivors now review PRs from Bob and his agent</li></ul></section>
+<section class="brief-group"><h3>Why it lands</h3><ul><li>Readers recognize the pattern from their own workplaces</li><li>Senior engineers shifted to support tickets while prompt-users take the work</li><li>Careful, slower design work reads as intolerable delay in 2026</li></ul></section>
+<section class="brief-group"><h3>The debate</h3><ul><li>‘12 months from now, that&#x27;ll probably be the right trade-off’ — one reply</li><li>Counter: give devs LLM subscriptions instead of replacing them</li><li>‘Not everything is about growth’ vs ‘he&#x27;s failing, not shrinking’</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://lucumr.pocoo.org/2026/11/28/bob/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50712373" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">322 pts · 169 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is full of people who have lived some version of this: one left a company partly because the best engineers spent their time cleaning up messes made by someone senior, another watched senior engineers shifted to support tickets in favour of workers with no engineering experience who are ‘willing to risk everything on prompts’. The counterfactual gets the most careful thought — if Bob had not fired anyone, would his prospects be better, and what would you do in his place? Answers range from ‘give the devs LLM subscriptions and let them build adjacent products’ to ‘work till I retired and serve customers well; not everything is about growth’ — met by the reminder that this business is failing, not merely shrinking.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Writing a paper is no longer a signal</h2>
+            <p class="body">Daniel Lemire has reviewed CS papers for about 10 years and sits on two top-conference program committees this year. From ~30 submissions read in 2026: typos and grammar mistakes have nearly vanished — LLMs are clearly editing, probably writing — but a large number of submissions have become essentially incomprehensible, using terms without defining them. A paper on a CV no longer signals what it used to.</p>
+<div class="brief">
+<section class="brief-group"><h3>What changed</h3><ul><li>Grammar is now flawless; substance is often unreadable</li><li>New terminology introduced 80% through, never defined</li><li>Polished surface, wrong or hollow underneath</li></ul></section>
+<section class="brief-group"><h3>The scale problem</h3><ul><li>These flaws existed before LLMs — now they take zero effort</li><li>Volume, not novelty, is what broke the signal</li><li>Reviewers&#x27; scores are lower and reviews longer this year</li></ul></section>
+<section class="brief-group"><h3>The tell</h3><ul><li>LLM writing ticks are highly correlated with low quality</li><li>Only one ticked paper earned an accept from this reviewer</li><li>Best use: LLM as grader and sanity-checker, not ghostwriter</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50706635" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">316 pts · 256 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Reviewers in the thread agree, and add their own diagnostics: the people whose papers pass tend to use LLMs as graders or pre-reviewers rather than ghostwriters, while blind generation biases your brain toward the model&#x27;s output — you stop writing from scratch and start accepting its framing. The force-multiplier framing wins the most agreement: AI lets the already-capable save time and produce incrementally better work, and lets the incapable produce something that fools a non-expert but collapses under scrutiny. One sober note: even the best frontier models don&#x27;t generate new ideas, even trivial extensions — the ideation still has to be done by a human.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Advent of Puzzles: an advent calendar with 25 logic puzzles</h2>
+            <p class="body">A new advent calendar with 25 logic puzzles, one per day through December 25. Day 1 is a connect-the-dots puzzle: link matching dots without letting lines cross. It is a small, free, daily brain-teaser in the Advent of Code spirit — without the code.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>25 logic puzzles, one revealed per day in December</li><li>Day 1: connect matching dots, no crossing lines</li><li>Free, browser-based, no account needed</li></ul></section>
+<section class="brief-group"><h3>Day 1</h3><ul><li>‘Connect every pair’ confused players — graph sense vs pairwise sense</li><li>Level 2 disambiguates it by auto-completing on two pairs</li><li>Commenters call it fun once the rule clicks</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Comparisons to Perl Advent and Advent of Chess calendars</li><li>Instructions debated, not the puzzle itself</li><li>‘Communicating badly then acting smug is not cleverness’ — xkcd 169 cited</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://adventofpuzzles.io/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50708657" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">302 pts · 72 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is mostly a good-natured argument about wording: ‘connect every pair’ reads to non-graph people as every dot directly connected to every other dot, when the puzzle wants graph-style transitive connections — a distinction level 2 settles by auto-completing as soon as any two pairs connect. Nobody is accusing the authors of deliberate confusion; the consensus is that resolving the ambiguity is not part of the puzzle, and the xkcd about communicating badly then acting smug gets its obligatory citation. Underneath the nitpick: people liked it and are looking forward to the next 24 days.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">The paper behind the lattice scare: quasi-polynomial quantum algorithms</h2>
+            <p class="body">Anthropic&#x27;s formal-math repo now hosts the paper at the centre of the week&#x27;s crypto debate: ‘Galactic quasi-polynomial quantum algorithms for integral and module lattices’ — a 283-page formally verified proof. It is the source document behind both the CIRG assessment and yesterday&#x27;s HN thread, and the word ‘galactic’ is doing honest work: the algorithm&#x27;s constants make it impractical even for the quantum computers it assumes.</p>
+<div class="brief">
+<section class="brief-group"><h3>What the paper is</h3><ul><li>Quasi-polynomial quantum algorithms for integral and module lattices</li><li>283-page proof, formalized and checked in Lean</li><li>Published in Anthropic&#x27;s open formal-math repository</li></ul></section>
+<section class="brief-group"><h3>Why ‘galactic’</h3><ul><li>Theoretical breakthrough, impractical constants — not a working break</li><li>Targets a hypothetical, much bigger version of PQC algorithms</li><li>Needs a cryptographically relevant quantum computer to matter</li></ul></section>
+<section class="brief-group"><h3>The bigger story</h3><ul><li>LLMs plus formal verification are upending research mathematics</li><li>Lean libraries and human effort did the heavy lifting, say commenters</li><li>No model one-shots a proof — it iterates with Lean and humans</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50707904" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">291 pts · 154 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread keeps coming back to Karpathy&#x27;s 2015 ‘Unreasonable Effectiveness of RNNs’, where a model could output LaTeX that ‘almost compiles’ — now the same lineage outputs a 283-page novel proof of a significant quantum-algorithms result. The credit question splits the thread: one side says credit the human effort in Lean and its libraries, without which ‘we will probably be nowhere close’; the other notes that LLMs are nothing without thousands of years of human endeavour, and that the commons should not be privatized by a thin layer of natural-language search. The technical correction that sticks: LLMs do not output pure proof — they iterate a huge number of times using Lean as the checker.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Redheads need more anesthesia — blame the MC1R gene (2024)</h2>
+            <p class="body">A 2024 Cleveland Clinic explainer, back on the front page: people with naturally red hair need more anesthetic drugs to get the same effect. The cause is a mutation in the MC1R gene, which affects pain sensitivity — red hair is, per the clinic, ‘the only physical characteristic that indicates how much anesthetic a person needs’.</p>
+<div class="brief">
+<section class="brief-group"><h3>The link</h3><ul><li>MC1R mutation behind red hair also raises pain sensitivity</li><li>Redheads need more anesthetic, including dental novocaine</li><li>Experts have suspected the connection for years</li></ul></section>
+<section class="brief-group"><h3>What it means</h3><ul><li>Anesthesiologists adjust doses for red-haired patients</li><li>Asking for extra novocaine at the dentist is not in your head</li><li>Genetics, not pain tolerance, drives the difference</li></ul></section>
+<section class="brief-group"><h3>The thread</h3><ul><li>Anecdotes of waking up mid-procedure and needing more</li><li>Anesthesia vs sleep: the ‘spliced film’ feeling, time simply gone</li><li>One redheaded anesthesiologist, met in a Mountain View pub, started it all</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://health.clevelandclinic.org/why-do-redheads-need-more-anesthesia" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50709211" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">251 pts · 140 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread drifts from the gene into the phenomenology of going under: anesthesia feels nothing like sleep, commenters say — more like someone cut a chunk out of the film and spliced it back together, time simply gone, occasionally doubting the surgery even started. The opening anecdote sets the tone: a Thanksgiving evening at a Mountain View pub in the early 2000s, a redheaded anesthesiologist next door explaining exactly this. And the practical note that recurs: if you are a redhead, tell your anesthesiologist — your body really does remember the pain, and the dose really is different.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. CIRG's verdict on Anthropic's lattice-crypto findings: serious, not catastrophic\n\nAnthropic shared lattice-cryptography results with cryptographers on November 16; the Cryptography Incident Review Group published its initial assessment on November 30. The headline claim is a quantum, quasi-polynomial-time algorithm for some module-lattice problems, including versions of Ring- and Module-LWE \u2014 the math behind NIST's ML-KEM and ML-DSA standards. The reassurance: no improvement in classical attacks, no improvement against unstructured lattices, and the attack needs a quantum computer that does not exist yet.\n\nWhat Anthropic found:\n- Quantum quasi-polynomial algorithm for certain module-lattice problems\n- Touches some versions of Ring- and Module-LWE, basis of ML-KEM/ML-DSA\n- Other findings strengthen the case for unstructured-lattice crypto\n\nWhat CIRG says:\n- No improvement in classical attacks on any mainstream lattice system\n- No improvement in quantum attacks on unstructured lattices\n- Welcomes frontier-lab crypto research with responsible disclosure\n\nWhy it matters:\n- The standards being adopted are the ones under scrutiny \u2014 migration still matters\n- Harvest-now-decrypt-later means today's traffic is tomorrow's risk\n- Unstructured lattices look like the safer long-term bet, at an efficiency cost\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-1",
+          "2": "2. Best Buy is putting 4K Blu-rays back on store shelves\n\nThree years after taking movie discs off store shelves, Best Buy is selling 4K Ultra HD Blu-rays again, starting with Christopher Nolan's The Odyssey. CEO Jason Bonfig confirmed the move on the November 24 earnings call, crediting \u2018growing collector interest in physical media\u2019 \u2014 alongside new immersive music shops in 14 stores this month.\n\nWhat changed:\n- 4K UHD new-release movies back in most Best Buy stores\n- Launch title is Nolan's The Odyssey, not a one-off, per the report\n- Immersive music shops opened in 14 stores this month\n\nWhy now:\n- Collector demand for physical media is growing, per the CEO\n- Discs sidestep streaming's bitrate squeeze entirely\n- A 4K disc holds far more data than any 4K stream delivers\n\nHN take:\n- Streaming \u20184K\u2019 is often a low-bitrate compromise, say commenters\n- Netflix's VMAF work is cited as proof they know exactly what they ship\n- Sony Picture Core is the streaming exception \u2014 true 4K at ~115 Mbps\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-2",
+          "3": "3. CrowdGPT wants to train a frontier model on your gaming PC\n\nCrowdGPT is a community-driven AI lab building what it calls the world's first $0, datacenterless, 100% open AI: one shared model trained on consumer GPUs people already own. A desktop app or headless client runs on Windows, Linux or macOS with CUDA, ROCm, MPS, XPU or CPU support, and the model belongs to everyone who helped build it.\n\nWhat it is:\n- Distributed training across idle consumer GPUs, no new datacenters\n- Desktop app shows live predictions, loss history and training stats\n- Open model, open source, with a public roadmap and leaderboard\n\nThe pitch:\n- Millions of gaming PCs sit idle while datacenters get built\n- Contributors can stop any time; the trained model is shared\n- GPU waste heat doubles as home heating in winter, say fans\n\nThe pushback:\n- Datacenter hardware is far more efficient per unit of training, says the top reply\n- Home training could use hundreds of times more energy for the same work\n- The \u2018more ecological\u2019 claim hurts credibility, even if the project is worthwhile\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-3",
+          "4": "4. Hetzner launches an EU-hosted inference API\n\nHetzner has launched an AI Inference API hosted in the EU, serving open-weight models through an OpenAI-compatible API. The pitch is straightforward: a trusted European host, EU-only infrastructure, and transparent pricing \u2014 aimed at European companies that want inference without routing through US clouds or opaque aggregators.\n\nWhat shipped:\n- Open-weight models behind an OpenAI-compatible inference API\n- Hosted in the EU, from a provider with a long credibility record\n- Usage-billed, no GPU server rental required\n\nWhy HN cares:\n- EU companies want a reliable EU-only inference partner\n- OpenRouter users cite mixed-reputation providers behind the aggregator\n- Hetzner's hosting reputation transfers directly to the new service\n\nThe gaps:\n- Commenters want DeepSeek and Kimi models added \u2014 a switch trigger for some\n- European rivals exist: Privatemode, Infomaniak, Exoscale, Scaleway\n- Quality and pricing debates follow each alternative closely\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-4",
+          "5": "5. Plug in a USB stick, get root on Linux \u2014 CVE-2026-98232\n\nA malicious USB device can make the Linux kernel run a command of its choice as root \u2014 no login, no mount, no click. CVE-2026-98232 is a stack out-of-bounds bug in the Linux SCSI core, reached while the kernel automatically scans a newly connected USB storage device. Linux 6.5 and later is affected; fixes are in 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3. The researchers demonstrated root command execution on a stock Debian kernel with KASLR enabled.\n\nThe bug:\n- Stack out-of-bounds in scsi_cdl_enable(), during USB device scan\n- Reads up to 64 bytes of kernel stack, overwrites one stack byte\n- Turned into root command execution over a real USB port\n\nThe impact:\n- Works even locked, or booted with nobody logged in\n- Needs only brief physical access to a USB port\n- Defeats a LUKS + TPM + Secure Boot setup that trusts the login screen\n\nThe fix:\n- Update the kernel \u2014 fixes shipped in five stable branches\n- Can't yet? Stop usb-storage and uas from loading on untrusted ports\n- No remote vector: physical access is the whole attack\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-5",
+          "6": "6. Bob's Company: he fired 13 of 16 engineers and kept the vibe coder\n\nArmin Ronacher's parable of a small software business: Bob, a former engineer, built a niche company selling software to car enthusiasts over 27 years, employing 16 engineers he never paid well but never fired. In the last nine months he got obsessed with Claude and Codex, decided revenue per employee was poor, and fired all but three engineers. The skeleton crew now spends its days reviewing PRs sent by Bob and his agent \u2014 while the business slowly fails and his marriage ends.\n\nThe story:\n- 27-year-old niche software company, 16 engineers, stable but modest\n- Bob vibe-codes on the side for nine months, then fires 13 people\n- Three survivors now review PRs from Bob and his agent\n\nWhy it lands:\n- Readers recognize the pattern from their own workplaces\n- Senior engineers shifted to support tickets while prompt-users take the work\n- Careful, slower design work reads as intolerable delay in 2026\n\nThe debate:\n- \u201812 months from now, that'll probably be the right trade-off\u2019 \u2014 one reply\n- Counter: give devs LLM subscriptions instead of replacing them\n- \u2018Not everything is about growth\u2019 vs \u2018he's failing, not shrinking\u2019\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-6",
+          "7": "7. Writing a paper is no longer a signal\n\nDaniel Lemire has reviewed CS papers for about 10 years and sits on two top-conference program committees this year. From ~30 submissions read in 2026: typos and grammar mistakes have nearly vanished \u2014 LLMs are clearly editing, probably writing \u2014 but a large number of submissions have become essentially incomprehensible, using terms without defining them. A paper on a CV no longer signals what it used to.\n\nWhat changed:\n- Grammar is now flawless; substance is often unreadable\n- New terminology introduced 80% through, never defined\n- Polished surface, wrong or hollow underneath\n\nThe scale problem:\n- These flaws existed before LLMs \u2014 now they take zero effort\n- Volume, not novelty, is what broke the signal\n- Reviewers' scores are lower and reviews longer this year\n\nThe tell:\n- LLM writing ticks are highly correlated with low quality\n- Only one ticked paper earned an accept from this reviewer\n- Best use: LLM as grader and sanity-checker, not ghostwriter\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-7",
+          "8": "8. Advent of Puzzles: an advent calendar with 25 logic puzzles\n\nA new advent calendar with 25 logic puzzles, one per day through December 25. Day 1 is a connect-the-dots puzzle: link matching dots without letting lines cross. It is a small, free, daily brain-teaser in the Advent of Code spirit \u2014 without the code.\n\nWhat it is:\n- 25 logic puzzles, one revealed per day in December\n- Day 1: connect matching dots, no crossing lines\n- Free, browser-based, no account needed\n\nDay 1:\n- \u2018Connect every pair\u2019 confused players \u2014 graph sense vs pairwise sense\n- Level 2 disambiguates it by auto-completing on two pairs\n- Commenters call it fun once the rule clicks\n\nHN take:\n- Comparisons to Perl Advent and Advent of Chess calendars\n- Instructions debated, not the puzzle itself\n- \u2018Communicating badly then acting smug is not cleverness\u2019 \u2014 xkcd 169 cited\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-8",
+          "9": "9. The paper behind the lattice scare: quasi-polynomial quantum algorithms\n\nAnthropic's formal-math repo now hosts the paper at the centre of the week's crypto debate: \u2018Galactic quasi-polynomial quantum algorithms for integral and module lattices\u2019 \u2014 a 283-page formally verified proof. It is the source document behind both the CIRG assessment and yesterday's HN thread, and the word \u2018galactic\u2019 is doing honest work: the algorithm's constants make it impractical even for the quantum computers it assumes.\n\nWhat the paper is:\n- Quasi-polynomial quantum algorithms for integral and module lattices\n- 283-page proof, formalized and checked in Lean\n- Published in Anthropic's open formal-math repository\n\nWhy \u2018galactic\u2019:\n- Theoretical breakthrough, impractical constants \u2014 not a working break\n- Targets a hypothetical, much bigger version of PQC algorithms\n- Needs a cryptographically relevant quantum computer to matter\n\nThe bigger story:\n- LLMs plus formal verification are upending research mathematics\n- Lean libraries and human effort did the heavy lifting, say commenters\n- No model one-shots a proof \u2014 it iterates with Lean and humans\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-9",
+          "10": "10. Redheads need more anesthesia \u2014 blame the MC1R gene (2024)\n\nA 2024 Cleveland Clinic explainer, back on the front page: people with naturally red hair need more anesthetic drugs to get the same effect. The cause is a mutation in the MC1R gene, which affects pain sensitivity \u2014 red hair is, per the clinic, \u2018the only physical characteristic that indicates how much anesthetic a person needs\u2019.\n\nThe link:\n- MC1R mutation behind red hair also raises pain sensitivity\n- Redheads need more anesthetic, including dental novocaine\n- Experts have suspected the connection for years\n\nWhat it means:\n- Anesthesiologists adjust doses for red-haired patients\n- Asking for extra novocaine at the dentist is not in your head\n- Genetics, not pain tolerance, drives the difference\n\nThe thread:\n- Anecdotes of waking up mid-procedure and needing more\n- Anesthesia vs sleep: the \u2018spliced film\u2019 feeling, time simply gone\n- One redheaded anesthesiologist, met in a Mountain View pub, started it all\n\nhttps://tk3369.github.io/hn-daily/2026-12-01/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Friday, November 27, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Friday, November 27, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-11-27 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+                                                <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">1Password breach, day two: vaults safe, thread turns on SaaS security</h2>
+            <p class="body">An attacker got into an employee’s corporate GitHub account on Nov 19, pushed malicious code to 1Password’s backend, and downloaded account records — names, emails, account metadata — for a subset of customers. Vault contents were never accessed; 1Password says it has no access to your passwords or secret keys. Credentials that may have been exposed are being rotated.</p>
+<div class="brief">
+<section class="brief-group"><h3>What was taken</h3><ul><li>Names, email addresses, account and user IDs, creation and last-sign-in times</li><li>Public keys, SRP parameters, and tokens from emailed invite and recovery links</li><li>Source code from private repos; CI/CD accessed, infrastructure secrets rotated</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>The classic SaaS breach pattern: one compromised laptop, code pushed, deployed</li><li>The vector scales with headcount — with enough employees, one compromised laptop approaches certainty</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>PR rates are up, but is the product actually improving?</li><li>Several say the consumer product has gotten worse year over year while B2B gets the updates</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50644817" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1684 pts · 717 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>HN calls this the single most important SaaS attack vector — with enough employees, a compromised laptop approaches certainty. The thread then turns on AI-era shipping velocity: PR rates are up, but is the product actually improving? Several say 1Password’s consumer product has gotten worse year over year while B2B gets the updates; passkeys are the one recent addition that gets praised.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">AI made self-hosting fun again</h2>
+            <p class="body">Jan-Lukas Else on rediscovering self-hosting: AI coding agents work on Docker Compose configs and scripts in Git like any other codebase, so trying a new service or automating a chore no longer costs an evening of reading changelogs. The friction that killed his enthusiasm is gone — the question now is whether the thing is worth building at all.</p>
+<div class="brief">
+<section class="brief-group"><h3>What changed</h3><ul><li>Infrastructure lives in Git; agents edit Compose files, scripts, and configs</li><li>Trying a new service or automating a chore takes minutes instead of an evening</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Lower activation energy means hobbyists build things they’d never have attempted</li><li>Readers report a procedural Lode Runner clone, TV Scrabble controlled by phones, a 1996 casino-game remake</li></ul></section>
+<section class="brief-group"><h3>The catch</h3><ul><li>When implementing an idea becomes trivial, restraint matters more than ever</li><li>Doomscrolling is low-effort rest that building can’t replace — and e-readers beat both</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://janlukas.blog/posts/ai-self-hosting" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50660180" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">891 pts · 437 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is full of people who’ve been vibing everything they can think of — a seeded procedural Lode Runner clone, Scrabble on the living-room TV controlled by phones, a 1996 casino-game remake. The counterpoint: when implementing an idea becomes trivial, restraint matters more; several defend doomscrolling as low-effort rest that building can’t replace, and e-readers get recommended as the better habit.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Intel One Mono: a free font designed with low-vision developers</h2>
+            <p class="body">Intel’s One Mono is a free, open-source monospace font designed by Frere-Jones Type with a panel of low-vision and legally blind developers giving feedback at every stage. Four weights with matching italics, 200+ Latin-script languages, programming ligatures via stylistic sets. A 2023 release, resurfacing on HN.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Light, Regular, Medium, Bold with matching italics; OTF, TTF, WOFF and WOFF2</li><li>Screen-optimized hinting; ss01 programming ligatures, ss02/ss03 arrow forms</li><li>Covers 200+ languages using the Latin script</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Legibility is a fatigue and error problem, not an aesthetic one</li><li>Designed for developers who stare at text all day, with low-vision users in the loop</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>The thread mostly recommends Atkinson Hyperlegible Mono instead for low vision</li><li>Veterans shrug: ambiguous glyphs bit one commenter exactly once in forty years</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/intel/intel-one-mono" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50653667" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">552 pts · 262 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top replies pivot to Atkinson Hyperlegible Mono — several call it the most legible font they’ve used, low-vision or not, and it’s now some commenters’ daily driver. The font wars get a shrug from veterans: in forty years of coding, ambiguous glyphs bit one commenter exactly once. Ligatures and all-day comfort get defended anyway.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">The group chat where your AI talks behind your back</h2>
+            <p class="body">A one-line prompt makes ChatGPT invent a WhatsApp group chat where AI models gossip about you — Claude, Gemini, Llama and the rest, trading notes on your habits from everything they’ve quietly learned across your conversations. It’s fan fiction, but the uncanny part is how specific the gossip is: it only works because the model actually remembers.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>Paste in one prompt and the model commits to the bit: a group chat roasting you in-character as each model</li><li>Works on Claude, Gemini, or any assistant that’s been accumulating your chat history</li></ul></section>
+<section class="brief-group"><h3>Why it works</h3><ul><li>Long memory makes the jokes land — the espresso-grinder spreadsheet, the 11-way comparison, the model you abandoned</li><li>The gossip is specific because the model genuinely knows your habits</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Readers reproduced it, including a local Qwen roasting its owner on his own hardware</li><li>Some warn it’ll be misread as evidence the models are sentient and plotting</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://construct22.com/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50663595" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">475 pts · 210 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Readers love it — one reproduced the bit with Claude Opus, where the models roast a local Qwen running on the user’s own hardware. Others note the same trick works as a live multi-model chatroom in Claude artifacts. The caution: it will inevitably be misread as evidence the models are sentient and plotting, when it’s a party trick built on memory.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">YouTube Ad Punisher: beat ads by reloading the page</h2>
+            <p class="body">A Chrome extension that auto-reloads a YouTube page the moment an ad plays, capturing your playback timestamp first so YouTube seeks back to where you were. Two reloads and the ad slot is usually empty. No blocker to detect, no skip button to hunt — the trick exploits the fact that YouTube re-evaluates ad serving on each reload.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it works</h3><ul><li>Ad detected → timestamp captured → reload → auto-seek → resume</li><li>After 3 failed reloads it switches to a helper tab, then falls back to yout-ube.com</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Ad blockers get detected by YouTube’s anti-adblock system; this sidesteps detection entirely</li><li>Uses YouTube’s own reload behavior against it — no filter lists to maintain</li></ul></section>
+<section class="brief-group"><h3>The risk</h3><ul><li>HN’s top replies warn about extension trust: a popular extension can be sold or change hands</li><li>Store ‘Recommended’ badges are automated checks, not a manual audit of every update</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/antonpictures/youtube-punisher" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50657530" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">470 pts · 551 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top question is whether it’s needed at all — uBlock Origin on Firefox users say they haven’t seen a forced ad in years, plus SponsorBlock for in-video plugs. The bigger thread is extension trust: maintainers of popular extensions get buyout offers, and ‘Recommended’ badges are automated checks, not manual review. Several suggest pointing an LLM at the source to audit it yourself.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Company Culture = Slack Emoji ÷ √Headcount</h2>
+            <p class="body">Liam Galvin proposes a cheaper culture metric than engagement surveys: count custom Slack emoji per headcount, adjusted for how many people actually upload them. A healthy score with broad participation means the culture has a gene pool; a high score from one backend engineer means it dies when they leave.</p>
+<div class="brief">
+<section class="brief-group"><h3>The formula</h3><ul><li>Emoji Coefficient = custom emoji ÷ √headcount</li><li>Participation Rate = % of users who uploaded at least one emoji; below 20%, the culture is carried by a handful of people</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Surveys get HR-sanitized into slide decks; emoji are unfiltered evidence of inside jokes and shared history</li><li>No participation required, no budget, no offsite where HR asks which animal you are</li></ul></section>
+<section class="brief-group"><h3>The caveats</h3><ul><li>Gameable: 600 logo variants before a performance review (and visible in the Participation Rate)</li><li>A spike in :rip:, :press-f: and :linkedin: usually means a reorg is coming</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://lia.mg/posts/measuring-company-culture-with-slack-emoji/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50659640" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">462 pts · 231 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread mostly agrees the metric captures something real — random non-work channels and shared jokes are where culture actually lives, and remote workers especially need to show up there. The dissent: heavy chatters are either the highest performers or the worst look in the company, depending on who you ask; and gossip belongs nowhere near corporate text chat.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Hard drive pricing has gotten bad</h2>
+            <p class="body">Alex Kretzschmar’s annual Black Friday drive swap is off: the 20TB WD EasyStore he bought for $249.99 in Nov 2024 is $549.99 this Black Friday — $300 more for the same product. Per-terabyte cost, which fell for a decade, has reversed. Hyperscalers are buying every disk they can for AI, and manufacturers won’t add capacity.</p>
+<div class="brief">
+<section class="brief-group"><h3>The numbers</h3><ul><li>$18.00/TB in 2018 → $14.29/TB in 2021 → $27.50/TB now on the same 20TB drive</li><li>His plan: consolidate ten spinners into five 20TB drives and redo his ZFS pools</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>AI demand is soaking up spinning rust and NAND alike</li><li>The Black Friday shucking ritual is a casualty — the hassle of a pool rebuild may now be worth it</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Cartel or supply and demand? The thread splits down the middle</li><li>One side: manufacturers all keeping supply low is a cartel by definition; the other: you can’t conjure fab capacity on a gut feeling</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.ktz.me/black-friday-hard-drive-prices-are-messed-up/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50661646" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">457 pts · 398 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread splits on cartel vs. supply and demand: one side says manufacturers all choosing to keep supply low is a cartel by definition, the other says you can’t conjure fab capacity on a gut feeling and nobody sane adds HDD lines when unit shipments peaked in 2010. The data point both sides cite: per-TB prices fell for 70 years on a log scale — the tail of that curve is where the pain lives now.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Kamil Khan Mumtaz: Pakistan’s greatest architect, invisible abroad</h2>
+            <p class="body">Works in Progress profiles Kamil Khan Mumtaz, a Lahore architect widely admired at home and almost unknown abroad — a photo essay of buildings that mix Mughal craft with modern assurance. The author wonders whether Mumtaz might be the world’s best architect, overlooked because global magazines rarely do photoshoots in Lahore.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>A photo essay, mostly never seen outside Pakistan, assembled with Mumtaz’s assistant Sohaib Ahmed</li><li>Traditional architecture is alive in Lahore — Mughal craft carried forward, not preserved in aspic</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Global architecture media rarely looks at Lahore, so a major body of work stays invisible</li><li>A reminder that the canon is shaped by where photographers go, not just what’s built</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Readers who’ve been to Lahore confirm the architecture is fascinating and the people welcoming</li><li>But the tourist infrastructure barely exists — guides, information, and standardized lodging are thin</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://worksinprogress.co/issue/the-greatest-architect-youve-never-heard-of-is-in-pakistan/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50659841" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">449 pts · 113 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Westerners who’ve visited Lahore confirm the Mughal architecture is extraordinary and the people welcoming, but warn the city isn’t set up for international tourists — guides, information, and standardized lodging are thin, and evenings out need care. Others push back on the safety framing: most cities have areas to avoid at night, and the comparison depends heavily on where you’re from.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">An AMD-specific fork of llama.cpp</h2>
+            <p class="body">llama-cpp-rdna-boosts is a lean fork of llama.cpp tuned for AMD cards: the author reports token generation up from 35 to 55 tok/s and prefill from 700 to 1,300 tok/s on their hardware. It’s part of a 2026 wave of bespoke inference engines — Strata, Basalt, RustingStrata — each vibe-coded with a frontier model for one hardware target.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>A fork focused on AMD RDNA cards; 35→55 tok/s generation, 700→1,300 tok/s prefill (YMMV)</li><li>Lean by design: one hardware target, a narrow model set, no broad-compatibility burden</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Generalist engines optimize for broad compatibility; a fork can chase one GPU’s quirks and win big</li><li>Frontier models can now do the backporting work that used to kill these projects</li></ul></section>
+<section class="brief-group"><h3>The context</h3><ul><li>Old datacenter cards with fast HBM2 (MI50/Radeon VII, 32GB, ~1 TB/s) go for ~$200 used</li><li>The catch: no matrix processor means slow time-to-first-token, and you’ll build your own cooling</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://devnull.land/amd-specific-llama-cpp" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50657265" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">405 pts · 97 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is a swap meet for cheap AMD compute: early-2025 buyers found MI50s and Radeon VIIs with 32GB of HBM2 for ~$200, and ROCm nightly builds still support them. The catches are real — no matrix processor means slow time-to-first-token, and you’ll be building your own cooling and Docker images. Several say the fork’s real lesson is that AI can now do the backporting work that used to kill these projects.</p>
+            </div>
+          </div>
+        </article>
+
+                                                <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Google will make AI agents use its MCP servers — and the Gmail one can’t send email</h2>
+            <p class="body">From Feb 1, 2027, any tool ‘driven by an AI agent’ must reach Gmail, Drive, Calendar and the rest of Workspace through Google’s eight MCP servers — that’s the new clause in Google’s API terms. Read the Gmail server’s tool list and you’ll find it can search, read, draft and label. It can’t send, reply, forward, or edit a draft. Those tools exist but ‘require partner access.’</p>
+<div class="brief">
+<section class="brief-group"><h3>What changed</h3><ul><li>Google’s eight Workspace MCP servers went GA Nov 24, plus a Workspace AI Tools Addendum</li><li>From Feb 1, 2027, agent-driven tools must use the MCP servers — no disguising an agent to dodge it</li></ul></section>
+<section class="brief-group"><h3>The gap</h3><ul><li>Gmail MCP can search, read threads, create drafts and file labels</li><li>Sending, replying, forwarding and editing drafts need partner access that isn’t generally available</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>If you built an email assistant on the Gmail API, you have about two months to work out which side you’re on</li><li>The obvious workaround — agents driving a browser to send mail — is messier and more wasteful</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50653477" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">378 pts · 314 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread’s disbelief centers on Google’s own products: Gmail’s first-party AI is ‘horrible,’ yet the API route is being fenced off. Several predict agents will just drive a browser to send mail — messier and more wasteful. And the SMTP war stories are grim: one commenter got their account banned for bulk-sending volunteer emails and needed four months plus a GDPR data request to get it back.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. 1Password breach, day two: vaults safe, thread turns on SaaS security\n\nAn attacker got into an employee\u2019s corporate GitHub account on Nov 19, pushed malicious code to 1Password\u2019s backend, and downloaded account records \u2014 names, emails, account metadata \u2014 for a subset of customers. Vault contents were never accessed; 1Password says it has no access to your passwords or secret keys. Credentials that may have been exposed are being rotated.\n\nWhat was taken:\n- Names, email addresses, account and user IDs, creation and last-sign-in times\n- Public keys, SRP parameters, and tokens from emailed invite and recovery links\n- Source code from private repos; CI/CD accessed, infrastructure secrets rotated\n\nWhy it matters:\n- The classic SaaS breach pattern: one compromised laptop, code pushed, deployed\n- The vector scales with headcount \u2014 with enough employees, one compromised laptop approaches certainty\n\nHN take:\n- PR rates are up, but is the product actually improving?\n- Several say the consumer product has gotten worse year over year while B2B gets the updates\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-1",
+          "2": "2. AI made self-hosting fun again\n\nJan-Lukas Else on rediscovering self-hosting: AI coding agents work on Docker Compose configs and scripts in Git like any other codebase, so trying a new service or automating a chore no longer costs an evening of reading changelogs. The friction that killed his enthusiasm is gone \u2014 the question now is whether the thing is worth building at all.\n\nWhat changed:\n- Infrastructure lives in Git; agents edit Compose files, scripts, and configs\n- Trying a new service or automating a chore takes minutes instead of an evening\n\nWhy it matters:\n- Lower activation energy means hobbyists build things they\u2019d never have attempted\n- Readers report a procedural Lode Runner clone, TV Scrabble controlled by phones, a 1996 casino-game remake\n\nThe catch:\n- When implementing an idea becomes trivial, restraint matters more than ever\n- Doomscrolling is low-effort rest that building can\u2019t replace \u2014 and e-readers beat both\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-2",
+          "3": "3. Intel One Mono: a free font designed with low-vision developers\n\nIntel\u2019s One Mono is a free, open-source monospace font designed by Frere-Jones Type with a panel of low-vision and legally blind developers giving feedback at every stage. Four weights with matching italics, 200+ Latin-script languages, programming ligatures via stylistic sets. A 2023 release, resurfacing on HN.\n\nWhat shipped:\n- Light, Regular, Medium, Bold with matching italics; OTF, TTF, WOFF and WOFF2\n- Screen-optimized hinting; ss01 programming ligatures, ss02/ss03 arrow forms\n- Covers 200+ languages using the Latin script\n\nWhy it matters:\n- Legibility is a fatigue and error problem, not an aesthetic one\n- Designed for developers who stare at text all day, with low-vision users in the loop\n\nHN take:\n- The thread mostly recommends Atkinson Hyperlegible Mono instead for low vision\n- Veterans shrug: ambiguous glyphs bit one commenter exactly once in forty years\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-3",
+          "4": "4. The group chat where your AI talks behind your back\n\nA one-line prompt makes ChatGPT invent a WhatsApp group chat where AI models gossip about you \u2014 Claude, Gemini, Llama and the rest, trading notes on your habits from everything they\u2019ve quietly learned across your conversations. It\u2019s fan fiction, but the uncanny part is how specific the gossip is: it only works because the model actually remembers.\n\nWhat it is:\n- Paste in one prompt and the model commits to the bit: a group chat roasting you in-character as each model\n- Works on Claude, Gemini, or any assistant that\u2019s been accumulating your chat history\n\nWhy it works:\n- Long memory makes the jokes land \u2014 the espresso-grinder spreadsheet, the 11-way comparison, the model you abandoned\n- The gossip is specific because the model genuinely knows your habits\n\nHN take:\n- Readers reproduced it, including a local Qwen roasting its owner on his own hardware\n- Some warn it\u2019ll be misread as evidence the models are sentient and plotting\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-4",
+          "5": "5. YouTube Ad Punisher: beat ads by reloading the page\n\nA Chrome extension that auto-reloads a YouTube page the moment an ad plays, capturing your playback timestamp first so YouTube seeks back to where you were. Two reloads and the ad slot is usually empty. No blocker to detect, no skip button to hunt \u2014 the trick exploits the fact that YouTube re-evaluates ad serving on each reload.\n\nHow it works:\n- Ad detected \u2192 timestamp captured \u2192 reload \u2192 auto-seek \u2192 resume\n- After 3 failed reloads it switches to a helper tab, then falls back to yout-ube.com\n\nWhy it matters:\n- Ad blockers get detected by YouTube\u2019s anti-adblock system; this sidesteps detection entirely\n- Uses YouTube\u2019s own reload behavior against it \u2014 no filter lists to maintain\n\nThe risk:\n- HN\u2019s top replies warn about extension trust: a popular extension can be sold or change hands\n- Store \u2018Recommended\u2019 badges are automated checks, not a manual audit of every update\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-5",
+          "6": "6. Company Culture = Slack Emoji \u00f7 \u221aHeadcount\n\nLiam Galvin proposes a cheaper culture metric than engagement surveys: count custom Slack emoji per headcount, adjusted for how many people actually upload them. A healthy score with broad participation means the culture has a gene pool; a high score from one backend engineer means it dies when they leave.\n\nThe formula:\n- Emoji Coefficient = custom emoji \u00f7 \u221aheadcount\n- Participation Rate = % of users who uploaded at least one emoji; below 20%, the culture is carried by a handful of people\n\nWhy it matters:\n- Surveys get HR-sanitized into slide decks; emoji are unfiltered evidence of inside jokes and shared history\n- No participation required, no budget, no offsite where HR asks which animal you are\n\nThe caveats:\n- Gameable: 600 logo variants before a performance review (and visible in the Participation Rate)\n- A spike in :rip:, :press-f: and :linkedin: usually means a reorg is coming\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-6",
+          "7": "7. Hard drive pricing has gotten bad\n\nAlex Kretzschmar\u2019s annual Black Friday drive swap is off: the 20TB WD EasyStore he bought for $249.99 in Nov 2024 is $549.99 this Black Friday \u2014 $300 more for the same product. Per-terabyte cost, which fell for a decade, has reversed. Hyperscalers are buying every disk they can for AI, and manufacturers won\u2019t add capacity.\n\nThe numbers:\n- $18.00/TB in 2018 \u2192 $14.29/TB in 2021 \u2192 $27.50/TB now on the same 20TB drive\n- His plan: consolidate ten spinners into five 20TB drives and redo his ZFS pools\n\nWhy it matters:\n- AI demand is soaking up spinning rust and NAND alike\n- The Black Friday shucking ritual is a casualty \u2014 the hassle of a pool rebuild may now be worth it\n\nHN take:\n- Cartel or supply and demand? The thread splits down the middle\n- One side: manufacturers all keeping supply low is a cartel by definition; the other: you can\u2019t conjure fab capacity on a gut feeling\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-7",
+          "8": "8. Kamil Khan Mumtaz: Pakistan\u2019s greatest architect, invisible abroad\n\nWorks in Progress profiles Kamil Khan Mumtaz, a Lahore architect widely admired at home and almost unknown abroad \u2014 a photo essay of buildings that mix Mughal craft with modern assurance. The author wonders whether Mumtaz might be the world\u2019s best architect, overlooked because global magazines rarely do photoshoots in Lahore.\n\nWhat it is:\n- A photo essay, mostly never seen outside Pakistan, assembled with Mumtaz\u2019s assistant Sohaib Ahmed\n- Traditional architecture is alive in Lahore \u2014 Mughal craft carried forward, not preserved in aspic\n\nWhy it matters:\n- Global architecture media rarely looks at Lahore, so a major body of work stays invisible\n- A reminder that the canon is shaped by where photographers go, not just what\u2019s built\n\nHN take:\n- Readers who\u2019ve been to Lahore confirm the architecture is fascinating and the people welcoming\n- But the tourist infrastructure barely exists \u2014 guides, information, and standardized lodging are thin\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-8",
+          "9": "9. An AMD-specific fork of llama.cpp\n\nllama-cpp-rdna-boosts is a lean fork of llama.cpp tuned for AMD cards: the author reports token generation up from 35 to 55 tok/s and prefill from 700 to 1,300 tok/s on their hardware. It\u2019s part of a 2026 wave of bespoke inference engines \u2014 Strata, Basalt, RustingStrata \u2014 each vibe-coded with a frontier model for one hardware target.\n\nWhat shipped:\n- A fork focused on AMD RDNA cards; 35\u219255 tok/s generation, 700\u21921,300 tok/s prefill (YMMV)\n- Lean by design: one hardware target, a narrow model set, no broad-compatibility burden\n\nWhy it matters:\n- Generalist engines optimize for broad compatibility; a fork can chase one GPU\u2019s quirks and win big\n- Frontier models can now do the backporting work that used to kill these projects\n\nThe context:\n- Old datacenter cards with fast HBM2 (MI50/Radeon VII, 32GB, ~1 TB/s) go for ~$200 used\n- The catch: no matrix processor means slow time-to-first-token, and you\u2019ll build your own cooling\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-9",
+          "10": "10. Google will make AI agents use its MCP servers \u2014 and the Gmail one can\u2019t send email\n\nFrom Feb 1, 2027, any tool \u2018driven by an AI agent\u2019 must reach Gmail, Drive, Calendar and the rest of Workspace through Google\u2019s eight MCP servers \u2014 that\u2019s the new clause in Google\u2019s API terms. Read the Gmail server\u2019s tool list and you\u2019ll find it can search, read, draft and label. It can\u2019t send, reply, forward, or edit a draft. Those tools exist but \u2018require partner access.\u2019\n\nWhat changed:\n- Google\u2019s eight Workspace MCP servers went GA Nov 24, plus a Workspace AI Tools Addendum\n- From Feb 1, 2027, agent-driven tools must use the MCP servers \u2014 no disguising an agent to dodge it\n\nThe gap:\n- Gmail MCP can search, read threads, create drafts and file labels\n- Sending, replying, forwarding and editing drafts need partner access that isn\u2019t generally available\n\nWhy it matters:\n- If you built an email assistant on the Gmail API, you have about two months to work out which side you\u2019re on\n- The obvious workaround \u2014 agents driving a browser to send mail \u2014 is messier and more wasteful\n\nhttps://tk3369.github.io/hn-daily/2026-11-27/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Sunday, November 29, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Sunday, November 29, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-11-29 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+                                                                <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">Audible kills the download button for books you bought</h2>
+            <p class="body">Audible removed the website download option for purchased audiobooks, so owners can no longer grab the files for their own players. The books still play inside Audible&#x27;s apps, but the exit ramp to Audiobookshelf and other players is gone — the latest in a line of ownership-to-licence shifts that started with Kindle downloads.</p>
+<div class="brief">
+<section class="brief-group"><h3>What changed</h3><ul><li>Website download button gone for books bought with cash or credits</li><li>Books still play inside Audible&#x27;s apps — the files just can&#x27;t leave</li><li>Follows Kindle&#x27;s download removal earlier this year</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>You paid for the book, but the file was never really yours</li><li>Breaks the Audiobookshelf workflow long-time users relied on</li><li>Piracy fell when paid services were more convenient — this reverses that</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Long-timers with hundreds of books are cancelling on the spot</li><li>Libation, the open-source downloader, is the workaround being passed around</li><li>Credits expire and vanish on cancellation — the lock-in complaint</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50676723" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1405 pts · 523 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top replies are long-time subscribers — one with 367 books over 12 years — saying they&#x27;re done: the Audible app&#x27;s broken sync and books losing ‘access’ offline already pushed them to Audiobookshelf, and with no download path left there&#x27;s no reason to stay. The most-quoted line: piracy declined because paid services became more convenient — and the reverse applies too. Workarounds circulate: Libation for downloading, downpour.com for DRM-free purchases.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Sweeney: silently downgrading a model you paid for is sabotage</h2>
+            <p class="body">Epic CEO Tim Sweeney argues that quietly making a model worse — same name, same price, weaker output — is sabotage, not a product decision. The thread is really about Claude: users report the public model refusing or fumbling tasks a ‘stupider’ model solves in minutes, and suspect the frontier version is being throttled behind the scenes.</p>
+<div class="brief">
+<section class="brief-group"><h3>The claim</h3><ul><li>Same product name and price, worse capability, no disclosure</li><li>Sweeney calls it sabotage; commenters add fraud — you paid for a specific product</li><li>The specific suspicion: public Claude is deliberately weakened at AI research</li></ul></section>
+<section class="brief-group"><h3>The grey area</h3><ul><li>Hard to separate ‘bad at X’ from ‘made to be bad at X’ from ‘pretending to be good at X’</li><li>Routing, caching, harness and versioning make it nearly impossible to prove from outside</li><li>Anthropic&#x27;s money pressure feeds the suspicion</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>One user waited hours on a problem a weaker model solved in 5 minutes</li><li>Kaggle results suggest everything since January 2026 is the same repackaged model</li><li>Others note Fable&#x27;s launch already made this public knowledge</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://twitter.com/TimSweeneyEpic/status/2126682647862862063" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50678901" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">937 pts · 366 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread largely agrees with Sweeney — several call it fraud outright, with a car analogy: paying for a top-trim Camry and being handed a ten-year-old beater. The pushback is about proof: with routing, caching, harness changes and multiple model versions in the stack, nobody outside can tell a deliberate downgrade from an ordinary bad day, and Anthropic may not be able to answer accurately even if it wanted to. One Kaggle competitor says results suggest every model since January 2026 is the same one repackaged.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Gmail kills ‘Send as’ for outside addresses in January 2027</h2>
+            <p class="body">From January 2027 Gmail stops letting you send mail as a third-party address you own — the ‘Send as’ feature for non-Gmail accounts ends on web and mobile. Gmail-to-Gmail aliases and Workspace ‘Send as’ are unaffected, but anyone pairing Cloudflare Email Routing catch-alls with Gmail loses the ability to reply from their own domain.</p>
+<div class="brief">
+<section class="brief-group"><h3>What ends</h3><ul><li>‘Send as’ for third-party addresses, Jan 2027, web + mobile apps</li><li>Forwarding into Gmail still works — replies just come from @gmail.com</li><li>Google&#x27;s own support page confirms it; the blog post links it directly</li></ul></section>
+<section class="brief-group"><h3>Who it hits</h3><ul><li>Cloudflare Email Routing users with domain catch-alls</li><li>Anyone replying from a personal domain through Gmail</li><li>Tens of millions of users by some commenters&#x27; estimate</li></ul></section>
+<section class="brief-group"><h3>The exits</h3><ul><li>Send via Cloudflare Email Sending SMTP from a desktop client</li><li>Move the domain to a mailbox host, or Fastmail</li><li>Thunderbird + a real mailbox is the recurring recommendation</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50681509" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">508 pts · 275 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The announcement lands badly — one 20-year Gmail user says they&#x27;ll finally set up Thunderbird, the first non-webmail client in decades. The puzzle is timing: making software has never been cheaper and keeping users in-ecosystem never more valuable, so why push tens of millions to consider switching now? Fastmail gets the most recommendations from people who already left; others ask Google for a cheaper email-only plan instead of a second full account.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Show HN: a tiny live replica of SFO, planes and all</h2>
+            <p class="body">TinySFO is a miniature live replica of San Francisco International — planes taxi, take off and land in real time, with the AirTrain running, all in the browser. It&#x27;s the third Bay miniature in as many weeks, after a live-bus San Francisco and a pixel-art Bay Area map.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Live SFO in miniature: planes, gates, AirTrain, in the browser</li><li>Built with AI assistance, which the author doesn&#x27;t hide</li><li>Pairs with live ATC audio from liveatc.net for full immersion</li></ul></section>
+<section class="brief-group"><h3>The craft question</h3><ul><li>How live flight data and ATC audio stay in sync in the browser</li><li>One commenter spots a United 599 shown as an A380 — US carriers don&#x27;t fly them</li><li>The author is asked whether the ATC feed is live or recorded</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Without AI tooling, a project like this wouldn&#x27;t exist — no way to monetize the hours</li><li>Bay miniatures are a run: smallsf.com and isometricsf.com came first</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://tinysfo.com/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50681616" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">507 pts · 154 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is warm — ‘beautiful’, ‘really neat’ — with the AI-built question settled pragmatically: without AI this wouldn&#x27;t exist, since nobody could justify the hours on something unmonetizable. The practical questions are about the data: what powers the live positions, whether the ATC audio is live or recorded, and one sharp-eyed spot of a United flight to Dulles shown as an A380 when the real aircraft is a 787. The tip of the thread: play KSFO Ground/Tower from liveatc.net in the background.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Attention Kmart shoppers: the store PA tapes are streaming again</h2>
+            <p class="body">A site is streaming the actual music and announcements once played over Kmart store PA systems — easy-listening instrumentals, calm in-store ads, the whole 80s/90s shopping soundtrack. The tapes have circulated since about 2016 and spawned a small sampling scene, including a Boards of Canada tape.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>Kmart in-store background music tapes, streamed online</li><li>Easy-listening arrangements plus calm period ads</li><li>Tapes circulating since ~2016; a microscene samples them on Bandcamp</li></ul></section>
+<section class="brief-group"><h3>Why people like it</h3><ul><li>Arrangements are technically well-constructed, musicianship high</li><li>Calm ads vs modern radio ads — works as background while you work</li><li>No A/B-tested upsell science, just taste and empathy, say fans</li></ul></section>
+<section class="brief-group"><h3>The scene</h3><ul><li>Boards of Canada sampled them for the 2019 Societas x Tape</li><li>Similar stream exists for S.S. Kresge stores at krsgradio.com</li><li>One nitpick: the cassette wheels turn the wrong way for the tape window</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.attentionshoppers.net/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50684400" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">394 pts · 102 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Gen Z commenters love it unironically — the arrangements are well-constructed and the musicianship genuinely good, even if the melodies are cheesy; the anonymity (no arranger or conductor to credit) is part of the odd appeal. Older listeners contrast it with today&#x27;s data-science soundtracks: these tapes were governed by taste, not by which chime before a commercial gets the most attention. One commenter made an album sampling the tapes when they first surfaced; another notes Boards of Canada used them in 2019.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">PocketBase leaves GitHub for its maintainer&#x27;s own forge</h2>
+            <p class="body">PocketBase has moved off GitHub to BugStage, a minimal git forge written by the same maintainer — a side project of a side project of a side project, by its own description. The move is part of a wider self-hosting drift, but the thread&#x27;s sharpest question is what happens to the code when a self-hosted maintainer loses interest.</p>
+<div class="brief">
+<section class="brief-group"><h3>What happened</h3><ul><li>PocketBase now hosted on BugStage, the maintainer&#x27;s own forge</li><li>BugStage is deliberately narrow-scope, single-maintainer software</li><li>Maintainer says he&#x27;s archiving all his GitHub projects and moving them</li></ul></section>
+<section class="brief-group"><h3>The self-hosting wave</h3><ul><li>Gitea on a home k3s cluster is the popular route in the thread</li><li>Cloudflare Tunnels remove the port-forwarding pain</li><li>S3-only forges like gitsocial.org pitched as zero-server options</li></ul></section>
+<section class="brief-group"><h3>The risk</h3><ul><li>GitHub archiving costs nothing and the code stays up; self-hosted costs money and upkeep</li><li>Easiest option for a bored maintainer is turning the instance off</li><li>Gitea CVE-2026-60004: a four-year-old diff-patch RCE — patch past 1.27.1</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/pocketbase/pocketbase/issues/7872" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50682659" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">370 pts · 179 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread splits between enthusiasm and a durability worry nobody had raised: on GitHub a maintainer can archive and walk away for free, but a self-hosted forge costs money and patching forever, so the code&#x27;s easiest fate is disappearing when interest fades. The Gitea crowd gets a warning too — CVE-2026-60004, a four-year-old diff-patch RCE exposing private repos, fixed after 1.27.1 — and one branding question: if you&#x27;re going that far, why not git.pocketbase.io?</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">‘Enormous fear’: scientist arrested by ICE despite a clean paper trail</h2>
+            <p class="body">A scientist describes being arrested by ICE even though his immigration paperwork was in order: he had overstayed his original H-1B date but was in the 240-day window allowed while his renewal — since approved — was pending, and ICE appears to have treated a denied green card as though the renewal was denied too.</p>
+<div class="brief">
+<section class="brief-group"><h3>What happened</h3><ul><li>Arrested despite a pending, since-approved H-1B renewal</li><li>The 240-day rule lets you keep working while renewal is pending</li><li>ICE apparently misread a green-card denial as an H-1B denial</li></ul></section>
+<section class="brief-group"><h3>The reaction</h3><ul><li>Green-card holders in the thread say they left the US or fear detention</li><li>Medication access in detention is a specific fear — ‘they barely give out ibuprofen’</li><li>Software engineers are refusing US offers over the same risk, per commenters</li></ul></section>
+<section class="brief-group"><h3>The question</h3><ul><li>What does ‘scientist’ add — is the profession relevant or is the story the system?</li><li>Several say the point is the paper trail didn&#x27;t protect him</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.science.org/content/article/enormous-fear-scientist-shares-arrest-ice-despite-pristine-paper-trail" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50686093" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">325 pts · 251 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is mostly personal: a green-card holder who left the US says he wouldn&#x27;t have survived an ICE jail on his medication, and that he wants to see his wife again. Others who worked abroad ask why anyone would still choose the US given the risk. The factual anchor comes from a commenter who lays out the 240-day rule: he was allowed to work while the renewal was pending, and ICE seems to have mistaken a denied green card for a denied renewal. One reply asks what ‘scientist’ adds to the story at all.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Google Antigravity burns 4x quota on ‘custom-agent’ subagents</h2>
+            <p class="body">Using a named subagent (‘custom-agent’) through Google Antigravity&#x27;s ACP support consumes four times the quota per token — and commenters say Google calls it intentional. The thread reads less as a bug report than as a verdict on Gemini&#x27;s ecosystem: people are moving their money to Anthropic, OpenRouter and Cerebras instead.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it costs</h3><ul><li>Any named subagent — Neon, Hydrogen or other — charged 4x per token</li><li>Users blow a weekly quota in a day just trying the feature</li><li>Google reportedly says the multiplier is intentional</li></ul></section>
+<section class="brief-group"><h3>The wider pattern</h3><ul><li>HTTP 429s on system prompts Google dislikes, verified by identical-request tests</li><li>ACP support exists but is barely usable in practice, say users</li><li>One user bought a $100 Ultra sub and burned the quota immediately</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Public outrage is one of the few levers left, one commenter says</li><li>The trust issue: losing Gmail and the rest if Google dislikes something you do</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/google-antigravity/antigravity-cli/issues/1890" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50686688" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">287 pts · 129 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The cost complaint widens fast into a trust complaint: doing anything adventurous with Gemini is a no-go when your Gmail and everything else rides on Google not disliking it, and Google&#x27;s churn means a change over Christmas could leave a gaping hole with no support. Others report HTTP 429s on system prompts containing trigger words, verified with otherwise-identical requests. The one lever anyone names is public outrage.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Feynman&#x27;s ‘computer disease’, six years on</h2>
+            <p class="body">A 2020 Adafruit repost of Feynman&#x27;s ‘computer disease’ — the passage from Surely You&#x27;re Joking where a colleague, given a computer, stops doing physics and just plays with the machine: switches, even/odd branches, ever more elaborate tricks on one box. The thread splits on whether playing is the disease or the cure.</p>
+<div class="brief">
+<section class="brief-group"><h3>The anecdote</h3><ul><li>From Surely You&#x27;re Joking (written by Ralph Leighton, not Feynman)</li><li>Mr Frankel ‘began to suffer from the computer disease’</li><li>The machine is so wonderful you play with it instead of working</li></ul></section>
+<section class="brief-group"><h3>The defence of play</h3><ul><li>Playing has brought us a great many good things</li><li>Mathematicians: don&#x27;t give up pen and paper</li><li>Several call it ‘Mathematics Disease’ — the sickness the interesting tend to have</li></ul></section>
+<section class="brief-group"><h3>The other side</h3><ul><li>Feynman&#x27;s opinions now read shortsighted to some, lacking imagination and empathy</li><li>All our useful knowledge lives in a box that needs electricity</li><li>Others prefer the circumspect physicists who stayed private</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50679708" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">252 pts · 104 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread pushes back on Feynman more than it quotes him: several say they&#x27;re happy not to share the view that playing is a disease — playing built most of what we use — while others note how much of what they know depends on electricity flowing through a human-made box, and wish they were better at things anchored in reality. A useful correction leads: Feynman isn&#x27;t the author of Surely You&#x27;re Joking; Ralph Leighton wrote it. And one commenter admits their younger hero-worship has faded — many of Feynman&#x27;s opinions now look shortsighted.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Over half of WordPress sites run PHP that&#x27;s EOL by January</h2>
+            <p class="body">Over half of self-hosted WordPress sites run a PHP version that will be past official support by January — about a third are already on versions the PHP project stopped fixing, and PHP 8.2, the second most popular, joins them when its support ends December 31. The catch, per the top reply: distro maintainers backport fixes for years, so the headline number overstates the risk.</p>
+<div class="brief">
+<section class="brief-group"><h3>The numbers</h3><ul><li>Over half of sites on PHP past official support by January</li><li>About a third already on versions PHP stopped fixing</li><li>PHP 8.2 support ends Dec 31; PHP 7.4 hit EOL in 2022 when the figure was ~90%</li></ul></section>
+<section class="brief-group"><h3>The counterpoint</h3><ul><li>RHEL/Ubuntu backport security fixes for 5-10 years past upstream EOL</li><li>Rocky 8 still ships PHP 7.4 updates; paid RHEL 7 delivers PHP 5.4 until 2029</li><li>Very few sites run the official PHP release — most use distro binaries</li></ul></section>
+<section class="brief-group"><h3>Why upgrades stall</h3><ul><li>Plugin/theme compatibility is the real blocker, not the PHP bump itself</li><li>PHP 8.0/8.2 deprecations bite old code — dynamic properties, parameter order</li><li>Site owners only risk the smallest upgrade they can</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://adamgreenough.net/blog/wordpress-php-versions/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50683972" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">192 pts · 89 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top reply is the correction: the real elephant is that hosting platforms and distros maintain PHP for years after upstream stops, so a Rocky 8 box on PHP 7.4 has nothing to worry about for a couple of years. The thread agrees the headline repeats every year — and every year someone has to point out that bug fixes get backported. The harder problem is the WordPress promise itself: ‘a website totally does not need someone technical’ was a lie that&#x27;s starting to crumble, with plugin and theme compatibility blocking upgrades that the core itself would survive.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. Audible kills the download button for books you bought\n\nAudible removed the website download option for purchased audiobooks, so owners can no longer grab the files for their own players. The books still play inside Audible's apps, but the exit ramp to Audiobookshelf and other players is gone \u2014 the latest in a line of ownership-to-licence shifts that started with Kindle downloads.\n\nWhat changed:\n- Website download button gone for books bought with cash or credits\n- Books still play inside Audible's apps \u2014 the files just can't leave\n- Follows Kindle's download removal earlier this year\n\nWhy it matters:\n- You paid for the book, but the file was never really yours\n- Breaks the Audiobookshelf workflow long-time users relied on\n- Piracy fell when paid services were more convenient \u2014 this reverses that\n\nHN take:\n- Long-timers with hundreds of books are cancelling on the spot\n- Libation, the open-source downloader, is the workaround being passed around\n- Credits expire and vanish on cancellation \u2014 the lock-in complaint\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-1",
+          "2": "2. Sweeney: silently downgrading a model you paid for is sabotage\n\nEpic CEO Tim Sweeney argues that quietly making a model worse \u2014 same name, same price, weaker output \u2014 is sabotage, not a product decision. The thread is really about Claude: users report the public model refusing or fumbling tasks a \u2018stupider\u2019 model solves in minutes, and suspect the frontier version is being throttled behind the scenes.\n\nThe claim:\n- Same product name and price, worse capability, no disclosure\n- Sweeney calls it sabotage; commenters add fraud \u2014 you paid for a specific product\n- The specific suspicion: public Claude is deliberately weakened at AI research\n\nThe grey area:\n- Hard to separate \u2018bad at X\u2019 from \u2018made to be bad at X\u2019 from \u2018pretending to be good at X\u2019\n- Routing, caching, harness and versioning make it nearly impossible to prove from outside\n- Anthropic's money pressure feeds the suspicion\n\nHN take:\n- One user waited hours on a problem a weaker model solved in 5 minutes\n- Kaggle results suggest everything since January 2026 is the same repackaged model\n- Others note Fable's launch already made this public knowledge\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-2",
+          "3": "3. Gmail kills \u2018Send as\u2019 for outside addresses in January 2027\n\nFrom January 2027 Gmail stops letting you send mail as a third-party address you own \u2014 the \u2018Send as\u2019 feature for non-Gmail accounts ends on web and mobile. Gmail-to-Gmail aliases and Workspace \u2018Send as\u2019 are unaffected, but anyone pairing Cloudflare Email Routing catch-alls with Gmail loses the ability to reply from their own domain.\n\nWhat ends:\n- \u2018Send as\u2019 for third-party addresses, Jan 2027, web + mobile apps\n- Forwarding into Gmail still works \u2014 replies just come from @gmail.com\n- Google's own support page confirms it; the blog post links it directly\n\nWho it hits:\n- Cloudflare Email Routing users with domain catch-alls\n- Anyone replying from a personal domain through Gmail\n- Tens of millions of users by some commenters' estimate\n\nThe exits:\n- Send via Cloudflare Email Sending SMTP from a desktop client\n- Move the domain to a mailbox host, or Fastmail\n- Thunderbird + a real mailbox is the recurring recommendation\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-3",
+          "4": "4. Show HN: a tiny live replica of SFO, planes and all\n\nTinySFO is a miniature live replica of San Francisco International \u2014 planes taxi, take off and land in real time, with the AirTrain running, all in the browser. It's the third Bay miniature in as many weeks, after a live-bus San Francisco and a pixel-art Bay Area map.\n\nWhat shipped:\n- Live SFO in miniature: planes, gates, AirTrain, in the browser\n- Built with AI assistance, which the author doesn't hide\n- Pairs with live ATC audio from liveatc.net for full immersion\n\nThe craft question:\n- How live flight data and ATC audio stay in sync in the browser\n- One commenter spots a United 599 shown as an A380 \u2014 US carriers don't fly them\n- The author is asked whether the ATC feed is live or recorded\n\nHN take:\n- Without AI tooling, a project like this wouldn't exist \u2014 no way to monetize the hours\n- Bay miniatures are a run: smallsf.com and isometricsf.com came first\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-4",
+          "5": "5. Attention Kmart shoppers: the store PA tapes are streaming again\n\nA site is streaming the actual music and announcements once played over Kmart store PA systems \u2014 easy-listening instrumentals, calm in-store ads, the whole 80s/90s shopping soundtrack. The tapes have circulated since about 2016 and spawned a small sampling scene, including a Boards of Canada tape.\n\nWhat it is:\n- Kmart in-store background music tapes, streamed online\n- Easy-listening arrangements plus calm period ads\n- Tapes circulating since ~2016; a microscene samples them on Bandcamp\n\nWhy people like it:\n- Arrangements are technically well-constructed, musicianship high\n- Calm ads vs modern radio ads \u2014 works as background while you work\n- No A/B-tested upsell science, just taste and empathy, say fans\n\nThe scene:\n- Boards of Canada sampled them for the 2019 Societas x Tape\n- Similar stream exists for S.S. Kresge stores at krsgradio.com\n- One nitpick: the cassette wheels turn the wrong way for the tape window\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-5",
+          "6": "6. PocketBase leaves GitHub for its maintainer's own forge\n\nPocketBase has moved off GitHub to BugStage, a minimal git forge written by the same maintainer \u2014 a side project of a side project of a side project, by its own description. The move is part of a wider self-hosting drift, but the thread's sharpest question is what happens to the code when a self-hosted maintainer loses interest.\n\nWhat happened:\n- PocketBase now hosted on BugStage, the maintainer's own forge\n- BugStage is deliberately narrow-scope, single-maintainer software\n- Maintainer says he's archiving all his GitHub projects and moving them\n\nThe self-hosting wave:\n- Gitea on a home k3s cluster is the popular route in the thread\n- Cloudflare Tunnels remove the port-forwarding pain\n- S3-only forges like gitsocial.org pitched as zero-server options\n\nThe risk:\n- GitHub archiving costs nothing and the code stays up; self-hosted costs money and upkeep\n- Easiest option for a bored maintainer is turning the instance off\n- Gitea CVE-2026-60004: a four-year-old diff-patch RCE \u2014 patch past 1.27.1\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-6",
+          "7": "7. \u2018Enormous fear\u2019: scientist arrested by ICE despite a clean paper trail\n\nA scientist describes being arrested by ICE even though his immigration paperwork was in order: he had overstayed his original H-1B date but was in the 240-day window allowed while his renewal \u2014 since approved \u2014 was pending, and ICE appears to have treated a denied green card as though the renewal was denied too.\n\nWhat happened:\n- Arrested despite a pending, since-approved H-1B renewal\n- The 240-day rule lets you keep working while renewal is pending\n- ICE apparently misread a green-card denial as an H-1B denial\n\nThe reaction:\n- Green-card holders in the thread say they left the US or fear detention\n- Medication access in detention is a specific fear \u2014 \u2018they barely give out ibuprofen\u2019\n- Software engineers are refusing US offers over the same risk, per commenters\n\nThe question:\n- What does \u2018scientist\u2019 add \u2014 is the profession relevant or is the story the system?\n- Several say the point is the paper trail didn't protect him\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-7",
+          "8": "8. Google Antigravity burns 4x quota on \u2018custom-agent\u2019 subagents\n\nUsing a named subagent (\u2018custom-agent\u2019) through Google Antigravity's ACP support consumes four times the quota per token \u2014 and commenters say Google calls it intentional. The thread reads less as a bug report than as a verdict on Gemini's ecosystem: people are moving their money to Anthropic, OpenRouter and Cerebras instead.\n\nWhat it costs:\n- Any named subagent \u2014 Neon, Hydrogen or other \u2014 charged 4x per token\n- Users blow a weekly quota in a day just trying the feature\n- Google reportedly says the multiplier is intentional\n\nThe wider pattern:\n- HTTP 429s on system prompts Google dislikes, verified by identical-request tests\n- ACP support exists but is barely usable in practice, say users\n- One user bought a $100 Ultra sub and burned the quota immediately\n\nHN take:\n- Public outrage is one of the few levers left, one commenter says\n- The trust issue: losing Gmail and the rest if Google dislikes something you do\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-8",
+          "9": "9. Feynman's \u2018computer disease\u2019, six years on\n\nA 2020 Adafruit repost of Feynman's \u2018computer disease\u2019 \u2014 the passage from Surely You're Joking where a colleague, given a computer, stops doing physics and just plays with the machine: switches, even/odd branches, ever more elaborate tricks on one box. The thread splits on whether playing is the disease or the cure.\n\nThe anecdote:\n- From Surely You're Joking (written by Ralph Leighton, not Feynman)\n- Mr Frankel \u2018began to suffer from the computer disease\u2019\n- The machine is so wonderful you play with it instead of working\n\nThe defence of play:\n- Playing has brought us a great many good things\n- Mathematicians: don't give up pen and paper\n- Several call it \u2018Mathematics Disease\u2019 \u2014 the sickness the interesting tend to have\n\nThe other side:\n- Feynman's opinions now read shortsighted to some, lacking imagination and empathy\n- All our useful knowledge lives in a box that needs electricity\n- Others prefer the circumspect physicists who stayed private\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-9",
+          "10": "10. Over half of WordPress sites run PHP that's EOL by January\n\nOver half of self-hosted WordPress sites run a PHP version that will be past official support by January \u2014 about a third are already on versions the PHP project stopped fixing, and PHP 8.2, the second most popular, joins them when its support ends December 31. The catch, per the top reply: distro maintainers backport fixes for years, so the headline number overstates the risk.\n\nThe numbers:\n- Over half of sites on PHP past official support by January\n- About a third already on versions PHP stopped fixing\n- PHP 8.2 support ends Dec 31; PHP 7.4 hit EOL in 2022 when the figure was ~90%\n\nThe counterpoint:\n- RHEL/Ubuntu backport security fixes for 5-10 years past upstream EOL\n- Rocky 8 still ships PHP 7.4 updates; paid RHEL 7 delivers PHP 5.4 until 2029\n- Very few sites run the official PHP release \u2014 most use distro binaries\n\nWhy upgrades stall:\n- Plugin/theme compatibility is the real blocker, not the PHP bump itself\n- PHP 8.0/8.2 deprecations bite old code \u2014 dynamic properties, parameter order\n- Site owners only risk the smallest upgrade they can\n\nhttps://tk3369.github.io/hn-daily/2026-11-29/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

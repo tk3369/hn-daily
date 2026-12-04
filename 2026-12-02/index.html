@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Wednesday, December 2, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Wednesday, December 2, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-02 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+                                                                                <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">Amazon Ergo: a fast, cheap open-weights model — with a license catch</h2>
+            <p class="body">Amazon&#x27;s Ergo is an open-weights model built for speed and cost: $1 per million input tokens, $3 per million out, served at a claimed 400+ tokens a second on Bedrock and Trainium 3. Benchmarks look strong — but the license bars using it to disable safety measures, and HN is split on whether &#x27;open&#x27; is the right word.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Open-weights model from Amazon, served on Bedrock</li><li>$1/M input, $0.03/M cached, $3/M output tokens</li><li>Claimed 400+ output tokens/sec on Trainium 3</li></ul></section>
+<section class="brief-group"><h3>The license catch</h3><ul><li>Bars modifying weights to circumvent safety measures</li><li>Commenters: not open by any serious definition</li><li>Zero data retention and zero operator access, per Amazon</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Benchmarks beat GLM 5.3 nearly everywhere, says one reader</li><li>Vanilla MoE architecture — &#x27;a Toyota Corolla&#x27; that performs</li><li>Speed claim questioned: OpenRouter shows 61 tok/s, not 400</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50718402" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1645 pts · 645 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The license is the thread: the top comment quotes the prohibition on circumventing safety measures and says this isn&#x27;t open by any definition, generous or otherwise. The performance gets genuine praise — benchmarks beating GLM 5.3, a vanilla MoE that &#x27;must have done something great&#x27; in pre-training and RL — but the 400 tok/s claim draws skepticism, with OpenRouter showing 61 tok/s on Bedrock. The price still lands: at $1/$3 per million tokens with zero data retention, several readers call it very useful if the speed holds up.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Cryptopocalypse: the Anthropic lattice-claim, taken apart</h2>
+            <p class="body">A long explainer dissects the claim that Anthropic found a quasi-polynomial quantum algorithm for module lattices — the math under ML-KEM and ML-DSA, NIST&#x27;s post-quantum standards. The piece argues the &#x27;cryptopocalypse&#x27; framing is mostly hype: the algorithm needs a quantum computer that doesn&#x27;t exist yet.</p>
+<div class="brief">
+<section class="brief-group"><h3>The claim</h3><ul><li>Quasi-polynomial quantum algorithm for module lattices</li><li>Would touch ML-KEM (Kyber) and ML-DSA (Dilithium)</li><li>Aaronson&#x27;s remarks amplified by the Guardian as &#x27;bombshell&#x27;</li></ul></section>
+<section class="brief-group"><h3>The reality check</h3><ul><li>Needs a real quantum computer — minimal present-day risk</li><li>Even a real break would mean quiet patching, not a tweet</li><li>The piece is praised as unusually clear for non-specialists</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Skepticism that a lab would disclose a real break this way</li><li>A gag order from a three-letter agency is the alternative theory</li><li>Whether AI&#x27;s math trajectory makes a shortcut inevitable splits the thread</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.argmin.net/p/cryptopocalypse" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50716305" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">697 pts · 375 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread splits between the comms read and the crypto read. One camp says Anthropic&#x27;s communications team &#x27;nailed it&#x27; — everyone is talking about Anthropic, and you can&#x27;t buy that publicity. The other camp works the substance: a real lattice break would more likely draw a gag order and a year of quiet patching than a public leak, and the Guardian&#x27;s &#x27;bombshell&#x27; framing did most of the work. The explainer itself gets praised as well written for non-specialists; the sharpest disagreement is whether the trajectory of AI math results makes a lattice shortcut inevitable or whether that&#x27;s hype all the way down.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Ty 1.0: Astral&#x27;s fast Python type checker hits 1.0</h2>
+            <p class="body">Astral&#x27;s Ty, the Rust-based Python type checker and language server, reaches 1.0. It now passes 97% of the typing conformance suite — up from 53% in March — and users say go-to-definition is dramatically faster than Pyright. The crowded field (Pyrefly, Zuban, Pyright) is now a genuine choice, not a default.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Ty 1.0: type checker + language server, written in Rust</li><li>97% conformance-suite pass rate, up from 53% in March</li><li>Pyrefly and Zuban sit at 100%, Pyright at 96%</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Go-to-definition &#x27;amazed&#x27; one switcher — faster than ripgrep</li><li>Rust-based checkers have turned a settled market competitive</li><li>Django/SQLAlchemy still need type-friendly rewrites to benefit</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>The announcement&#x27;s unlabeled benchmark graphs draw complaints</li><li>Several are re-evaluating their checker choice this week</li><li>One holdout gave up on typing entirely: 2,000 false positives per 10k lines</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://astral.sh/blog/ty-1.0" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50717444" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">651 pts · 147 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The mood is re-evaluation: several readers who settled on Pyright months ago are running the numbers again now that Ty is at 97% conformance and Pyrefly and Zuban at 100%. The speed stories are the most concrete — one engineer says Ty&#x27;s go-to-definition beat ripgrep, where Pyright&#x27;s was often slower. The counterweight is practical: typing only pays off if the codebase cooperates, and one reader who gave up cites 2,000 false positives per 10k lines in a metaprogramming-heavy codebase. The announcement itself gets a ding for benchmark graphs that are hard to read.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Advent of Code 2026 is here — and everyone&#x27;s coding by hand again</h2>
+            <p class="body">Eric Wastl&#x27;s Advent of Code returns for 2026: a daily programming puzzle through December, free, no leaderboard pressure. This year&#x27;s thread is less about the puzzles than about the solvers — many are deliberately coding without AI for the first time in a year, and finding they&#x27;re rusty.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>Daily coding puzzles, Dec 1–25, free to play</li><li>No leaderboard stakes; solutions keep until you solve them</li><li>A yearly ritual — &#x27;another year went by&#x27; is the recurring sentiment</li></ul></section>
+<section class="brief-group"><h3>The 2026 twist</h3><ul><li>Many solvers are going AI-free on purpose this year</li><li>One solver visited Stack Overflow to look up list sorting</li><li>Others write up solutions to actually understand them</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;Try and use your brain&#x27; — at least once a year, says the top reply</li><li>Rustiness after months of AI reliance is the common confession</li><li>One security team once seeded AoC solutions with credential stealers</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://adventofcode.com/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50698717" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">622 pts · 623 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread reads like a group confession: solvers who leaned on AI for months report taking far longer than expected on day one, one admitting they had to look up how to sort a list. The top reply makes the case plainly — use your brain at least once a year, the puzzles will wait, and you might rediscover the joy of it. A few holdouts never started with AI and say it&#x27;s as fun as ever. The darkest anecdote is a security exercise that laced copied AoC solutions with credential stealers — a reminder that the daily solutions threads are a trust exercise too.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Claude&#x27;s 5-minute cache vs GPT&#x27;s 30: the cost of pausing</h2>
+            <p class="body">Anthropic&#x27;s API prompt cache expires after 5 minutes; OpenAI&#x27;s lasts 30. For coding agents that pause to compile, test, or wait for you to think, that gap is real money — the post measures it, and shows keep-alive pings (re-sending the last request with zero output tokens) cutting one Claude coding bill by 8–9% net.</p>
+<div class="brief">
+<section class="brief-group"><h3>The gap</h3><ul><li>Claude API cache: 5 minutes; GPT: 30 minutes</li><li>Compiles and test runs routinely outlast 5 minutes</li><li>Subscription Claude Code defaults to a 1-hour cache instead</li></ul></section>
+<section class="brief-group"><h3>The workaround</h3><ul><li>Keep-alive ping every ~4.5 minutes restarts the timer</li><li>Ping costs a cache read, returns no output tokens</li><li>Measured saving: 8–9% net on a Claude coding session</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Odd that API and subscription tiers differ so much</li><li>Subagents run on the 5-minute timer even on subscription plans</li><li>Old OS-scheduler trick: look busy to stay prioritized</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50717029" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">430 pts · 194 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The surprise for most readers is the tier split: subscription Claude Code defaults to a 1-hour cache for the main conversation, so the 5-minute pain is mostly an API bill — and subagents sit on the 5-minute timer even on subscriptions. The keep-alive trick gets a mixed reception: it works (8–9% net in the post&#x27;s replay), but several readers treat it as a hack that vendors will eventually counter, comparing it to the old OS trick of writing a character to the console to keep a task at interactive priority. The practical advice is to put the cache timeout in your statusline and bump it when your workflow keeps expiring it.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Micromorts: what everyday risks actually cost, in dice</h2>
+            <p class="body">A visual explainer turns Ronald Howard&#x27;s micromort — a one-in-a-million chance of dying — into loaded dice: one hour of rock climbing costs more than a whole skydive. It&#x27;s beautiful, and HN likes it, but the numbers draw fire: the anesthesia figure looks 1,000× too high, and the log scale hides the very ratios it&#x27;s meant to show.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>A micromort = a one-in-a-million chance of dying</li><li>Activities priced in dice: climbing, skydiving, anesthesia</li><li>Porcelain-smash animations carry the visual metaphor</li></ul></section>
+<section class="brief-group"><h3>The disputes</h3><ul><li>Anesthesia listed at 1,176 micromorts; readers say ~1 is right</li><li>Climbing stats come from the Austrian Alps, ice climbing included</li><li>Log scale &#x27;defeats the purpose&#x27; of comparing small risks, says one reader</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Gorgeous — readers want to know the rendering pipeline</li><li>The &#x27;costs&#x27; framing confuses independent probabilities</li><li>Gym top-roping is nothing like the Alpine numbers shown</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://hugo0.com/micromorts" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50715275" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">395 pts · 203 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The praise is for the craft — readers call it super pretty and ask how the textured models were made — but the numbers get a thorough audit. The anesthesia figure is the big one: 1,176 micromorts implies roughly a 1-in-1,000 chance of dying, against Wikipedia&#x27;s ~1 per million in the US. The climbing numbers get a similar correction: they&#x27;re drawn from the Austrian Alps including ice climbing, not the gym top-roping most readers picture. And the framing itself is contested — pricing one risk in units of another muddles how independent probabilities work, and the log scale compresses exactly the differences the piece wants you to feel.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">ATProto&#x27;s private data protocol hits public beta</h2>
+            <p class="body">ATProto&#x27;s &#x27;spaces&#x27; — private data on the protocol behind Bluesky — is now in public beta. Spaces let apps store data only chosen people can read, which is the missing piece for private group apps, private repos, and anything the public ATProto firehose couldn&#x27;t carry. The community reaction is unusually upbeat.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Spaces: private data protocol for ATProto, now in beta</li><li>Data readable only by people you choose</li><li>A visual guide to how spaces work gets singled out for praise</li></ul></section>
+<section class="brief-group"><h3>What it unlocks</h3><ul><li>Private group apps among friends, already in alpha use</li><li>Private repos on Tangled would remove a final adoption barrier</li><li>Interoperable apps sharing private data across services</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;Genuinely good tech advancement?&#x27; — even the skeptics are warm</li><li>Encryption design questioned: why not encrypted boxes + local keys?</li><li>One more step toward the fediverse getting better</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://atproto.com/blog/the-spaces-public-beta-is-now-live" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50719485" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">368 pts · 153 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is strikingly positive for a protocol announcement — one reader asks whether they&#x27;re just overly excited about protocols, another says spaces will &#x27;unlock the full potential of atproto.&#x27; People already using the alpha describe simple friend-group apps working well, and the practical wishlist is concrete: private repos on Tangled is the named prize. The pushback is architectural rather than hostile: why not store encrypted boxes and keep keys locally, Tahoe-LAFS style? But the dominant note is that the fediverse just got a capability it was missing.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">CellGemma: a model that predicts how cells respond to drugs</h2>
+            <p class="body">DeepMind&#x27;s CellGemma predicts how a cell will react to a chemical, cytokine, or genetic perturbation — the kind of question drug discovery asks thousands of times. It scores 49% against a 33% population-average baseline, beating all seven published models it was compared with. HN is impressed and skeptical in equal measure.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>Predicts cellular response to drugs, cytokines, genes, clinical inputs</li><li>49% vs 33% for predicting the average shift</li><li>No reinforcement learning — a small network, which surprises readers</li></ul></section>
+<section class="brief-group"><h3>Why it matters</h3><ul><li>Drug discovery runs on exactly this prediction, at scale</li><li>Beats all seven published comparison models on average</li><li>DeepMind &#x27;on a roll&#x27; is the thread&#x27;s shorthand</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>How can high-level token prediction work here at all?</li><li>Modelling a cell with a small network draws doubts</li><li>The tight feedback loop is the real prize, says one reader</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://deepmind.google/models/gemma/cellgemma/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50726701" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">365 pts · 83 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread&#x27;s central question is a layperson&#x27;s honest one: how can predicting tokens at such a high level possibly predict drug effectiveness? The answers converge on the comparison numbers — 49% against a 33% baseline, where none of the seven published models clears the baseline on average — which one reader calls a higher bar than it sounds. The skepticism is about scale: can a small network really model a cell? The optimists point to the pattern from math, where tight feedback loops let AI solve hard problems, and argue biology needs the same loop — a cell model that can be tested, not just admired.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Code-driven AI illustrations beat image models — for Simon Willison</h2>
+            <p class="body">Simon Willison argues code-generated illustrations — SVG and diagrams produced by Claude as code — are more useful than images from image models: they&#x27;re editable, precise, and consistent. The telling detail: Anthropic ships no text-to-image model at all, and it isn&#x27;t hurting them, because Claude is good enough at drawing with code.</p>
+<div class="brief">
+<section class="brief-group"><h3>The argument</h3><ul><li>Code illustrations are editable, precise, and consistent</li><li>Image models produce pixels you can&#x27;t easily fix</li><li>Anthropic&#x27;s lack of an image model &#x27;isn&#x27;t hurting them&#x27;</li></ul></section>
+<section class="brief-group"><h3>The pushback</h3><ul><li>Editable isn&#x27;t the same as good — the parrot-on-a-t-shirt test</li><li>LLMs are great implementers but weak without something verifiable</li><li>Token and cost comparison vs image models still unanswered</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Designers report the same workflow: SVG assets via Opus, tweaked by hand</li><li>Claude driving Darktable and Photoshop directly is the adjacent story</li><li>Business customers need diagrams, not art — code fits the job</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50724017" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">340 pts · 165 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The liveliest reply comes from a designer who left Figma to build an image-model design tool: Simon is right that code output is editable, but wrong that it follows the result is good — LLMs implement well but fall flat without something verifiable to aim at. Others report the same workflow working for them, generating whole SVG design systems with Opus and tweaking colours by hand. The thread&#x27;s key point, from Simon himself, is the strategic one: Anthropic chose not to ship a text-to-image model despite the success of ChatGPT Images and Nano Banana, and regular Claude producing visual assets from code is enough for the business customers it serves.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Gamers helped find bacteria tied to bowel disease — sort of</h2>
+            <p class="body">A UC San Diego study identified bacteria linked to inflammatory bowel disease, with analysis help from millions of gamers — or so the headline says. HN&#x27;s first correction: it was data from 20,000 stool samples, not 20,000 gamers, and the gamified part was the analysis pipeline. The underlying paper is real; the framing is doing overtime.</p>
+<div class="brief">
+<section class="brief-group"><h3>What happened</h3><ul><li>UCSD study links specific bacteria to IBD</li><li>Gamified analysis helped work through the data</li><li>Paper published in iMT2 (Wiley)</li></ul></section>
+<section class="brief-group"><h3>The correction</h3><ul><li>Not 20,000 gamers — 20,000 stool samples, say commenters</li><li>The game angle is the analysis method, not the cohort</li><li>Headline misinformation, says one reader, with the paper linked</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>IBD vs IBS confusion dominates the personal replies</li><li>Faecal calprotectin test suggested for telling them apart</li><li>Anecdotes about diet, probiotics, and long-term symptoms pile up</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50720734" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">323 pts · 109 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top correction lands fast: it wasn&#x27;t 20,000 gamers, it was data from 20,000 stool samples, with the paper linked to prove it — the gamified part was how the data got analyzed, not who supplied it. From there the thread turns personal, as gut-health threads do: people sorting out IBD from IBS, one reader recommending a faecal calprotectin test to check inflammation, another swearing by a specific probiotic. The science gets a gentler reception than the headline — one commenter calls the whole setup &#x27;very Severance,&#x27; but the consensus is that anything that helps with IBD is welcome, mislabelled or not.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. Amazon Ergo: a fast, cheap open-weights model \u2014 with a license catch\n\nAmazon's Ergo is an open-weights model built for speed and cost: $1 per million input tokens, $3 per million out, served at a claimed 400+ tokens a second on Bedrock and Trainium 3. Benchmarks look strong \u2014 but the license bars using it to disable safety measures, and HN is split on whether 'open' is the right word.\n\nWhat shipped:\n- Open-weights model from Amazon, served on Bedrock\n- $1/M input, $0.03/M cached, $3/M output tokens\n- Claimed 400+ output tokens/sec on Trainium 3\n\nThe license catch:\n- Bars modifying weights to circumvent safety measures\n- Commenters: not open by any serious definition\n- Zero data retention and zero operator access, per Amazon\n\nHN take:\n- Benchmarks beat GLM 5.3 nearly everywhere, says one reader\n- Vanilla MoE architecture \u2014 'a Toyota Corolla' that performs\n- Speed claim questioned: OpenRouter shows 61 tok/s, not 400\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-1",
+          "2": "2. Cryptopocalypse: the Anthropic lattice-claim, taken apart\n\nA long explainer dissects the claim that Anthropic found a quasi-polynomial quantum algorithm for module lattices \u2014 the math under ML-KEM and ML-DSA, NIST's post-quantum standards. The piece argues the 'cryptopocalypse' framing is mostly hype: the algorithm needs a quantum computer that doesn't exist yet.\n\nThe claim:\n- Quasi-polynomial quantum algorithm for module lattices\n- Would touch ML-KEM (Kyber) and ML-DSA (Dilithium)\n- Aaronson's remarks amplified by the Guardian as 'bombshell'\n\nThe reality check:\n- Needs a real quantum computer \u2014 minimal present-day risk\n- Even a real break would mean quiet patching, not a tweet\n- The piece is praised as unusually clear for non-specialists\n\nHN take:\n- Skepticism that a lab would disclose a real break this way\n- A gag order from a three-letter agency is the alternative theory\n- Whether AI's math trajectory makes a shortcut inevitable splits the thread\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-2",
+          "3": "3. Ty 1.0: Astral's fast Python type checker hits 1.0\n\nAstral's Ty, the Rust-based Python type checker and language server, reaches 1.0. It now passes 97% of the typing conformance suite \u2014 up from 53% in March \u2014 and users say go-to-definition is dramatically faster than Pyright. The crowded field (Pyrefly, Zuban, Pyright) is now a genuine choice, not a default.\n\nWhat shipped:\n- Ty 1.0: type checker + language server, written in Rust\n- 97% conformance-suite pass rate, up from 53% in March\n- Pyrefly and Zuban sit at 100%, Pyright at 96%\n\nWhy it matters:\n- Go-to-definition 'amazed' one switcher \u2014 faster than ripgrep\n- Rust-based checkers have turned a settled market competitive\n- Django/SQLAlchemy still need type-friendly rewrites to benefit\n\nHN take:\n- The announcement's unlabeled benchmark graphs draw complaints\n- Several are re-evaluating their checker choice this week\n- One holdout gave up on typing entirely: 2,000 false positives per 10k lines\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-3",
+          "4": "4. Advent of Code 2026 is here \u2014 and everyone's coding by hand again\n\nEric Wastl's Advent of Code returns for 2026: a daily programming puzzle through December, free, no leaderboard pressure. This year's thread is less about the puzzles than about the solvers \u2014 many are deliberately coding without AI for the first time in a year, and finding they're rusty.\n\nWhat it is:\n- Daily coding puzzles, Dec 1\u201325, free to play\n- No leaderboard stakes; solutions keep until you solve them\n- A yearly ritual \u2014 'another year went by' is the recurring sentiment\n\nThe 2026 twist:\n- Many solvers are going AI-free on purpose this year\n- One solver visited Stack Overflow to look up list sorting\n- Others write up solutions to actually understand them\n\nHN take:\n- 'Try and use your brain' \u2014 at least once a year, says the top reply\n- Rustiness after months of AI reliance is the common confession\n- One security team once seeded AoC solutions with credential stealers\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-4",
+          "5": "5. Claude's 5-minute cache vs GPT's 30: the cost of pausing\n\nAnthropic's API prompt cache expires after 5 minutes; OpenAI's lasts 30. For coding agents that pause to compile, test, or wait for you to think, that gap is real money \u2014 the post measures it, and shows keep-alive pings (re-sending the last request with zero output tokens) cutting one Claude coding bill by 8\u20139% net.\n\nThe gap:\n- Claude API cache: 5 minutes; GPT: 30 minutes\n- Compiles and test runs routinely outlast 5 minutes\n- Subscription Claude Code defaults to a 1-hour cache instead\n\nThe workaround:\n- Keep-alive ping every ~4.5 minutes restarts the timer\n- Ping costs a cache read, returns no output tokens\n- Measured saving: 8\u20139% net on a Claude coding session\n\nHN take:\n- Odd that API and subscription tiers differ so much\n- Subagents run on the 5-minute timer even on subscription plans\n- Old OS-scheduler trick: look busy to stay prioritized\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-5",
+          "6": "6. Micromorts: what everyday risks actually cost, in dice\n\nA visual explainer turns Ronald Howard's micromort \u2014 a one-in-a-million chance of dying \u2014 into loaded dice: one hour of rock climbing costs more than a whole skydive. It's beautiful, and HN likes it, but the numbers draw fire: the anesthesia figure looks 1,000\u00d7 too high, and the log scale hides the very ratios it's meant to show.\n\nWhat it is:\n- A micromort = a one-in-a-million chance of dying\n- Activities priced in dice: climbing, skydiving, anesthesia\n- Porcelain-smash animations carry the visual metaphor\n\nThe disputes:\n- Anesthesia listed at 1,176 micromorts; readers say ~1 is right\n- Climbing stats come from the Austrian Alps, ice climbing included\n- Log scale 'defeats the purpose' of comparing small risks, says one reader\n\nHN take:\n- Gorgeous \u2014 readers want to know the rendering pipeline\n- The 'costs' framing confuses independent probabilities\n- Gym top-roping is nothing like the Alpine numbers shown\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-6",
+          "7": "7. ATProto's private data protocol hits public beta\n\nATProto's 'spaces' \u2014 private data on the protocol behind Bluesky \u2014 is now in public beta. Spaces let apps store data only chosen people can read, which is the missing piece for private group apps, private repos, and anything the public ATProto firehose couldn't carry. The community reaction is unusually upbeat.\n\nWhat shipped:\n- Spaces: private data protocol for ATProto, now in beta\n- Data readable only by people you choose\n- A visual guide to how spaces work gets singled out for praise\n\nWhat it unlocks:\n- Private group apps among friends, already in alpha use\n- Private repos on Tangled would remove a final adoption barrier\n- Interoperable apps sharing private data across services\n\nHN take:\n- 'Genuinely good tech advancement?' \u2014 even the skeptics are warm\n- Encryption design questioned: why not encrypted boxes + local keys?\n- One more step toward the fediverse getting better\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-7",
+          "8": "8. CellGemma: a model that predicts how cells respond to drugs\n\nDeepMind's CellGemma predicts how a cell will react to a chemical, cytokine, or genetic perturbation \u2014 the kind of question drug discovery asks thousands of times. It scores 49% against a 33% population-average baseline, beating all seven published models it was compared with. HN is impressed and skeptical in equal measure.\n\nWhat it is:\n- Predicts cellular response to drugs, cytokines, genes, clinical inputs\n- 49% vs 33% for predicting the average shift\n- No reinforcement learning \u2014 a small network, which surprises readers\n\nWhy it matters:\n- Drug discovery runs on exactly this prediction, at scale\n- Beats all seven published comparison models on average\n- DeepMind 'on a roll' is the thread's shorthand\n\nHN take:\n- How can high-level token prediction work here at all?\n- Modelling a cell with a small network draws doubts\n- The tight feedback loop is the real prize, says one reader\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-8",
+          "9": "9. Code-driven AI illustrations beat image models \u2014 for Simon Willison\n\nSimon Willison argues code-generated illustrations \u2014 SVG and diagrams produced by Claude as code \u2014 are more useful than images from image models: they're editable, precise, and consistent. The telling detail: Anthropic ships no text-to-image model at all, and it isn't hurting them, because Claude is good enough at drawing with code.\n\nThe argument:\n- Code illustrations are editable, precise, and consistent\n- Image models produce pixels you can't easily fix\n- Anthropic's lack of an image model 'isn't hurting them'\n\nThe pushback:\n- Editable isn't the same as good \u2014 the parrot-on-a-t-shirt test\n- LLMs are great implementers but weak without something verifiable\n- Token and cost comparison vs image models still unanswered\n\nHN take:\n- Designers report the same workflow: SVG assets via Opus, tweaked by hand\n- Claude driving Darktable and Photoshop directly is the adjacent story\n- Business customers need diagrams, not art \u2014 code fits the job\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-9",
+          "10": "10. Gamers helped find bacteria tied to bowel disease \u2014 sort of\n\nA UC San Diego study identified bacteria linked to inflammatory bowel disease, with analysis help from millions of gamers \u2014 or so the headline says. HN's first correction: it was data from 20,000 stool samples, not 20,000 gamers, and the gamified part was the analysis pipeline. The underlying paper is real; the framing is doing overtime.\n\nWhat happened:\n- UCSD study links specific bacteria to IBD\n- Gamified analysis helped work through the data\n- Paper published in iMT2 (Wiley)\n\nThe correction:\n- Not 20,000 gamers \u2014 20,000 stool samples, say commenters\n- The game angle is the analysis method, not the cohort\n- Headline misinformation, says one reader, with the paper linked\n\nHN take:\n- IBD vs IBS confusion dominates the personal replies\n- Faecal calprotectin test suggested for telling them apart\n- Anecdotes about diet, probiotics, and long-term symptoms pile up\n\nhttps://tk3369.github.io/hn-daily/2026-12-02/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

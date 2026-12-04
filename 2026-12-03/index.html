@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Thursday, December 3, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Thursday, December 3, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-03 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+                                                                                        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">NSA: move to post-quantum crypto now — 256-bit elliptic curves are the weak spot</h2>
+            <p class="body">The NSA told National Security Systems owners to immediately accelerate the move to post-quantum cryptography, after frontier AI companies disclosed discoveries affecting some crypto in use. The weak spot, per Filippo Valsorda&#x27;s decoding: 256-bit elliptic curves — P-256, X25519, Ed25519 — while ML-KEM and ML-DSA are fine and RSA/P-384 are stopgaps.</p>
+<div class="brief">
+<section class="brief-group"><h3>What the NSA said</h3><ul><li>Immediate PQC transition for National Security Systems</li><li>ML-KEM and ML-DSA are the destination — move much faster than planned</li><li>Adversaries already harvesting encrypted data to decrypt later</li></ul></section>
+<section class="brief-group"><h3>The weak spot</h3><ul><li>256-bit ECC — P-256, X25519, Ed25519 — likely broken or much weaker</li><li>RSA and P-384 fine as interim; attacks only get better</li><li>Hybrid X25519MLKEM768 explicitly blessed for the rush</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;Where there&#x27;s smoke there&#x27;s fire&#x27; — but no &#x27;stop using RSA&#x27; language</li><li>Legacy gear is the bottleneck: old firewalls, Exchange, ADFS</li><li>No panic: no immediate widespread threat, per the joint statement</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50730738" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">2493 pts · 1203 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Certificate-lifecycle engineers say the hard part isn&#x27;t the math, it&#x27;s the legacy fleet — old Palo Altos, Fortigates, on-prem Exchange and ADFS that only speak RSA 2048 and barely automate. The thread&#x27;s consensus reading: this is &#x27;where there&#x27;s smoke there&#x27;s fire&#x27; — the NSA&#x27;s language is &#x27;transition&#x27; and &#x27;prioritize,&#x27; not &#x27;stop immediately,&#x27; which is what a confirmed break would sound like. The practical advice converges on Filippo&#x27;s: get TLS to X25519MLKEM768 now, ML-DSA for auth where possible, RSA 3072/P-384 where not.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Filippo decodes the NSA advisory: 256-bit ECC is the casualty</h2>
+            <p class="body">Filippo Valsorda&#x27;s line-by-line reading of the NSA advisory is the thread&#x27;s Rosetta Stone: 256-bit elliptic curves are likely broken or significantly weaker, RSA and P-384 are stopgaps, and ML-DSA/ML-KEM are the destination — now, not on the old timeline. His punchline: TLS to X25519MLKEM768, private PKI to ML-DSA, OpenSSH 10.6 with ssh-mldsa44 keys.</p>
+<div class="brief">
+<section class="brief-group"><h3>The decode</h3><ul><li>P-256/X25519/Ed25519 called out by exclusion from the safe list</li><li>RSA not called out — 3072-bit minimum for new roots</li><li>No concern about ML-DSA or ML-KEM themselves</li></ul></section>
+<section class="brief-group"><h3>What to do</h3><ul><li>TLS to X25519MLKEM768 hybrid key exchange</li><li>Private PKI to ML-DSA, or RSA 3072/P-384 if you can&#x27;t</li><li>OpenSSH 10.6, rotate to ssh-mldsa44-ed25519 keys</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Ops reality: Let&#x27;s Encrypt has no PQ auth yet; no PQ hardware SSH keys</li><li>Undisclosed results may have cut the cost of ECC attacks</li><li>&#x27;Shouting fire with no fire escapes&#x27; — migration tooling lags the urgency</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50734452" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1039 pts · 293 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is mostly practitioners working out what they can actually do today — TLS can move to the ML-KEM hybrid, but Let&#x27;s Encrypt doesn&#x27;t offer PQ auth yet and there are no commercially available hardware keys supporting ML-DSA. One quantum-computing reader guesses undisclosed results cut the resource cost of ECC attacks. The mood is sober rather than panicked: the advisory reads as &#x27;move now,&#x27; and the tooling gap is the complaint, not the math.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">WireGuard&#x27;s answer to the crypto scare: pre-shared keys now, v2 later</h2>
+            <p class="body">Jason Donenfeld wrote to the WireGuard list that the project is aware of the AI-driven cryptanalysis chatter and is charting a path forward. His immediate advice: use WireGuard&#x27;s 256-bit pre-shared key option — with one, security rests on ChaCha20, not on any asymmetric primitive. Longer term, he&#x27;s begun investigating a WireGuard v2 with post-quantum primitives.</p>
+<div class="brief">
+<section class="brief-group"><h3>The immediate fix</h3><ul><li>256-bit pre-shared key makes security rest on ChaCha20</li><li>Or run PQ key exchanges through the tunnel, feed result into PSK slot</li><li>Some VPN providers already doing the latter</li></ul></section>
+<section class="brief-group"><h3>WireGuard v2</h3><ul><li>Donenfeld has begun investigating a v2 protocol</li><li>Not a mailing-list design exercise — &#x27;things are in the works&#x27;</li><li>Versioned crypto was built for exactly this moment</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;Really lovely even-keeled statement&#x27; — project in good hands</li><li>ECC was &#x27;an ergonomic sweet spot&#x27; we&#x27;ll have to leave behind</li><li>PSK users already felt safe; now they feel vindicated</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50736464" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">913 pts · 203 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Long-time users praise the calm, even-keeled tone — Donenfeld isn&#x27;t designing v2 on the mailing list, he&#x27;s telling users work is underway. The pre-shared-key advice lands well: several readers already run PSKs and say it&#x27;s what lets them sleep with a public WireGuard port open. The honest caveat gets quoted too: coming up with something as elegant as WireGuard with the current crop of PQ primitives is &#x27;certainly challenging.&#x27;</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Derek Lowe to the AI hype machine: stop promising cures on a deadline</h2>
+            <p class="body">Derek Lowe&#x27;s In the Pipeline post pushes back on the latest round of &#x27;AI will cure X in Y years&#x27; promises — the same week Scott Aaronson&#x27;s &#x27;HOLY SHIT&#x27; lattice piece set the tone. Lowe&#x27;s argument: generating drug candidates was never the bottleneck; testing them is, and no compute in a datacenter fixes clinical trials — or the fact that a 70-year-old TB cure still leaves 1.1 million dead a year.</p>
+<div class="brief">
+<section class="brief-group"><h3>The argument</h3><ul><li>Drug discovery&#x27;s bottleneck is testing, not generating candidates</li><li>Disease work lacks the verifiable feedback loops math and code have</li><li>We have cured TB on paper for 70 years; 1.1M still died last year</li></ul></section>
+<section class="brief-group"><h3>The pushback</h3><ul><li>&#x27;We will cure X in Y years&#x27; is a funding grab, say critics</li><li>2003&#x27;s post-genome cancer promises are the precedent</li><li>Others: the optimism around the Human Genome Project wasn&#x27;t baseless</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>A benchmark for dramatic titles from serious people is proposed</li><li>Peak bubble or recession indicator, argue the cynics</li><li>Feedback loops are the real dividing line, per the top reply</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.science.org/content/blog-post/stop-it-just-stop-it" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50744748" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">640 pts · 311 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread splits on whether Lowe is right or just curmudgeonly. The top reply frames it as feedback loops: math and software give LLMs a compiler to check against; disease research is slower, costlier, and ethically fraught to test. Others defend the optimism — the genome-era promises weren&#x27;t empty, they were early. And one reader proposes a benchmark tracking how often formerly serious organizations publish dramatic titles, as an alarm gauge for the field.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">After 17 years freelancing, AI ended his web-dev business in months</h2>
+            <p class="body">Marc Area, a freelance web developer for 17 years, says he&#x27;s shutting down: clients can now get better results with a few tokens at a fraction of the price, and selling web-dev services no longer makes sense while tokens stay this cheap. The twist: he&#x27;s having more fun than ever — using Claude Code to build a Japanese-French dictionary and revive a dead dictionary app.</p>
+<div class="brief">
+<section class="brief-group"><h3>The end</h3><ul><li>17 years freelancing; business &#x27;a thing of the past&#x27; in months</li><li>Clients get better results from a few tokens, far cheaper</li><li>Managing coding agents is micromanagement, not management</li></ul></section>
+<section class="brief-group"><h3>The pivot</h3><ul><li>One-man army: dictionaries, subtitles, reverse-engineering old apps</li><li>Claude Code rebuilt Le Petit Robert as a native macOS dictionary</li><li>WhisperX + Opus subtitled video in hours, not weeks</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;If people paid you just to write TypeScript, you&#x27;re obsolete&#x27;</li><li>Others still flooded with requests — long-term clients, not platforms</li><li>The job is now validating output: &#x27;one endless code review&#x27;</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://marcarea.com/weblog/2026/11/04/ai-and-me" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50732864" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">576 pts · 482 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is a split-screen of the same economy. One camp says this was coming for years — site builders ate the low end long ago, and what&#x27;s left is service and trust, which AI can&#x27;t sell. The other camp, including working freelancers, reports no slowdown at all with long-term clients. The common ground is the author&#x27;s own framing: the job has become managing agents, and until that stops being micromanagement — reading everything the model produces — knowing how to program is still the advantage.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Nvidia and SpaceX are putting datacenters in orbit — HN runs the cooling math</h2>
+            <p class="body">Nvidia unveiled Kyber Galaxy at GTC DC — a space-qualified, third-size version of its Vera Rubin NVL72 rack (72 Rubin GPUs, 32 Vera CPUs) built with SpaceX, launching next year as the foundation of a Space Computing Platform. The pitch: unlimited solar power, unlimited room, compute next to the satellites collecting the data. HN&#x27;s top reply runs the Stefan–Boltzmann numbers and is not convinced.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Kyber Galaxy: 72 Rubin GPUs + 32 Vera CPUs, a third the size of NVL72</li><li>Same density, redesigned thermals/mechanicals for space</li><li>Launches next year; reference architecture for other vendors</li></ul></section>
+<section class="brief-group"><h3>The pitch</h3><ul><li>Unlimited solar, unlimited room to scale</li><li>Inference next to satellites: wildfire, climate, emergency response</li><li>Space Computing Platform: NeMo toolkit, CUDA-X, GeoNeMo</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>1 GW at 40°C needs ~2 km² of radiators, per the top comment</li><li>Photonic chips could help cooling but are years behind GPUs</li><li>&#x27;What is the point?&#x27; — Earth renewables + closed-loop cooling win today</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50730556" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">517 pts · 1495 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The cooling math dominates: with only radiative cooling in space, keeping 1 GW of compute at 40°C needs on the order of 2 km² of radiator surface, plus another ~2.45 km² of solar panels at 30% efficiency — and several readers ask what orbital datacenters beat that Earth-based renewables and closed-loop cooling don&#x27;t. The defenders point to the actual use case in the announcement: compute next to the satellites, turning hours of downlink-and-process into minutes for wildfires and emergencies. The thread&#x27;s most-liked reply is a Matrix quote.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Eight tech giants, one message: move to post-quantum crypto now</h2>
+            <p class="body">Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a joint statement backing the US government&#x27;s PQC guidance and promising to help organizations and governments migrate. The notable bit, per HN: Cloudflare&#x27;s CEO says the companies were briefed on something they can&#x27;t fully disclose — &#x27;assume anything that uses RSA or Elliptic Curve cryptography&#x27; is at risk.</p>
+<div class="brief">
+<section class="brief-group"><h3>The statement</h3><ul><li>Eight companies back NIST PQC standards, urge faster migration</li><li>Pledge to support orgs and governments implementing the change</li><li>Follows NSA/CISA/ONCD joint guidance the same day</li></ul></section>
+<section class="brief-group"><h3>The briefing</h3><ul><li>Cloudflare CEO: &#x27;we were briefed on something… it&#x27;s a big deal&#x27;</li><li>&#x27;Do not ignore this. Do not underestimate it,&#x27; per Matthew Prince</li><li>Details undisclosed — which is exactly what frustrates HN</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Vagueness is the complaint: which attacker, which threat, what timeline?</li><li>UK NCSC is more specific: urgent action, 2031 date</li><li>Why was SpaceX briefed? asks one reader</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50740554" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">426 pts · 394 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The frustration is the vagueness — a joint statement from eight giants saying &#x27;move now&#x27; without saying what the attacker can do, at what cost, or on what timeline leaves practitioners unable to prioritize. The UK NCSC&#x27;s parallel statement gets cited as the better model: urgent action, with a 2031 date. And Cloudflare&#x27;s CEO posting &#x27;assume anything that uses RSA or Elliptic Curve cryptography&#x27; is treated as the closest thing to a straight answer anyone has given.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Airwars walks through an AI kill chain — and every step that can go wrong</h2>
+            <p class="body">Airwars published an interactive, fictional-but-plausible account of an AI-enabled strike: satellite anomaly detection flags a disused community center, phone geofencing and a mistranslated text (&#x27;launching soon&#x27;) escalate it, a social score names a 30-year-old called Christo, and the chain ends in a strike. Each step shows the model, the data, and the failure mode.</p>
+<div class="brief">
+<section class="brief-group"><h3>The story</h3><ul><li>Fictional two-nation war; a community center flagged by anomaly detection</li><li>Geofenced phones, LLM translation, social scoring build the case</li><li>Each chapter names the model class and its failure mode</li></ul></section>
+<section class="brief-group"><h3>The failure modes</h3><ul><li>CNNs can&#x27;t tell threats from ordinary variation</li><li>LLM translation misses dialect — &#x27;launching soon&#x27; triggers protocol</li><li>Noisy, mislabelled data compounds at every step</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Stanislav Petrov, 1983: would an AI have judged the same way?</li><li>The comparison that matters: AI vs human kill chains, not AI vs perfect</li><li>Some argue the chain&#x27;s errors compound unrealistically</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://ai-killchain.airwars.org" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50742477" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">360 pts · 264 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The most-shared reference is Stanislav Petrov in 1983, the officer who judged a satellite warning of five incoming US missiles as a false alarm — would an AI have done the same? The substantive debate is comparative: AI kill chains do kill innocents, but so do human ones, and the honest question is which is worse, not whether either is perfect. Others push back on the scenario itself, arguing it needs the AI to err at every single step, which would make the typical case safer than the alternative.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Cloudflare pulls its fully post-quantum deadline forward to 2027</h2>
+            <p class="body">Cloudflare is accelerating its plan to be fully post-quantum from 2029 to 2027, citing its own risk analysis and the NSA/CISA/ONCD joint statement. 73% of browser connections to Cloudflare are already post-quantum encrypted, but certificates still use classical crypto — the remaining work is the WebPKI side: post-quantum certificates and a post-quantum certificate authority.</p>
+<div class="brief">
+<section class="brief-group"><h3>The acceleration</h3><ul><li>Fully post-quantum in 2027, two years earlier than planned</li><li>73% of browser connections already PQ-encrypted</li><li>Second reason now: AI-accelerated research, not just quantum computers</li></ul></section>
+<section class="brief-group"><h3>What&#x27;s left</h3><ul><li>Certificates still classical — identity, not just encryption</li><li>Merkle Tree Certificates and a PQ certificate authority</li><li>Every RSA/ECC-dependent system must move</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;Don&#x27;t let this become a marketing point&#x27; — non-Cloudflare sites still exposed</li><li>Skepticism link: can an attacker purchase weakened standardization?</li><li>Some smell lobbying: a handful of firms pushing adoption</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50744609" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">288 pts · 164 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The praise is measured — Cloudflare has done ten years of real PQC work, from 2017 open-source code to Google TLS experiments — but several readers warn against treating one company&#x27;s deadline as the internet&#x27;s safety. If you don&#x27;t use Cloudflare, nothing about your site changed today. The sharpest thread is the skepticism link about standardized crypto being weakened, and a few readers read the joint statement as coordinated marketing as much as security guidance.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Laravel Go: the PHP framework&#x27;s developer experience, now in Go</h2>
+            <p class="body">Laravel shipped Laravel Go — a full-stack Go web framework with routing, validation, ORM, migrations, jobs, workflows, event broadcasting, and Inertia front-end integration, MIT-licensed. The pitch is Laravel&#x27;s famous developer experience without PHP. HN splits between Go developers who&#x27;ve missed Laravel for years and skeptics who doubt a framework ports across languages intact.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Full-stack Go framework: routing, ORM, migrations, jobs, workflows</li><li>Inertia front-end integration, real-time event broadcasting</li><li>MIT license; 1.2k stars on day one</li></ul></section>
+<section class="brief-group"><h3>The pitch</h3><ul><li>Laravel&#x27;s developer experience, in Go&#x27;s performance and simplicity</li><li>Also a Rust framework in the works, per commenters</li><li>A migration path for Laravel&#x27;s huge PHP user base</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;I missed Laravel dearly&#x27; — Go devs welcome the DevEx</li><li>Frameworks are tied to their language; ports lose idioms, say skeptics</li><li>Go community has resisted frameworks for a decade — &#x27;we really need DjanGO&#x27;</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/laravel/go" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50733083" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">281 pts · 200 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The warmest replies are from developers who left PHP for Go years ago and missed Laravel&#x27;s developer experience — Blade templating, partials with HTMX, the whole productive stack. The skeptics argue frameworks are inseparable from their home language: a non-idiomatic port keeps the shape but loses the things that only work in PHP. And the Go community&#x27;s long framework allergy gets an airing — Buffalo tried, Echo is praised, but nothing has stuck the way Django did for Python.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. NSA: move to post-quantum crypto now \u2014 256-bit elliptic curves are the weak spot\n\nThe NSA told National Security Systems owners to immediately accelerate the move to post-quantum cryptography, after frontier AI companies disclosed discoveries affecting some crypto in use. The weak spot, per Filippo Valsorda's decoding: 256-bit elliptic curves \u2014 P-256, X25519, Ed25519 \u2014 while ML-KEM and ML-DSA are fine and RSA/P-384 are stopgaps.\n\nWhat the NSA said:\n- Immediate PQC transition for National Security Systems\n- ML-KEM and ML-DSA are the destination \u2014 move much faster than planned\n- Adversaries already harvesting encrypted data to decrypt later\n\nThe weak spot:\n- 256-bit ECC \u2014 P-256, X25519, Ed25519 \u2014 likely broken or much weaker\n- RSA and P-384 fine as interim; attacks only get better\n- Hybrid X25519MLKEM768 explicitly blessed for the rush\n\nHN take:\n- 'Where there's smoke there's fire' \u2014 but no 'stop using RSA' language\n- Legacy gear is the bottleneck: old firewalls, Exchange, ADFS\n- No panic: no immediate widespread threat, per the joint statement\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-1",
+          "2": "2. Filippo decodes the NSA advisory: 256-bit ECC is the casualty\n\nFilippo Valsorda's line-by-line reading of the NSA advisory is the thread's Rosetta Stone: 256-bit elliptic curves are likely broken or significantly weaker, RSA and P-384 are stopgaps, and ML-DSA/ML-KEM are the destination \u2014 now, not on the old timeline. His punchline: TLS to X25519MLKEM768, private PKI to ML-DSA, OpenSSH 10.6 with ssh-mldsa44 keys.\n\nThe decode:\n- P-256/X25519/Ed25519 called out by exclusion from the safe list\n- RSA not called out \u2014 3072-bit minimum for new roots\n- No concern about ML-DSA or ML-KEM themselves\n\nWhat to do:\n- TLS to X25519MLKEM768 hybrid key exchange\n- Private PKI to ML-DSA, or RSA 3072/P-384 if you can't\n- OpenSSH 10.6, rotate to ssh-mldsa44-ed25519 keys\n\nHN take:\n- Ops reality: Let's Encrypt has no PQ auth yet; no PQ hardware SSH keys\n- Undisclosed results may have cut the cost of ECC attacks\n- 'Shouting fire with no fire escapes' \u2014 migration tooling lags the urgency\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-2",
+          "3": "3. WireGuard's answer to the crypto scare: pre-shared keys now, v2 later\n\nJason Donenfeld wrote to the WireGuard list that the project is aware of the AI-driven cryptanalysis chatter and is charting a path forward. His immediate advice: use WireGuard's 256-bit pre-shared key option \u2014 with one, security rests on ChaCha20, not on any asymmetric primitive. Longer term, he's begun investigating a WireGuard v2 with post-quantum primitives.\n\nThe immediate fix:\n- 256-bit pre-shared key makes security rest on ChaCha20\n- Or run PQ key exchanges through the tunnel, feed result into PSK slot\n- Some VPN providers already doing the latter\n\nWireGuard v2:\n- Donenfeld has begun investigating a v2 protocol\n- Not a mailing-list design exercise \u2014 'things are in the works'\n- Versioned crypto was built for exactly this moment\n\nHN take:\n- 'Really lovely even-keeled statement' \u2014 project in good hands\n- ECC was 'an ergonomic sweet spot' we'll have to leave behind\n- PSK users already felt safe; now they feel vindicated\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-3",
+          "4": "4. Derek Lowe to the AI hype machine: stop promising cures on a deadline\n\nDerek Lowe's In the Pipeline post pushes back on the latest round of 'AI will cure X in Y years' promises \u2014 the same week Scott Aaronson's 'HOLY SHIT' lattice piece set the tone. Lowe's argument: generating drug candidates was never the bottleneck; testing them is, and no compute in a datacenter fixes clinical trials \u2014 or the fact that a 70-year-old TB cure still leaves 1.1 million dead a year.\n\nThe argument:\n- Drug discovery's bottleneck is testing, not generating candidates\n- Disease work lacks the verifiable feedback loops math and code have\n- We have cured TB on paper for 70 years; 1.1M still died last year\n\nThe pushback:\n- 'We will cure X in Y years' is a funding grab, say critics\n- 2003's post-genome cancer promises are the precedent\n- Others: the optimism around the Human Genome Project wasn't baseless\n\nHN take:\n- A benchmark for dramatic titles from serious people is proposed\n- Peak bubble or recession indicator, argue the cynics\n- Feedback loops are the real dividing line, per the top reply\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-4",
+          "5": "5. After 17 years freelancing, AI ended his web-dev business in months\n\nMarc Area, a freelance web developer for 17 years, says he's shutting down: clients can now get better results with a few tokens at a fraction of the price, and selling web-dev services no longer makes sense while tokens stay this cheap. The twist: he's having more fun than ever \u2014 using Claude Code to build a Japanese-French dictionary and revive a dead dictionary app.\n\nThe end:\n- 17 years freelancing; business 'a thing of the past' in months\n- Clients get better results from a few tokens, far cheaper\n- Managing coding agents is micromanagement, not management\n\nThe pivot:\n- One-man army: dictionaries, subtitles, reverse-engineering old apps\n- Claude Code rebuilt Le Petit Robert as a native macOS dictionary\n- WhisperX + Opus subtitled video in hours, not weeks\n\nHN take:\n- 'If people paid you just to write TypeScript, you're obsolete'\n- Others still flooded with requests \u2014 long-term clients, not platforms\n- The job is now validating output: 'one endless code review'\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-5",
+          "6": "6. Nvidia and SpaceX are putting datacenters in orbit \u2014 HN runs the cooling math\n\nNvidia unveiled Kyber Galaxy at GTC DC \u2014 a space-qualified, third-size version of its Vera Rubin NVL72 rack (72 Rubin GPUs, 32 Vera CPUs) built with SpaceX, launching next year as the foundation of a Space Computing Platform. The pitch: unlimited solar power, unlimited room, compute next to the satellites collecting the data. HN's top reply runs the Stefan\u2013Boltzmann numbers and is not convinced.\n\nWhat shipped:\n- Kyber Galaxy: 72 Rubin GPUs + 32 Vera CPUs, a third the size of NVL72\n- Same density, redesigned thermals/mechanicals for space\n- Launches next year; reference architecture for other vendors\n\nThe pitch:\n- Unlimited solar, unlimited room to scale\n- Inference next to satellites: wildfire, climate, emergency response\n- Space Computing Platform: NeMo toolkit, CUDA-X, GeoNeMo\n\nHN take:\n- 1 GW at 40\u00b0C needs ~2 km\u00b2 of radiators, per the top comment\n- Photonic chips could help cooling but are years behind GPUs\n- 'What is the point?' \u2014 Earth renewables + closed-loop cooling win today\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-6",
+          "7": "7. Eight tech giants, one message: move to post-quantum crypto now\n\nAmazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a joint statement backing the US government's PQC guidance and promising to help organizations and governments migrate. The notable bit, per HN: Cloudflare's CEO says the companies were briefed on something they can't fully disclose \u2014 'assume anything that uses RSA or Elliptic Curve cryptography' is at risk.\n\nThe statement:\n- Eight companies back NIST PQC standards, urge faster migration\n- Pledge to support orgs and governments implementing the change\n- Follows NSA/CISA/ONCD joint guidance the same day\n\nThe briefing:\n- Cloudflare CEO: 'we were briefed on something\u2026 it's a big deal'\n- 'Do not ignore this. Do not underestimate it,' per Matthew Prince\n- Details undisclosed \u2014 which is exactly what frustrates HN\n\nHN take:\n- Vagueness is the complaint: which attacker, which threat, what timeline?\n- UK NCSC is more specific: urgent action, 2031 date\n- Why was SpaceX briefed? asks one reader\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-7",
+          "8": "8. Airwars walks through an AI kill chain \u2014 and every step that can go wrong\n\nAirwars published an interactive, fictional-but-plausible account of an AI-enabled strike: satellite anomaly detection flags a disused community center, phone geofencing and a mistranslated text ('launching soon') escalate it, a social score names a 30-year-old called Christo, and the chain ends in a strike. Each step shows the model, the data, and the failure mode.\n\nThe story:\n- Fictional two-nation war; a community center flagged by anomaly detection\n- Geofenced phones, LLM translation, social scoring build the case\n- Each chapter names the model class and its failure mode\n\nThe failure modes:\n- CNNs can't tell threats from ordinary variation\n- LLM translation misses dialect \u2014 'launching soon' triggers protocol\n- Noisy, mislabelled data compounds at every step\n\nHN take:\n- Stanislav Petrov, 1983: would an AI have judged the same way?\n- The comparison that matters: AI vs human kill chains, not AI vs perfect\n- Some argue the chain's errors compound unrealistically\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-8",
+          "9": "9. Cloudflare pulls its fully post-quantum deadline forward to 2027\n\nCloudflare is accelerating its plan to be fully post-quantum from 2029 to 2027, citing its own risk analysis and the NSA/CISA/ONCD joint statement. 73% of browser connections to Cloudflare are already post-quantum encrypted, but certificates still use classical crypto \u2014 the remaining work is the WebPKI side: post-quantum certificates and a post-quantum certificate authority.\n\nThe acceleration:\n- Fully post-quantum in 2027, two years earlier than planned\n- 73% of browser connections already PQ-encrypted\n- Second reason now: AI-accelerated research, not just quantum computers\n\nWhat's left:\n- Certificates still classical \u2014 identity, not just encryption\n- Merkle Tree Certificates and a PQ certificate authority\n- Every RSA/ECC-dependent system must move\n\nHN take:\n- 'Don't let this become a marketing point' \u2014 non-Cloudflare sites still exposed\n- Skepticism link: can an attacker purchase weakened standardization?\n- Some smell lobbying: a handful of firms pushing adoption\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-9",
+          "10": "10. Laravel Go: the PHP framework's developer experience, now in Go\n\nLaravel shipped Laravel Go \u2014 a full-stack Go web framework with routing, validation, ORM, migrations, jobs, workflows, event broadcasting, and Inertia front-end integration, MIT-licensed. The pitch is Laravel's famous developer experience without PHP. HN splits between Go developers who've missed Laravel for years and skeptics who doubt a framework ports across languages intact.\n\nWhat shipped:\n- Full-stack Go framework: routing, ORM, migrations, jobs, workflows\n- Inertia front-end integration, real-time event broadcasting\n- MIT license; 1.2k stars on day one\n\nThe pitch:\n- Laravel's developer experience, in Go's performance and simplicity\n- Also a Rust framework in the works, per commenters\n- A migration path for Laravel's huge PHP user base\n\nHN take:\n- 'I missed Laravel dearly' \u2014 Go devs welcome the DevEx\n- Frameworks are tied to their language; ports lose idioms, say skeptics\n- Go community has resisted frameworks for a decade \u2014 'we really need DjanGO'\n\nhttps://tk3369.github.io/hn-daily/2026-12-03/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
