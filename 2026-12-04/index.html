@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Friday, December 4, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Friday, December 4, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-04 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+                                                                                                <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">Rex drops the waitlist: Superlogical&#x27;s &#x27;magical&#x27; terminal is open to everyone</h2>
+            <p class="body">Superlogical opened Rex to everyone on Dec 3, removing the waitlist after two months of beta with just under 140,000 invited testers. It&#x27;s a native terminal frontend on a multiplexer backend: sessions persist on a Rex server and follow you across Mac, iPhone, iPad, Linux, Windows and FreeBSD.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Waitlist gone — no invite or account needed</li><li>macOS flagship app + iPhone/iPad clients + server for Linux, Windows, FreeBSD</li><li>Sessions survive disconnect, crash and reboot, resume anywhere</li></ul></section>
+<section class="brief-group"><h3>What it is</h3><ul><li>Terminal frontend + multiplexer backend, built for agents</li><li>Activity Mode groups processes: working, waiting on you, done</li><li>41 themes, command palette, custom keybindings</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Testers call it slick — already a daily driver for tens of thousands</li><li>Closed source is the sore point; it sits on open-source libghostty</li><li>Some won&#x27;t touch a closed terminal; others note Claude Code is closed too</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50749139" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">965 pts · 337 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Early testers are enthusiastic — Mac, Linux and iOS users call it slick and say it&#x27;s already their favourite way to interact with a terminal. The recurring argument is the license: Rex is closed source while sitting on open-source libghostty, and several commenters say that alone keeps them away, while others point out Claude Code and GitHub Copilot are closed too and nobody demands they open source. The counter is that people do demand it, vocally — vendors just don&#x27;t listen.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Prelude 9B: Europe&#x27;s first fully open LLM ships with its training data</h2>
+            <p class="body">OpenEuroLLM released Prelude 9B, a dense 9B-parameter base model trained on the Leonardo supercomputer on about 10 trillion tokens across 35 languages. Everything is Apache 2.0 — weights, checkpoints, training data, code, W&amp;B logs and evals — which is the part HN keeps coming back to.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Dense 9B text-only base model, first from OpenEuroLLM</li><li>Pre- and post-anneal checkpoints plus intermediate ones</li><li>Instruct version coming in the next few weeks</li></ul></section>
+<section class="brief-group"><h3>Fully open, end to end</h3><ul><li>Training data included — rare for a model release</li><li>Training config, code, W&amp;B logs and eval results</li><li>All under Apache 2.0</li></ul></section>
+<section class="brief-group"><h3>The numbers</h3><ul><li>~10T tokens on 1,024 GPUs; 256k context, extended from 4K</li><li>80% English/math/code, 20% other European languages</li><li>Competitive with other open models at this scale</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://openeurollm.eu/blog/prelude-announcement" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50749376" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">934 pts · 253 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is unusually warm — a fully open release including the training data is rare, and commenters note that&#x27;s usually impossible because other labs&#x27; data is copyrighted and can&#x27;t legally be distributed. One reader points out the EU funding is the mechanism: Digital Europe Programme grant terms require transparency. The caveat gets quoted too: it&#x27;s a raw base model, not an assistant — no instruction tuning, no refusals, no conversational ability.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Cloudflare pulls its fully post-quantum deadline forward to 2027</h2>
+            <p class="body">Cloudflare is accelerating its plan to be fully post-quantum from 2029 to 2027, citing its own risk analysis and this week&#x27;s NSA/CISA/ONCD joint statement. 73% of browser connections to Cloudflare are already post-quantum encrypted — the remaining work is the WebPKI side: post-quantum certificates and a post-quantum certificate authority.</p>
+<div class="brief">
+<section class="brief-group"><h3>The acceleration</h3><ul><li>Fully post-quantum in 2027, two years earlier than planned</li><li>73% of browser connections already PQ-encrypted</li><li>Second reason now: AI-accelerated research, not just quantum computers</li></ul></section>
+<section class="brief-group"><h3>What&#x27;s left</h3><ul><li>Certificates still classical — identity, not just encryption</li><li>Merkle Tree Certificates and a PQ certificate authority</li><li>Every RSA/ECC-dependent system must move</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;Don&#x27;t let this become a marketing point&#x27; — non-Cloudflare sites still exposed</li><li>Skepticism link: can an attacker purchase weakened standardization?</li><li>Some smell lobbying: a handful of firms pushing adoption</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50744609" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">883 pts · 442 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top worry is centralization — if Cloudflare issues your certificates, proxies your traffic and runs your DNS, it becomes the single biggest threat to your security. Others push back with alternatives like Bunny, Fastly and Gcore, and note you can always change DNS providers — one reader even found his registrar outsources DNS to Cloudflare. The praise is measured: ten years of real PQC work earns credit, but one company&#x27;s deadline doesn&#x27;t make the rest of the internet safe.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Qwen4-35B-A3B: 35B total, 3B active, 1M context — Alibaba&#x27;s open MoE lands</h2>
+            <p class="body">Alibaba released Qwen4-35B-A3B, a 35-billion-parameter MoE with only 3B active per token, built on a hybrid of linear and sparse attention with a native 1M-token context window. It&#x27;s Apache 2.0 and runs in Transformers, vLLM and SGLang — and the community immediately started quantizing it for local rigs.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>35B total / 3B active MoE; hybrid linear + sparse attention</li><li>1M-token context, drastically smaller KV cache</li><li>Apache 2.0; Transformers, vLLM, SGLang, TokenSpeed</li></ul></section>
+<section class="brief-group"><h3>Built for local</h3><ul><li>Unsloth GGUF quants out within hours, with quant charts</li><li>Engram SSD offload — part of the model streams from SSD</li><li>3-bit GGUF reportedly runs on 18GB RAM</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Efficiency is the story, not raw scale</li><li>Qwen4-Max is the agentic flagship above it</li><li>Open Qwen4 series still rolling out</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50755448" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">835 pts · 204 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is practical, not philosophical — Unsloth&#x27;s quantized GGUF builds and quant-analysis charts are the top links, and the Engram SSD-offload trick draws the questions: does streaming weights from SSD stay usable for tokens per second, and does it chew through SSD endurance? The answers so far are reassuring on both counts — reads only, and workable speeds — which is why people are sizing it for 18–32GB machines.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Open-weight models are 3–6 months behind the frontier — measured, not vibes</h2>
+            <p class="body">Sebastian Raschka plotted the open-weight lag from May 2024 to December 2026 on the Artificial Analysis Progress Index: at release, flagship open models trailed the proprietary frontier by roughly 2–6 months. As of Dec 3, the best open model (Kimi K3.1 Pro, 337) sits 93 days behind Claude Fable 5.1; the best US open model (Amazon Ergo, 323) is 177 days back.</p>
+<div class="brief">
+<section class="brief-group"><h3>The numbers</h3><ul><li>Kimi K3.1 Pro 337 — 93 days behind, was 64 at launch Nov 4</li><li>Amazon Ergo 323 — 177 days behind, was 175 at launch Dec 1</li><li>Llama 3.1 405B 71d, DeepSeek-R1 130d, Kimi K3 95d at launch</li></ul></section>
+<section class="brief-group"><h3>The method</h3><ul><li>Score at weights-public date vs first proprietary model to reach it</li><li>Artificial Analysis Progress Index v1 as the common scale</li><li>Evaluations change between versions, so the index normalizes</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Chinese and US open leaders about 3 months apart</li><li>Anti-distillation could widen the gap — OpenAI claims attacks fell 54% to 0.2%</li><li>Looped models with no traces are harder to distill</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50748168" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">739 pts · 584 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The distillation debate dominates: if frontier labs figure out anti-distillation — OpenAI says its attack success rate fell from 54% to 0.2% — the lag could widen, though others call it an arms race that looped models (reasoning by gradient descent, no traces to copy) may settle anyway. The other camp is content: with a cheap open model at this level, &#x27;it&#x27;d be more than enough for the rest of my life&#x27; — and several note most daily work already runs fine on Qwen-class models on a gaming GPU.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">He quit big tech, built 300k lines with AI in 5 months — and says both camps are wrong</h2>
+            <p class="body">James Stryker, a product-design engineer with 23 years at big tech, quit in April to test how much useful work one person can do with AI — and shipped DrawSolve, an engineering calculator that turns a hand sketch into answers in minutes. Five months of 100+ hour weeks, 300k+ lines of code, a test suite three-quarters the size of the product.</p>
+<div class="brief">
+<section class="brief-group"><h3>What he built</h3><ul><li>Engineering calculator from a sketch or whiteboard photo</li><li>LLM interprets the sketch, picks the governing physics</li><li>LLM never touches the numerical math — the design boundary</li></ul></section>
+<section class="brief-group"><h3>The surprise</h3><ul><li>Newer models obsoleted his 89-step pipeline — 15 steps, ~100k LOC deleted</li><li>AI removes the easy work and leaves the hard decisions</li><li>Agents pile on complexity instead of finding root causes</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>&#x27;LOC isn&#x27;t a great metric&#x27; — he agrees, it was a scale proxy</li><li>The LLM-out-of-the-math boundary is the part engineers respect</li><li>dang flagged his comments as AI-generated text, which HN bans</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://drawsolve.com/blog/building-with-ai" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50754860" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">724 pts · 368 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread&#x27;s most-read exchange is about the numbers: LOC is a weak metric, and the author concedes it — he included it as a hardware engineer writing software for the first time, trying to convey scale. The substantive praise is for the architecture: keeping the LLM completely out of the numerical math, using it only to interpret sketches and choose the physics. And the meta-drama: dang notes several of the author&#x27;s comments were killed as generated text, which HN&#x27;s guidelines ban — sparking a side debate about whether his writing actually reads as AI.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">MiniMax-M4: a 2.74T-parameter open-weight MoE — but the weights aren&#x27;t out yet</h2>
+            <p class="body">MiniMax announced M4, an open-weight, natively multimodal Mixture-of-Experts model with 2.74 trillion total parameters and 66B active per token, with a 1M-token context window. The catch, in the README itself: &#x27;We will release the weights soon&#x27; — the tech report is out, the weights aren&#x27;t.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>2.74T total / 66B active MoE; natively multimodal</li><li>1M-token context window</li><li>MiniMax Sparse Attention 2 + MFlashKV, KV cache offloaded to SSD</li></ul></section>
+<section class="brief-group"><h3>The pitch</h3><ul><li>Model–system co-design to push hardware to the &#x27;power wall&#x27;</li><li>Usable across a broader range of accelerators</li><li>Compute efficiency as the scaling strategy</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Another model in the GLM-5.3 / DeepSeek-4.1 tier</li><li>The gap to the top three is the question — &#x27;give it three months&#x27;</li><li>Margins, not benchmarks, decide the token business</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50747624" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">537 pts · 182 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The framing fight is the thread: several readers see a crowded second tier — GLM 5.3, DeepSeek 4.1, now M4 — all clustered below Google, OpenAI and Anthropic, and ask what breaks the pattern. The optimists say three months is a long time in this race; the chip angle gets raised (only one of the named companies makes its own silicon); and the business read is that tokens are a margins game, where Google&#x27;s full stack — cheap inference, enterprise provisioning — is the one to beat.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Tailscale v1.106 ships hybrid post-quantum key exchange</h2>
+            <p class="body">Tailscale v1.106 adds hybrid post-quantum key exchange, the first step of its PQC transition — a direct response to the NSA&#x27;s Dec 2 advisory to accelerate the move off RSA and elliptic curves. Two devices on v1.106 or later automatically use the hybrid handshake, protecting traffic against &#x27;harvest now, decrypt later&#x27; attacks; cryptographer Deirdre Connolly reviewed the protocol change.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Hybrid handshake in v1.106, automatic between updated peers</li><li>Protects against harvest-now-decrypt-later</li><li>Protocol change reviewed by Deirdre Connolly</li></ul></section>
+<section class="brief-group"><h3>The context</h3><ul><li>NSA Dec 2: accelerate PQC, citing undisclosed AI-lab discoveries</li><li>Decade-old guidance: off RSA/ECC by end of 2030</li><li>Tailscale started its transition earlier this year</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Feels like Y2K — sudden, then fine because people fix the important things</li><li>Y2K38 jokes follow: prompt-engineering the 2038 fixes</li><li>The suddenness is the difference this time</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://tailscale.com/blog/pqc-key-exchange" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50750276" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">473 pts · 88 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The mood is Y2K nostalgia with a nervous edge — &#x27;this really feels like Y2K&#x27; is the top sentiment, followed by Y2K38 jokes about retirement plans and prompt-engineering the 2038 fixes. The sober version of the same point: Y2K ended fine because people fixed the important things in time, and the hope is this plays out the same way — the difference being how sudden this one arrived.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Laravel for COBOL: the framework port nobody asked for, now with batch jobs</h2>
+            <p class="body">Laravel for COBOL is a satirical, unofficial parody port — the Laravel developer experience, rebuilt for a language from 1959. Its README says it plainly: &#x27;Ship confidently. Understand optionally.&#x27; It is not affiliated with Laravel; it&#x27;s part of a collection of &#x27;Laravel ports nobody asked for&#x27; alongside Rust, Go, BASIC and emoji.</p>
+<div class="brief">
+<section class="brief-group"><h3>The joke, documented</h3><ul><li>80 requests/sec, p99 ~250ms, 188 lines of code per endpoint</li><li>Badges: &#x27;COBOL since 1959&#x27;, &#x27;Build: batch job queued&#x27;, &#x27;Understanding: optional&#x27;</li><li>&#x27;Benchmarked&#x27; on a $5 VPS — run it yourself with ./cobtisan benchmark</li></ul></section>
+<section class="brief-group"><h3>The premise</h3><ul><li>As AI agents write more code, the language matters less</li><li>Developers &#x27;should never be limited by their choice of programming language&#x27;</li><li>So why stop at Rust or Go?</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Ex-mainframe ops vouch for COBOL&#x27;s readability</li><li>90% of a program is trivial to follow; the other 10% needs veterans</li><li>&#x27;Understanding the codebase — not on the roadmap&#x27;</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/pihedy/laravel-cobol" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50748433" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">461 pts · 161 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The README&#x27;s own punchline does most of the work — &#x27;Understanding the codebase: not on the roadmap&#x27; is the most-quoted line, and the mission statement about never being limited by your language gets quoted back with affection. The warmest replies are from engineers who actually supported COBOL on IBM mainframes: the code itself was readable, they say — it was the grammar, middleware and hardware around it that took twenty veterans to explain.</p>
+            </div>
+          </div>
+        </article>
+
+                                                                                                <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Chrome will stop trusting P-256 CA keys on March 15, 2027 — three months&#x27; notice</h2>
+            <p class="body">Chrome will stop trusting certificate-authority keys using ECDSA P-256 (secp256r1) on March 15, 2027 — sites chaining to a P-256 CA get a full-page interstitial after that date. The fix: a new certificate from a CA that doesn&#x27;t use a P-256 key, ideally CNSA 1.0 compliant, plus hybrid ML-KEM key agreement (X25519MLKEM768) for the traffic itself.</p>
+<div class="brief">
+<section class="brief-group"><h3>The deadline</h3><ul><li>March 15, 2027 — about three months out</li><li>Targets CA keys, roots and intermediates, not just leaf certs</li><li>All impacted CAs already notified; check your chain now</li></ul></section>
+<section class="brief-group"><h3>What to do</h3><ul><li>Reissue from a non-P-256 CA, ideally CNSA 1.0 compliant</li><li>Adopt X25519MLKEM768 hybrid key agreement</li><li>Merkle Tree Certificates for full PQ auth — Chrome support early next year</li></ul></section>
+<section class="brief-group"><h3>HN take</h3><ul><li>Unusually aggressive window for CA keys</li><li>But Chrome has pushed deadlines before — see Manifest v2</li><li>Managed CDNs and ACME auto-renewal should rotate smoothly; manual TLS is the risk</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50756729" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">387 pts · 207 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The deadline is the argument: three months is unusually aggressive for CA-key deprecation, and operators with manual TLS termination are the ones who need to move now — managed CDNs and auto-renewing ACME clients should rotate once CAs flip their default intermediates. The skeptics note Chrome has set tight deadlines and pushed them before. And the thread&#x27;s open question: the post never says what exactly is wrong with P-256 — Bruce Schneier&#x27;s blog, citing a reliable source, says P-256 was broken, with the caveat that cryptographers mean something specific by &#x27;broken.&#x27;</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. Rex drops the waitlist: Superlogical's 'magical' terminal is open to everyone\n\nSuperlogical opened Rex to everyone on Dec 3, removing the waitlist after two months of beta with just under 140,000 invited testers. It's a native terminal frontend on a multiplexer backend: sessions persist on a Rex server and follow you across Mac, iPhone, iPad, Linux, Windows and FreeBSD.\n\nWhat shipped:\n- Waitlist gone \u2014 no invite or account needed\n- macOS flagship app + iPhone/iPad clients + server for Linux, Windows, FreeBSD\n- Sessions survive disconnect, crash and reboot, resume anywhere\n\nWhat it is:\n- Terminal frontend + multiplexer backend, built for agents\n- Activity Mode groups processes: working, waiting on you, done\n- 41 themes, command palette, custom keybindings\n\nHN take:\n- Testers call it slick \u2014 already a daily driver for tens of thousands\n- Closed source is the sore point; it sits on open-source libghostty\n- Some won't touch a closed terminal; others note Claude Code is closed too\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-1",
+          "2": "2. Prelude 9B: Europe's first fully open LLM ships with its training data\n\nOpenEuroLLM released Prelude 9B, a dense 9B-parameter base model trained on the Leonardo supercomputer on about 10 trillion tokens across 35 languages. Everything is Apache 2.0 \u2014 weights, checkpoints, training data, code, W&B logs and evals \u2014 which is the part HN keeps coming back to.\n\nWhat shipped:\n- Dense 9B text-only base model, first from OpenEuroLLM\n- Pre- and post-anneal checkpoints plus intermediate ones\n- Instruct version coming in the next few weeks\n\nFully open, end to end:\n- Training data included \u2014 rare for a model release\n- Training config, code, W&B logs and eval results\n- All under Apache 2.0\n\nThe numbers:\n- ~10T tokens on 1,024 GPUs; 256k context, extended from 4K\n- 80% English/math/code, 20% other European languages\n- Competitive with other open models at this scale\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-2",
+          "3": "3. Cloudflare pulls its fully post-quantum deadline forward to 2027\n\nCloudflare is accelerating its plan to be fully post-quantum from 2029 to 2027, citing its own risk analysis and this week's NSA/CISA/ONCD joint statement. 73% of browser connections to Cloudflare are already post-quantum encrypted \u2014 the remaining work is the WebPKI side: post-quantum certificates and a post-quantum certificate authority.\n\nThe acceleration:\n- Fully post-quantum in 2027, two years earlier than planned\n- 73% of browser connections already PQ-encrypted\n- Second reason now: AI-accelerated research, not just quantum computers\n\nWhat's left:\n- Certificates still classical \u2014 identity, not just encryption\n- Merkle Tree Certificates and a PQ certificate authority\n- Every RSA/ECC-dependent system must move\n\nHN take:\n- 'Don't let this become a marketing point' \u2014 non-Cloudflare sites still exposed\n- Skepticism link: can an attacker purchase weakened standardization?\n- Some smell lobbying: a handful of firms pushing adoption\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-3",
+          "4": "4. Qwen4-35B-A3B: 35B total, 3B active, 1M context \u2014 Alibaba's open MoE lands\n\nAlibaba released Qwen4-35B-A3B, a 35-billion-parameter MoE with only 3B active per token, built on a hybrid of linear and sparse attention with a native 1M-token context window. It's Apache 2.0 and runs in Transformers, vLLM and SGLang \u2014 and the community immediately started quantizing it for local rigs.\n\nWhat shipped:\n- 35B total / 3B active MoE; hybrid linear + sparse attention\n- 1M-token context, drastically smaller KV cache\n- Apache 2.0; Transformers, vLLM, SGLang, TokenSpeed\n\nBuilt for local:\n- Unsloth GGUF quants out within hours, with quant charts\n- Engram SSD offload \u2014 part of the model streams from SSD\n- 3-bit GGUF reportedly runs on 18GB RAM\n\nHN take:\n- Efficiency is the story, not raw scale\n- Qwen4-Max is the agentic flagship above it\n- Open Qwen4 series still rolling out\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-4",
+          "5": "5. Open-weight models are 3\u20136 months behind the frontier \u2014 measured, not vibes\n\nSebastian Raschka plotted the open-weight lag from May 2024 to December 2026 on the Artificial Analysis Progress Index: at release, flagship open models trailed the proprietary frontier by roughly 2\u20136 months. As of Dec 3, the best open model (Kimi K3.1 Pro, 337) sits 93 days behind Claude Fable 5.1; the best US open model (Amazon Ergo, 323) is 177 days back.\n\nThe numbers:\n- Kimi K3.1 Pro 337 \u2014 93 days behind, was 64 at launch Nov 4\n- Amazon Ergo 323 \u2014 177 days behind, was 175 at launch Dec 1\n- Llama 3.1 405B 71d, DeepSeek-R1 130d, Kimi K3 95d at launch\n\nThe method:\n- Score at weights-public date vs first proprietary model to reach it\n- Artificial Analysis Progress Index v1 as the common scale\n- Evaluations change between versions, so the index normalizes\n\nHN take:\n- Chinese and US open leaders about 3 months apart\n- Anti-distillation could widen the gap \u2014 OpenAI claims attacks fell 54% to 0.2%\n- Looped models with no traces are harder to distill\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-5",
+          "6": "6. He quit big tech, built 300k lines with AI in 5 months \u2014 and says both camps are wrong\n\nJames Stryker, a product-design engineer with 23 years at big tech, quit in April to test how much useful work one person can do with AI \u2014 and shipped DrawSolve, an engineering calculator that turns a hand sketch into answers in minutes. Five months of 100+ hour weeks, 300k+ lines of code, a test suite three-quarters the size of the product.\n\nWhat he built:\n- Engineering calculator from a sketch or whiteboard photo\n- LLM interprets the sketch, picks the governing physics\n- LLM never touches the numerical math \u2014 the design boundary\n\nThe surprise:\n- Newer models obsoleted his 89-step pipeline \u2014 15 steps, ~100k LOC deleted\n- AI removes the easy work and leaves the hard decisions\n- Agents pile on complexity instead of finding root causes\n\nHN take:\n- 'LOC isn't a great metric' \u2014 he agrees, it was a scale proxy\n- The LLM-out-of-the-math boundary is the part engineers respect\n- dang flagged his comments as AI-generated text, which HN bans\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-6",
+          "7": "7. MiniMax-M4: a 2.74T-parameter open-weight MoE \u2014 but the weights aren't out yet\n\nMiniMax announced M4, an open-weight, natively multimodal Mixture-of-Experts model with 2.74 trillion total parameters and 66B active per token, with a 1M-token context window. The catch, in the README itself: 'We will release the weights soon' \u2014 the tech report is out, the weights aren't.\n\nWhat shipped:\n- 2.74T total / 66B active MoE; natively multimodal\n- 1M-token context window\n- MiniMax Sparse Attention 2 + MFlashKV, KV cache offloaded to SSD\n\nThe pitch:\n- Model\u2013system co-design to push hardware to the 'power wall'\n- Usable across a broader range of accelerators\n- Compute efficiency as the scaling strategy\n\nHN take:\n- Another model in the GLM-5.3 / DeepSeek-4.1 tier\n- The gap to the top three is the question \u2014 'give it three months'\n- Margins, not benchmarks, decide the token business\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-7",
+          "8": "8. Tailscale v1.106 ships hybrid post-quantum key exchange\n\nTailscale v1.106 adds hybrid post-quantum key exchange, the first step of its PQC transition \u2014 a direct response to the NSA's Dec 2 advisory to accelerate the move off RSA and elliptic curves. Two devices on v1.106 or later automatically use the hybrid handshake, protecting traffic against 'harvest now, decrypt later' attacks; cryptographer Deirdre Connolly reviewed the protocol change.\n\nWhat shipped:\n- Hybrid handshake in v1.106, automatic between updated peers\n- Protects against harvest-now-decrypt-later\n- Protocol change reviewed by Deirdre Connolly\n\nThe context:\n- NSA Dec 2: accelerate PQC, citing undisclosed AI-lab discoveries\n- Decade-old guidance: off RSA/ECC by end of 2030\n- Tailscale started its transition earlier this year\n\nHN take:\n- Feels like Y2K \u2014 sudden, then fine because people fix the important things\n- Y2K38 jokes follow: prompt-engineering the 2038 fixes\n- The suddenness is the difference this time\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-8",
+          "9": "9. Laravel for COBOL: the framework port nobody asked for, now with batch jobs\n\nLaravel for COBOL is a satirical, unofficial parody port \u2014 the Laravel developer experience, rebuilt for a language from 1959. Its README says it plainly: 'Ship confidently. Understand optionally.' It is not affiliated with Laravel; it's part of a collection of 'Laravel ports nobody asked for' alongside Rust, Go, BASIC and emoji.\n\nThe joke, documented:\n- 80 requests/sec, p99 ~250ms, 188 lines of code per endpoint\n- Badges: 'COBOL since 1959', 'Build: batch job queued', 'Understanding: optional'\n- 'Benchmarked' on a $5 VPS \u2014 run it yourself with ./cobtisan benchmark\n\nThe premise:\n- As AI agents write more code, the language matters less\n- Developers 'should never be limited by their choice of programming language'\n- So why stop at Rust or Go?\n\nHN take:\n- Ex-mainframe ops vouch for COBOL's readability\n- 90% of a program is trivial to follow; the other 10% needs veterans\n- 'Understanding the codebase \u2014 not on the roadmap'\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-9",
+          "10": "10. Chrome will stop trusting P-256 CA keys on March 15, 2027 \u2014 three months' notice\n\nChrome will stop trusting certificate-authority keys using ECDSA P-256 (secp256r1) on March 15, 2027 \u2014 sites chaining to a P-256 CA get a full-page interstitial after that date. The fix: a new certificate from a CA that doesn't use a P-256 key, ideally CNSA 1.0 compliant, plus hybrid ML-KEM key agreement (X25519MLKEM768) for the traffic itself.\n\nThe deadline:\n- March 15, 2027 \u2014 about three months out\n- Targets CA keys, roots and intermediates, not just leaf certs\n- All impacted CAs already notified; check your chain now\n\nWhat to do:\n- Reissue from a non-P-256 CA, ideally CNSA 1.0 compliant\n- Adopt X25519MLKEM768 hybrid key agreement\n- Merkle Tree Certificates for full PQ auth \u2014 Chrome support early next year\n\nHN take:\n- Unusually aggressive window for CA keys\n- But Chrome has pushed deadlines before \u2014 see Manifest v2\n- Managed CDNs and ACME auto-renewal should rotate smoothly; manual TLS is the risk\n\nhttps://tk3369.github.io/hn-daily/2026-12-04/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
