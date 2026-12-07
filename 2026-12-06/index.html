@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Sunday, December 6, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Sunday, December 6, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-06 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">Anthropic and OpenAI confirm AI found real weaknesses in the crypto protecting the internet</h2>
+            <p class="body">Anthropic and OpenAI jointly confirmed that researchers at both labs, testing unreleased models, separately found weaknesses in the mathematics behind some of the cryptography protecting the internet — weaknesses that always existed, not a quantum break, and not affecting NIST’s post-quantum standards. Both labs reported to the US government, are pulling their own post-quantum migration forward to the first half of 2027, and will not publish their methods or exact timelines.</p>
+<div class="brief">
+<section class="brief-group"><h3>What they found</h3><ul><li>Weaknesses in the underlying math, always existed — not an immediate public threat</li><li>NIST post-quantum standards unaffected; unrelated to Anthropic’s lattice papers</li><li>Government referred to the discoveries in its December 2 announcement</li></ul></section><section class="brief-group"><h3>What happens next</h3><ul><li>Both labs migrate their own systems to PQC by H1 2027, critical systems earlier</li><li>Full support for the government’s call to speed up the move to post-quantum crypto</li><li>New safeguards so commercial and internal models can’t help develop new attacks</li></ul></section><section class="brief-group"><h3>The guardrails</h3><ul><li>Findings restricted, security tightened around the most capable models</li><li>No published methods or discovery timelines — defenders get time, attackers get nothing</li><li>Slowing legitimate research won’t stop adversaries finding the same thing</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50775641" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1168 pts · 776 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is mostly rumor-mill forensics. The leading theory, via John D. Cook and cryptographer Alfred Menezes, is a new n^(1/3) discrete-log algorithm cutting an N-bit curve from N/2 to N/3 bits of security, with RSA untouched. Others argue the labs should just say what they found instead of letting uncertainty drive a panicked migration, and joke that most teams will slap Cloudflare in front, tick the post-quantum box green in a spreadsheet, and call it a day.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Mistral Vibe: Le Chat reborn as a coding agent for chonky codebases</h2>
+            <p class="body">Mistral rebranded Le Chat as Vibe, one product combining the chat assistant with a coding agent, pitched at large codebases — full-context reasoning across services and APIs, async agents that write, test and open PRs overnight, and EU-hosted models (Mistral’s own, plus GLM and DeepSeek). Pro is $14.99/mo, Teams $24.99/user/mo, with on-prem and private-cloud deployment for enterprise.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Chat assistant + coding agent in a single product; Le Chat history carries over</li><li>CLI plus VS Code, JetBrains and Zed via ACP; remote agents you teleport back from</li><li>100+ tool integrations, MCP support, voice input powered by Voxtral</li></ul></section><section class="brief-group"><h3>The pitch</h3><ul><li>Reason across whole services, APIs and modules before every change</li><li>Scaffold multi-file features with tests, types and docs from one prompt</li><li>Delegate overnight coding; agents write, test and open PRs while the team sleeps</li></ul></section><section class="brief-group"><h3>The catch</h3><ul><li>Since Dec 1 Mistral restricts subscriptions to its own harness — no third-party OpenCode/Pi</li><li>HN calls it the dumbest move: the harness isn’t good enough yet</li><li>A community package already re-enables Pi with Mistral models</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50774578" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">450 pts · 152 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Hands-on reports say chat is roughly Claude-parity but coding still lags Opus, with the “--yolo” flag fixing the permission-nagging that makes the harness painful. The Dec 1 harness lock-in drew the sharpest criticism — one commenter managed significant work with Mistral Large 4 but can’t justify API prices now, and another notes OpenAI explicitly allows third-party tooling while Anthropic put the same decision on hold. The counter-view: other harnesses still work, just with less included usage.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">The bitter lesson for agent memory: just let the model search the raw log</h2>
+            <p class="body">Hatchery’s essay applies Sutton’s bitter lesson to agent memory: letting an agent run SQL and full-text search over its own immutable event log beats or matches specialised memory systems (Mem0, Supermemory, Graphon) on every major benchmark — and scales with model intelligence. Compression into a memory store guesses at future queries and throws information away; deferring compression to query time doesn’t.</p>
+<div class="brief">
+<section class="brief-group"><h3>The results</h3><ul><li>Raw-log scores 85.7% on DolphinBench at $4.73 vs Graphon 84.0% at $11.84, Mem0 70.7% at $96.21</li><li>Leads LongMemEval V1 (94.6% S, 92.2% M) and all four BEAM sizes up to 10M tokens</li><li>Stronger models gain more: GPT-6.1 Sol hits 93.8% on DolphinBench, +13.8 on BEAM-10M</li></ul></section><section class="brief-group"><h3>The design</h3><ul><li>Three tiers over an immutable log: L0 hot cache, L1 high-scent index, L2 the lossless event log</li><li>Memory as cache for frequent facts, as index to cut search hops for everything else</li><li>Mirrors a computer’s memory hierarchy, from CPU cache down to disk</li></ul></section><section class="brief-group"><h3>The caveat</h3><ul><li>“Dreaming” (sleep-time wiki consolidation) helps weaker models but adds nothing on the strongest</li><li>Opus 5.5 and GPT-6.1 Terra reconstruct what they need from the raw log</li><li>Latency-sensitive apps may still want a cache — searching every query costs inference</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50779419" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">422 pts · 138 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The author showed up in-thread to note the essay articulated what people were already latently feeling. The most-liked reframing asks whether we need memory systems at all, or just need to stop forgetting information. Others note naive memory systems mis-generalise without temporality or scope and start “lawyer-ing” when you contradict an old statement, and that quadratic attention is indispensable for the same reason: you can’t predict in advance what past data will matter.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">OpenBridge: an open design standard for ship bridges and industrial UIs</h2>
+            <p class="body">OpenBridge is an open-source design system for maritime and industrial interfaces, built since 2017 by the Ocean Industries Concept Lab at Oslo’s architecture school with Norwegian Research Council, Lloyd’s Register Foundation and EU funding, aligned to IEC 62288, IMO guidelines and DNV class notations. It ships a component library, code repo, icon set and design cases — standardised layouts that cut training, development and procurement cost.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>Open-source guidelines + coded components for ship bridges and industrial HMI</li><li>Consistent, user-centred UI reduces operator error and improves efficiency</li><li>Uniform design lets crews work across different vendors’ systems</li></ul></section><section class="brief-group"><h3>Why it exists</h3><ul><li>Industrial UIs were vendor-siloed and inconsistent, raising training cost and error risk</li><li>Standardisation is the pitch: lower cost, faster learning, future-ready for AR and remote ops</li><li>Compliance with maritime regulations is built into the guideline</li></ul></section><section class="brief-group"><h3>The debate</h3><ul><li>HN split on the demo’s typography — big numbers, tiny units, figures separated from labels</li><li>One side calls it objectively poor design: two bare “30”s you must tell apart from memory</li><li>The other says experts who stare at the panel all day don’t need labels, like pilots</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.openbridge.no" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50778049" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">388 pts · 90 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top thread is a usability fight over the demo widgets, with the counter-argument that static labels waste space for operators who have looked at the panel thousands of times. A third angle reframes the whole look: bridges run near-dark so crews can see outside, which explains the low-contrast dusk palette — the opposite of aviation, where you can almost fly without vision. And one commenter pushes back on credential-deference: a serious funder list doesn’t by itself prove the design is good.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Yes, P-256 is probably cooked</h2>
+            <p class="body">int08h’s timeline of crypto week — the Nov 30 report that OpenAI told researchers to steer clear of crypto-breaking math, the Dec 2 NSA advisory and joint lab statements, Schneier hearing from a reliable source that ECC P-256 was broken — concludes P-256 probably offers far less than its assumed 128 bits of security, with the extent still unknown and no public paper spelling out the attack.</p>
+<div class="brief">
+<section class="brief-group"><h3>The timeline</h3><ul><li>Nov 30: OpenAI warns staff off integer factorisation, discrete logs, lattice problems</li><li>Dec 2: Cloudflare’s Matthew Prince hints at “post-AI” standards; joint lab statements land</li><li>Dec 3: Schneier’s source; Chrome to distrust P-256 CA keys March 15, 2027</li></ul></section><section class="brief-group"><h3>What’s still unknown</h3><ul><li>No public paper spells out what’s happening to P-256 or elliptic curves generally</li><li>Open questions: does the attack need signatures, a precomputed table, or just the public key?</li><li>Whether Curve25519, pairings, FROST, VOPRFs and BLS signatures fall too</li></ul></section><section class="brief-group"><h3>The industry response</h3><ul><li>Hybrids everywhere already: OpenSSH, Signal, Cloudflare, Apple iMessage shipped PQC years ago</li><li>Let’s Encrypt now recommends P-384 and RSA-3072 as client defaults</li><li>OpenSSH changed its default new key from Ed25519 to ECDSA on P-384</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.int08h.com/post/how-cooked-are-your-keys/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50775795" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">372 pts · 200 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The practical fallout dominates: eSIM registration worldwide runs on a P-256 root CA hardcoded into every eUICC chip, so a break could let a state actor clone eSIMs and harvest 2FA texts. Others note nation states have been harvesting encrypted traffic for years in hopes of decrypting it later — that future may be here — and that the fix “is gonna take forever”. The calmer replies point out there are enough implementation flaws around that attackers don’t need to crack the math at all.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">We need at least a third mobile OS</h2>
+            <p class="body">Gonçalo Valério migrated his first phone from Android to Ubuntu Touch in under an hour and argues the duopoly is the problem: Android was supposed to be the open alternative, but Google is steadily closing it — soon you may need Google’s paid permission, after a 24-hour process, to run software on your own device — while degoogled ROMs get blocked by Play Integrity. His candidates: SailfishOS, Nura (ex-postmarketOS) and Ubuntu Touch.</p>
+<div class="brief">
+<section class="brief-group"><h3>The diagnosis</h3><ul><li>Users and developers are losing control of devices they own</li><li>App stores and attestation lock apps to two foreign companies</li><li>Soon citizenship may effectively require being a customer of both</li></ul></section><section class="brief-group"><h3>The bar for an alternative</h3><ul><li>Open-source core, multiple stores, interoperability — not a closed Windows Phone repeat</li><li>Not a tiny hobbyist distro with no traction; needs enough users to attract investment</li><li>Best bet: put weight behind something that already exists and has a community</li></ul></section><section class="brief-group"><h3>The candidates</h3><ul><li>SailfishOS, Nura (formerly postmarketOS), Ubuntu Touch</li><li>Author will explore and test all three; doesn’t mind which one wins</li><li>Desktop freedom is the contrast: swap Windows for Linux, run what you like</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.ovalerio.net/archives/3359" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50776982" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">352 pts · 290 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top reply says regulation is the missing piece, not code — AI can now port Linux to unsupported devices in hours, and the app gap is closable. The counter is that banking, government ID and university apps can’t be vibe-coded, so open standards for critical apps are what a third OS really needs. Others note the practical split: carry a second device, or accept that a standards-compliant browser and functional websites would go a long way — but doubt it will ever happen.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Microsoft’s MAI Transcribe 2.5: an hour of audio in under 6 seconds</h2>
+            <p class="body">Microsoft released MAI Transcribe 2.5 — faster and more accurate than v2 on every dimension: 23% lower word error rate, 66% lower word diarization error rate in complex meetings, 10,000-term keyword biasing, 65 languages, an hour of audio in under 6 seconds, at $0.10 per hour. It ranks first on FLEURS across 64 languages at 4.5% average WER, ahead of Scribe v3, Gemini 3.5 Transcribe and GPT-Transcribe.</p>
+<div class="brief">
+<section class="brief-group"><h3>The numbers</h3><ul><li>23% relative WER cut vs v2; 66% WDER cut in complex meetings</li><li>4.5% average WER on FLEURS; lowest error rate on the WildASR noisy-audio benchmark</li><li>7.5x faster than Scribe v3, 8.7x than GPT-Transcribe, 3.7x than Gemini 3.5 Transcribe</li></ul></section><section class="brief-group"><h3>The features</h3><ul><li>10,000 keywords per request — 10x most rivals: catalogs, formularies, CRM lists, glossaries</li><li>Rarely used terms (drug names, SKUs, tickers, street names) spelled right first time</li><li>Better speaker diarization and word-level timestamps; 65 languages with auto-detection</li></ul></section><section class="brief-group"><h3>Where to get it</h3><ul><li>Available now through Microsoft Foundry, OpenRouter, Microsoft Labs and Vercel</li><li>$0.10 per hour of audio; transcripts ready the moment the meeting ends</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50780836" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">314 pts · 99 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>A Japanese startup reports it “completely blows all other models we’ve tested out of the water” on mixed Japanese-English meetings, especially against Teams’ built-in transcription. The privacy counter-thread is strong — several run Whisper locally on AMD hardware or macOS SpeechAnalyzer and say voice stays on-prem, cloud or nothing. And one reply notes the obvious: if it’s transformationally better than default Teams transcription, it won’t stay non-default for long.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">OpenSSH adds composite ML-DSA 87 / ECDSA P-384 keys</h2>
+            <p class="body">OpenSSH landed support for composite ML-DSA 87 / ECDSA P-384 host and user keys — a hybrid signature that stays valid only if both the post-quantum ML-DSA-87 and the classical P-384 hold. The commit wires the new key type through ssh-keygen, ssh-add, sshd host keys and ssh-keyscan, un-#if-0-ing ML-DSA-87 code that was already in the tree. It follows the crypto week’s P-256 news: P-384 is the classical half precisely because 384-bit curves are thought safe under the theorised attack.</p>
+<div class="brief">
+<section class="brief-group"><h3>What landed</h3><ul><li>mldsa87-p384 key type in ssh-keygen (-t mldsa87-p384), ssh-add, sshd host keys, ssh-keyscan</li><li>Cert variants included; host key files id_mldsa87_p384 / ssh_host_mldsa87_p384_key</li><li>ML-DSA-87 implementation un-disabled after sitting #if-0’d in the tree</li></ul></section><section class="brief-group"><h3>Why composite</h3><ul><li>Breaking it requires breaking both ML-DSA-87 and ECDSA P-384</li><li>A hedge while ML-DSA is young and P-256 is under a cloud</li><li>Strong hybrid classical+PQC is the pattern the week’s advisories keep pushing</li></ul></section><section class="brief-group"><h3>The context</h3><ul><li>OpenSSH already defaults new keys to ECDSA P-384 and key exchange to X25519+ML-KEM-768</li><li>ML-DSA-44/Ed25519 composite landed earlier; GitHub still doesn’t support ML-DSA SSH keys</li><li>Needs OpenSSL build (WITH_OPENSSL) for the P-384 half</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50781297" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">292 pts · 79 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is mostly about trust: SIMON, SPECK and Dual_EC_DRBG are cited as precedent for distrusting hastily pushed NSA-linked crypto, and one cryptographer notes the NSA refuses to discuss previous suspected backdoor attempts. The counter is that ML-DSA went through the NIST standardisation process and the composite design means an attacker must break both halves, so the time to carefully scrutinise these new solutions is now — ideally with frontier LLMs doing the scrutiny.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Snakes can cartwheel — and it’s 4x faster than slithering</h2>
+            <p class="body">Toho University researchers filmed dwarf reed snakes rolling at up to 3.7 m/s — about four times their fastest slither — while staying on a 20 cm-wide track. Slow-motion analysis showed the trick: the snake flings its body left then right, rolling alternate sides along the ground, while keeping its head elevated, forward and remarkably still — like a ballerina spotting through a pirouette.</p>
+<div class="brief">
+<section class="brief-group"><h3>The numbers</h3><ul><li>3.7 m/s top speed, ~4x fastest slither; 20 cm-wide track</li><li>Small Southeast Asian dwarf reed snakes, filmed from multiple angles</li><li>Published Dec 1; lead author Dr Yosuke Kojima, Toho University</li></ul></section><section class="brief-group"><h3>The mechanism</h3><ul><li>Not a whole-body roll: alternate sides hit the ground while an arched section swings around</li><li>Head stabilised through a surprisingly complex, coordinated set of movements</li><li>Limits disruption to the head and sensory organs while spinning repeatedly</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>A fast escape manoeuvre when faced with danger</li><li>The coordination is more complex than it looks — Kojima calls it more fascinating than funny</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.sciencefocus.com/news/snakes-cartwheel-footage" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50722008" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">271 pts · 54 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>HN immediately reached for the Australian hoop-snake folktale — the joke being that hoop snakes, long told to tourists alongside drop bears, turn out to be nearly real. Others note rolling animals are a known category (certain spiders do proper cartwheels) and that wheels in nature stay rare because they need flat ground, which evolution rarely provides. One commenter just wishes they’d used a sharper high-speed camera.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">I gave Claude a $100 drone and some instructions</h2>
+            <p class="body">Oleksandr Gorpynich hooked a $100 Ryze Tello drone to Claude — plain UDP commands, a depth model (Depth Anything V2) and a 0.35 m collision guard between the model and the rotors — and gave it one task: find a picture on the wall and centre it in frame. It worked. Each step takes ~9 seconds (6 s of it Claude thinking), and the author argues the point is bigger: dangerous, tireless work — search and rescue in rubble, disaster recovery — is what autonomous drones are for.</p>
+<div class="brief">
+<section class="brief-group"><h3>The setup</h3><ul><li>Ryze Tello: forward camera + height sensor, no obstacle sensing; its own Wi-Fi AP</li><li>Plain UDP on three ports: commands 8889, telemetry 8890, video 11111 (960×720 H.264, 30 fps)</li><li>Latest frame only for each decision; moves never retried — not idempotent in the real world</li></ul></section><section class="brief-group"><h3>The safety harness</h3><ul><li>Claude never sends commands directly — the harness decides what’s safe</li><li>Depth model + collision guard refuse moves closer than 0.35 m to anything seen</li><li>A frame matcher stops Claude claiming success it didn’t achieve; every step logged</li></ul></section><section class="brief-group"><h3>The bottleneck</h3><ul><li>~9 s per step: ~0.5 s picture, 0.1 s depth model, 5.6 s Claude, 2–3 s to execute</li><li>Next steps: lower latency, local inference on the hub (M3 Mac) or a Jetson on larger drones</li><li>Drones need millisecond decisions and SWaP-light models — the hard constraints</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://oleksgorpynich.com/blog/claude-drone" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50778976" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">267 pts · 100 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread’s framing is “$100M startups, now just a video stream patched to Claude” — a decade-old DARPA Subterranean Challenge vibe, done in a living room. The pushback is that the hard autonomy stack was paid for by someone else, and the modelling component is the part that got cheap. A side-thread debates whether HN commenters can even tell LLM-written comments apart anymore — “The x is the part worth y” is called a classic LLMism.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. Anthropic and OpenAI confirm AI found real weaknesses in the crypto protecting the internet\n\nAnthropic and OpenAI jointly confirmed that researchers at both labs, testing unreleased models, separately found weaknesses in the mathematics behind some of the cryptography protecting the internet \u2014 weaknesses that always existed, not a quantum break, and not affecting NIST\u2019s post-quantum standards. Both labs reported to the US government, are pulling their own post-quantum migration forward to the first half of 2027, and will not publish their methods or exact timelines.\n\nWhat they found:\n- Weaknesses in the underlying math, always existed \u2014 not an immediate public threat\n- NIST post-quantum standards unaffected; unrelated to Anthropic\u2019s lattice papers\n- Government referred to the discoveries in its December 2 announcement\n\nWhat happens next:\n- Both labs migrate their own systems to PQC by H1 2027, critical systems earlier\n- Full support for the government\u2019s call to speed up the move to post-quantum crypto\n- New safeguards so commercial and internal models can\u2019t help develop new attacks\n\nThe guardrails:\n- Findings restricted, security tightened around the most capable models\n- No published methods or discovery timelines \u2014 defenders get time, attackers get nothing\n- Slowing legitimate research won\u2019t stop adversaries finding the same thing\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-1",
+          "2": "2. Mistral Vibe: Le Chat reborn as a coding agent for chonky codebases\n\nMistral rebranded Le Chat as Vibe, one product combining the chat assistant with a coding agent, pitched at large codebases \u2014 full-context reasoning across services and APIs, async agents that write, test and open PRs overnight, and EU-hosted models (Mistral\u2019s own, plus GLM and DeepSeek). Pro is $14.99/mo, Teams $24.99/user/mo, with on-prem and private-cloud deployment for enterprise.\n\nWhat shipped:\n- Chat assistant + coding agent in a single product; Le Chat history carries over\n- CLI plus VS Code, JetBrains and Zed via ACP; remote agents you teleport back from\n- 100+ tool integrations, MCP support, voice input powered by Voxtral\n\nThe pitch:\n- Reason across whole services, APIs and modules before every change\n- Scaffold multi-file features with tests, types and docs from one prompt\n- Delegate overnight coding; agents write, test and open PRs while the team sleeps\n\nThe catch:\n- Since Dec 1 Mistral restricts subscriptions to its own harness \u2014 no third-party OpenCode/Pi\n- HN calls it the dumbest move: the harness isn\u2019t good enough yet\n- A community package already re-enables Pi with Mistral models\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-2",
+          "3": "3. The bitter lesson for agent memory: just let the model search the raw log\n\nHatchery\u2019s essay applies Sutton\u2019s bitter lesson to agent memory: letting an agent run SQL and full-text search over its own immutable event log beats or matches specialised memory systems (Mem0, Supermemory, Graphon) on every major benchmark \u2014 and scales with model intelligence. Compression into a memory store guesses at future queries and throws information away; deferring compression to query time doesn\u2019t.\n\nThe results:\n- Raw-log scores 85.7% on DolphinBench at $4.73 vs Graphon 84.0% at $11.84, Mem0 70.7% at $96.21\n- Leads LongMemEval V1 (94.6% S, 92.2% M) and all four BEAM sizes up to 10M tokens\n- Stronger models gain more: GPT-6.1 Sol hits 93.8% on DolphinBench, +13.8 on BEAM-10M\n\nThe design:\n- Three tiers over an immutable log: L0 hot cache, L1 high-scent index, L2 the lossless event log\n- Memory as cache for frequent facts, as index to cut search hops for everything else\n- Mirrors a computer\u2019s memory hierarchy, from CPU cache down to disk\n\nThe caveat:\n- \u201cDreaming\u201d (sleep-time wiki consolidation) helps weaker models but adds nothing on the strongest\n- Opus 5.5 and GPT-6.1 Terra reconstruct what they need from the raw log\n- Latency-sensitive apps may still want a cache \u2014 searching every query costs inference\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-3",
+          "4": "4. OpenBridge: an open design standard for ship bridges and industrial UIs\n\nOpenBridge is an open-source design system for maritime and industrial interfaces, built since 2017 by the Ocean Industries Concept Lab at Oslo\u2019s architecture school with Norwegian Research Council, Lloyd\u2019s Register Foundation and EU funding, aligned to IEC 62288, IMO guidelines and DNV class notations. It ships a component library, code repo, icon set and design cases \u2014 standardised layouts that cut training, development and procurement cost.\n\nWhat it is:\n- Open-source guidelines + coded components for ship bridges and industrial HMI\n- Consistent, user-centred UI reduces operator error and improves efficiency\n- Uniform design lets crews work across different vendors\u2019 systems\n\nWhy it exists:\n- Industrial UIs were vendor-siloed and inconsistent, raising training cost and error risk\n- Standardisation is the pitch: lower cost, faster learning, future-ready for AR and remote ops\n- Compliance with maritime regulations is built into the guideline\n\nThe debate:\n- HN split on the demo\u2019s typography \u2014 big numbers, tiny units, figures separated from labels\n- One side calls it objectively poor design: two bare \u201c30\u201ds you must tell apart from memory\n- The other says experts who stare at the panel all day don\u2019t need labels, like pilots\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-4",
+          "5": "5. Yes, P-256 is probably cooked\n\nint08h\u2019s timeline of crypto week \u2014 the Nov 30 report that OpenAI told researchers to steer clear of crypto-breaking math, the Dec 2 NSA advisory and joint lab statements, Schneier hearing from a reliable source that ECC P-256 was broken \u2014 concludes P-256 probably offers far less than its assumed 128 bits of security, with the extent still unknown and no public paper spelling out the attack.\n\nThe timeline:\n- Nov 30: OpenAI warns staff off integer factorisation, discrete logs, lattice problems\n- Dec 2: Cloudflare\u2019s Matthew Prince hints at \u201cpost-AI\u201d standards; joint lab statements land\n- Dec 3: Schneier\u2019s source; Chrome to distrust P-256 CA keys March 15, 2027\n\nWhat\u2019s still unknown:\n- No public paper spells out what\u2019s happening to P-256 or elliptic curves generally\n- Open questions: does the attack need signatures, a precomputed table, or just the public key?\n- Whether Curve25519, pairings, FROST, VOPRFs and BLS signatures fall too\n\nThe industry response:\n- Hybrids everywhere already: OpenSSH, Signal, Cloudflare, Apple iMessage shipped PQC years ago\n- Let\u2019s Encrypt now recommends P-384 and RSA-3072 as client defaults\n- OpenSSH changed its default new key from Ed25519 to ECDSA on P-384\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-5",
+          "6": "6. We need at least a third mobile OS\n\nGon\u00e7alo Val\u00e9rio migrated his first phone from Android to Ubuntu Touch in under an hour and argues the duopoly is the problem: Android was supposed to be the open alternative, but Google is steadily closing it \u2014 soon you may need Google\u2019s paid permission, after a 24-hour process, to run software on your own device \u2014 while degoogled ROMs get blocked by Play Integrity. His candidates: SailfishOS, Nura (ex-postmarketOS) and Ubuntu Touch.\n\nThe diagnosis:\n- Users and developers are losing control of devices they own\n- App stores and attestation lock apps to two foreign companies\n- Soon citizenship may effectively require being a customer of both\n\nThe bar for an alternative:\n- Open-source core, multiple stores, interoperability \u2014 not a closed Windows Phone repeat\n- Not a tiny hobbyist distro with no traction; needs enough users to attract investment\n- Best bet: put weight behind something that already exists and has a community\n\nThe candidates:\n- SailfishOS, Nura (formerly postmarketOS), Ubuntu Touch\n- Author will explore and test all three; doesn\u2019t mind which one wins\n- Desktop freedom is the contrast: swap Windows for Linux, run what you like\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-6",
+          "7": "7. Microsoft\u2019s MAI Transcribe 2.5: an hour of audio in under 6 seconds\n\nMicrosoft released MAI Transcribe 2.5 \u2014 faster and more accurate than v2 on every dimension: 23% lower word error rate, 66% lower word diarization error rate in complex meetings, 10,000-term keyword biasing, 65 languages, an hour of audio in under 6 seconds, at $0.10 per hour. It ranks first on FLEURS across 64 languages at 4.5% average WER, ahead of Scribe v3, Gemini 3.5 Transcribe and GPT-Transcribe.\n\nThe numbers:\n- 23% relative WER cut vs v2; 66% WDER cut in complex meetings\n- 4.5% average WER on FLEURS; lowest error rate on the WildASR noisy-audio benchmark\n- 7.5x faster than Scribe v3, 8.7x than GPT-Transcribe, 3.7x than Gemini 3.5 Transcribe\n\nThe features:\n- 10,000 keywords per request \u2014 10x most rivals: catalogs, formularies, CRM lists, glossaries\n- Rarely used terms (drug names, SKUs, tickers, street names) spelled right first time\n- Better speaker diarization and word-level timestamps; 65 languages with auto-detection\n\nWhere to get it:\n- Available now through Microsoft Foundry, OpenRouter, Microsoft Labs and Vercel\n- $0.10 per hour of audio; transcripts ready the moment the meeting ends\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-7",
+          "8": "8. OpenSSH adds composite ML-DSA 87 / ECDSA P-384 keys\n\nOpenSSH landed support for composite ML-DSA 87 / ECDSA P-384 host and user keys \u2014 a hybrid signature that stays valid only if both the post-quantum ML-DSA-87 and the classical P-384 hold. The commit wires the new key type through ssh-keygen, ssh-add, sshd host keys and ssh-keyscan, un-#if-0-ing ML-DSA-87 code that was already in the tree. It follows the crypto week\u2019s P-256 news: P-384 is the classical half precisely because 384-bit curves are thought safe under the theorised attack.\n\nWhat landed:\n- mldsa87-p384 key type in ssh-keygen (-t mldsa87-p384), ssh-add, sshd host keys, ssh-keyscan\n- Cert variants included; host key files id_mldsa87_p384 / ssh_host_mldsa87_p384_key\n- ML-DSA-87 implementation un-disabled after sitting #if-0\u2019d in the tree\n\nWhy composite:\n- Breaking it requires breaking both ML-DSA-87 and ECDSA P-384\n- A hedge while ML-DSA is young and P-256 is under a cloud\n- Strong hybrid classical+PQC is the pattern the week\u2019s advisories keep pushing\n\nThe context:\n- OpenSSH already defaults new keys to ECDSA P-384 and key exchange to X25519+ML-KEM-768\n- ML-DSA-44/Ed25519 composite landed earlier; GitHub still doesn\u2019t support ML-DSA SSH keys\n- Needs OpenSSL build (WITH_OPENSSL) for the P-384 half\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-8",
+          "9": "9. Snakes can cartwheel \u2014 and it\u2019s 4x faster than slithering\n\nToho University researchers filmed dwarf reed snakes rolling at up to 3.7 m/s \u2014 about four times their fastest slither \u2014 while staying on a 20 cm-wide track. Slow-motion analysis showed the trick: the snake flings its body left then right, rolling alternate sides along the ground, while keeping its head elevated, forward and remarkably still \u2014 like a ballerina spotting through a pirouette.\n\nThe numbers:\n- 3.7 m/s top speed, ~4x fastest slither; 20 cm-wide track\n- Small Southeast Asian dwarf reed snakes, filmed from multiple angles\n- Published Dec 1; lead author Dr Yosuke Kojima, Toho University\n\nThe mechanism:\n- Not a whole-body roll: alternate sides hit the ground while an arched section swings around\n- Head stabilised through a surprisingly complex, coordinated set of movements\n- Limits disruption to the head and sensory organs while spinning repeatedly\n\nWhy it matters:\n- A fast escape manoeuvre when faced with danger\n- The coordination is more complex than it looks \u2014 Kojima calls it more fascinating than funny\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-9",
+          "10": "10. I gave Claude a $100 drone and some instructions\n\nOleksandr Gorpynich hooked a $100 Ryze Tello drone to Claude \u2014 plain UDP commands, a depth model (Depth Anything V2) and a 0.35 m collision guard between the model and the rotors \u2014 and gave it one task: find a picture on the wall and centre it in frame. It worked. Each step takes ~9 seconds (6 s of it Claude thinking), and the author argues the point is bigger: dangerous, tireless work \u2014 search and rescue in rubble, disaster recovery \u2014 is what autonomous drones are for.\n\nThe setup:\n- Ryze Tello: forward camera + height sensor, no obstacle sensing; its own Wi-Fi AP\n- Plain UDP on three ports: commands 8889, telemetry 8890, video 11111 (960\u00d7720 H.264, 30 fps)\n- Latest frame only for each decision; moves never retried \u2014 not idempotent in the real world\n\nThe safety harness:\n- Claude never sends commands directly \u2014 the harness decides what\u2019s safe\n- Depth model + collision guard refuse moves closer than 0.35 m to anything seen\n- A frame matcher stops Claude claiming success it didn\u2019t achieve; every step logged\n\nThe bottleneck:\n- ~9 s per step: ~0.5 s picture, 0.1 s depth model, 5.6 s Claude, 2\u20133 s to execute\n- Next steps: lower latency, local inference on the hub (M3 Mac) or a Jetson on larger drones\n- Drones need millisecond decisions and SWaP-light models \u2014 the hard constraints\n\nhttps://tk3369.github.io/hn-daily/2026-12-06/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
