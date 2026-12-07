@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Monday, December 7, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Monday, December 7, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-07 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">Pelican Ride: a 3D ASCII pelican on a bicycle, rendered in a single &lt;pre&gt;</h2>
+            <p class="body">A 3D ASCII pelican riding a bicycle, rendered live in a single &lt;pre&gt; element — drag to orbit, scroll for cadence, space to hop, click the pelican to squawk. Pure web craft: a full 3D scene, ASCII-shaded, running in the browser with no libraries in sight. The repo is on GitHub for anyone who wants to see how the renderer works.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>A 3D pelican on a bicycle, ASCII-rendered live in one &lt;pre&gt;</li><li>Drag to orbit, scroll for cadence, shift+scroll to zoom, space to hop</li><li>Click the pelican to squawk, the basket or sky for a fish, B for the bell</li></ul></section><section class="brief-group"><h3>Why it landed</h3><ul><li>Pure web craft — no frameworks, just a character grid redrawn every tick</li><li>Interactive from the first second; zooming out reveals more detail</li><li>Nostalgia for aalib/bb, the ASCII-rendering demoscene of the 90s</li></ul></section><section class="brief-group"><h3>HN take</h3><ul><li>Not a one-shot AI benchmark entry, despite the pelican subject — the repo shows real hand-built work</li><li>Debate over whether AI cheapens this kind of craft, or just removes the scaffolding</li><li>One commenter already ported the renderer to Node with 24-bit ANSI for the terminal</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://chetaslua.github.io/pelican-ride/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50790743" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">615 pts · 137 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Delight plus a craft debate. Most just enjoyed it — interactive within seconds, zoom out for more detail and lower FPS. The sharpest thread is about provenance: it’s not Simon Willison’s pelican-on-a-bicycle one-shot benchmark entry, despite the subject, and nothing in the repo suggests a single prompt produced it. That kicked off the usual AI-craft argument — one side says AI cheapens the effort, the other that original work with great output is exactly where AI helps, cutting the tech-stack drag so the creator can focus on the outcome. Practical notes: a Node port with 24-bit ANSI already exists, and someone wants Tony Hawk’s Pro Skater in ASCII next.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Cracking the cryptogram in a Zürich law firm’s window</h2>
+            <p class="body">A cryptogram sits in the window of the Walder Wyss law firm at Zürich’s Höschgasse tram stop — six panels of 3D-cut symbols spelling out Latin text. Doğan Atekin photographed them, transcribed the symbols into codenames, and cracked the substitution cipher with simulated annealing and quadgram scoring, with Claude Opus 5.5 as tutor. The plaintext is a colophon: the four ages of the world from Ovid’s Metamorphoses, rendered in 2015 by artist Urs Beat Rot.</p>
+<div class="brief">
+<section class="brief-group"><h3>The puzzle</h3><ul><li>Six panels of symbols in a law-firm window, right-justified, read left-to-right from inside</li><li>Each symbol is a path of white line segments on a black rectangle — 48 possible combinations</li><li>Repeated 3-symbol words pointed to a simple substitution cipher</li></ul></section><section class="brief-group"><h3>The crack</h3><ul><li>Manual transcription of Panel 1 with help from the author’s brother</li><li>Simulated annealing with quadgram scoring, taught by Claude Opus 5.5</li><li>German failed; Latin converged to the same solution from every starting point</li></ul></section><section class="brief-group"><h3>What it says</h3><ul><li>A colophon crediting Silvanus and Albanus — Latin for Walder and Wyss, the founders</li><li>Draws the four ages of the world from Book 1 of Ovid’s Metamorphoses</li><li>Artist Ursus Beatus Ruber — Urs Beat Rot — “in the year of the Lord 2015”</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.dogatekin.com/blog/zurich-cryptogram/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50785014" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">587 pts · 98 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread loved the writeup — interactive symbol SVGs, clear method, a puzzle solved in public. The recurring question is whether frequency analysis alone should have cracked a substitution cipher without simulated annealing, and whether the AI assistance undercuts the achievement: the author used Claude as tutor, and several commenters note ChatGPT can one-shot such puzzles now, which makes them wonder whether they’re reading a human story or an AI demo. The counterweight is the sheer craft of the piece — photographing panels through window glare, transcribing by hand, and the lovely reveal that the founders’ names are encoded in the Latin itself. One local notes he took the same photos last week meaning to crack it himself.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">I randomly started caring about coconut water</h2>
+            <p class="body">At 26, Nate Wooding discovered he liked coconut water — a pink bottle at Trader Joe’s, floral and nutty, the only ingredient coconut water. The rabbit hole: pasteurization destroys the delicate aroma compounds, so until 2011 virtually all US supermarket coconut water was pasteurized; Harmless Harvest’s high-pressure-processed raw water changed that. He’s now reviewed 40+ waters from 30 brands: unpasteurized averages 7.6/10, pasteurized 4.7.</p>
+<div class="brief">
+<section class="brief-group"><h3>Why pink</h3><ul><li>Unpasteurized coconut water turns pink from oxidation — like an apple browning</li><li>Pasteurization breaks down the aroma compounds, like orange juice vs shelf-stable juice</li><li>Raw water only became a supermarket option in 2011, via high-pressure processing</li></ul></section><section class="brief-group"><h3>The data</h3><ul><li>40+ waters reviewed from 30 brands, ranked in a public spreadsheet</li><li>Unpasteurized cluster 6.9–8.1, averaging 7.6; pasteurized 2.4–7.3, averaging 4.7</li><li>Top 3: Harmless Harvest, Nana’s Farms, Kirkland (Costco)</li></ul></section><section class="brief-group"><h3>The catch</h3><ul><li>Raw water costs about twice the pasteurized price and needs refrigeration</li><li>Only a handful of large companies sell unpasteurized; most people have never tried it</li><li>Terroir is real: young vs old coconuts, Thai vs Vietnamese, taste different</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50716851" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">523 pts · 326 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread turned into a coconut-water tasting club — fresh-coconut evangelists from Asia-Pacific and Brazil insisting nothing bottled beats cracking one open, a botanist on Cocos nucifera varieties, and an Australian taste-test link. The data nerds want a price-vs-quality graph (Harmless Harvest wins on taste but with diminishing returns) and note the author never graphed price. One tangent stole the thread: a commenter discovered macOS Speak Selection reads alt text aloud, and the article’s chart alt text explained the graph precisely — alt text appreciation went from 0 to 100. Also a queuine factoid and a sad note on monkey-harvested coconuts.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Hardware design rules you should never break</h2>
+            <p class="body">Predictable Designs lists 21 hardware rules that can mean a failed certification, a pile of returns, or a battery fire: don’t put connectors on opposite board edges, never ship with the watchdog off, don’t ignore quiescent current — an AMS1117 can drain a 1,000 mAh battery in ~8 days doing nothing — don’t leave the debug port open, and don’t trust a ceramic capacitor’s printed value: DC bias can halve it. Each rule comes with the fix.</p>
+<div class="brief">
+<section class="brief-group"><h3>The big ones</h3><ul><li>Connectors on opposite edges turn cables into rabbit-ear antennas — group them on one edge</li><li>Watchdog off means a hung product stays hung until someone power-cycles it</li><li>Quiescent current: a cheap AMS1117 draws ~5 mA idle, draining a battery in about 8 days</li></ul></section><section class="brief-group"><h3>The quiet killers</h3><ul><li>Ceramic caps lose over half their value under DC bias — check the curve, not the rating</li><li>No test points means no production testing — pogo pins need copper to land on</li><li>Snap fits tuned on a 3D printer won’t fit in molded ABS or polycarbonate</li></ul></section><section class="brief-group"><h3>The security ones</h3><ul><li>Open debug ports let anyone dump your firmware in seconds — enable readout protection</li><li>ESD diodes cost cents; a zap from a carpet walk can kill a product in the field</li><li>No secure firmware-update path means no way back from a bad release</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://predictabledesigns.com/hardware-design-rules-never-break/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50753954" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">430 pts · 123 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Engineers mostly agree with the substance and argue about the framing — as “things to consider” it’s a solid list; as hard NEVERs it’s overreach, since real designs trade off against constraints (laptop makers put chargers on both sides for a reason; a TVS diode’s leakage isn’t always affordable). The watchdog rule got the strongest endorsement, especially for remote deployments — a hung device up a wall at month three is exactly when you want a self-reboot. The debug-port-lockdown advice split the thread: sensible for a commercial product, anti-consumer and e-waste-driving for hobbyists. And the stitching-via rule drew a cargo-culting charge: stitching vias don’t block EMF the way the article implies; strategic placement matters, not sprinkling.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">NSA weighing restrictions on AI-powered cryptography work</h2>
+            <p class="body">Reuters reports the NSA is weighing sweeping restrictions on AI-powered cryptography research: security clearances for sensitive crypto work, and a first look at significant AI code-breaking findings before publication. Google, OpenAI and Anthropic have already paused AI-powered crypto research at the NSA’s request — Google at a standstill since November, Anthropic on hold since October. If imposed, it would be the strictest US crypto restriction since the 1990s crypto wars.</p>
+<div class="brief">
+<section class="brief-group"><h3>What’s proposed</h3><ul><li>Security clearances for sensitive cryptography work by people in AI</li><li>NSA gets a first look at significant AI-backed code-breaking findings</li><li>Limits on commercial AI users finding weaknesses in crypto algorithms</li></ul></section><section class="brief-group"><h3>The context</h3><ul><li>Follows the Dec 2 announcement that one or more important crypto protocols are weaker than believed</li><li>Bitcoin fell on the news; Google and Mozilla sped up post-quantum migration</li><li>Labs paused after researchers found weaknesses in the math behind internet crypto</li></ul></section><section class="brief-group"><h3>The doubts</h3><ul><li>Foreign AI companies would carry out the research Americans could not</li><li>“There is no way to maintain a monopoly over math” — Christopher Soghoian</li><li>Enforcement unclear: the NSA is not a regulatory agency, and clearances rarely restrict theoretical science</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50787397" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">402 pts · 408 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The dominant reaction is that it can’t work — foreign labs will do the research anyway, and the US would only buy itself a few months to migrate to post-quantum crypto while falling behind. Several note the NSA has no regulatory authority to restrict private research, and ask what legal basis would even apply. The timeline detail caught eyes: Anthropic has been paused nearly two months, suggesting the breakthrough happened well before the public scramble of the last two weeks. And the deeper fear: if the math itself is broken, restrictions don’t fix anything — one commenter asks what happens if we simply cannot keep digital secrets at all.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Intel confirms hyper-threading flaw across multiple CPU generations</h2>
+            <p class="body">Intel confirmed a Hyper-Threading flaw, erratum RPL081: with HT enabled, one logical thread can suffer delayed instruction execution when the sibling thread on the same core runs long-latency instructions under certain microarchitectural conditions. Every affected line is marked “No Fix” — no silicon fix is planned. Affected: 12th, 13th and 14th Gen Core, Core Series 1 and 2, Xeon E-2400 and 6300. A BIOS/microcode mitigation may be possible; disabling HT avoids it.</p>
+<div class="brief">
+<section class="brief-group"><h3>What Intel confirmed</h3><ul><li>One logical thread’s instructions can be delayed by the sibling thread’s long-latency work</li><li>System software “may not behave as expected”; Intel doesn’t say which workloads or how often</li><li>Erratum RPL081, in a document released in late November 2026</li></ul></section><section class="brief-group"><h3>What’s affected</h3><ul><li>12th Gen Core desktop and mobile, 13th Gen (S/H/P/HX/U), 14th Gen (S/HX Refresh)</li><li>Non-Ultra Core Series 1 and 2, Xeon E-2400 and Xeon 6300</li><li>Every Alder Lake and Raptor Lake product, from 8P+16E desktop to 2P+8E mobile</li></ul></section><section class="brief-group"><h3>The fix situation</h3><ul><li>No silicon fix planned — every affected line marked “No Fix”</li><li>A BIOS mitigation may be possible via microcode, the usual LGA-1700 route</li><li>Disabling HT avoids it, though Intel doesn’t list that as an official workaround</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.techpowerup.com/355512/intel-confirms-hyper-threading-flaw-across-multiple-cpu-generations-no-fix-planned" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50781892" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">373 pts · 163 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread’s first instinct is security, not performance — several ask whether the delay is usable as a side channel to recover a crypto key from a process sharing the core, and note that almost any microarchitectural leakage eventually gets exploited. Others are skeptical it matters at all: HT by definition shares the core, so a delay when the sibling is busy sounds like the feature, not a bug — the question is whether it delays execution even when execution ports are free. Trading firms have disabled HT for a decade anyway. And the timing stings: Arrow Lake and Lunar Lake dropped HT entirely, so the flaw only bites the installed base Intel already sold.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">RCE Exploit in TeamViewer</h2>
+            <p class="body">TeamViewer disclosed a critical vulnerability chain (CVSS 10.0) in its clients that could allow remote code execution over a network, reported through its bug bounty program. Fixed versions are out for all supported platforms — desktop 15.84.7, plus legacy 15.64.12, 14.7.48883 and 13.2 builds. No sign of exploitation, and technical details are withheld until users have had time to update. As a stopgap, unpatched devices now only accept connections from partners they’ve connected to before.</p>
+<div class="brief">
+<section class="brief-group"><h3>The flaw</h3><ul><li>Critical vulnerability chain in TeamViewer clients — remote code execution over a network</li><li>CVSS 3.1 base score 10.0; reported via the bug bounty program</li><li>No indication it has been exploited; not publicly known before the bulletin</li></ul></section><section class="brief-group"><h3>The fix</h3><ul><li>Desktop clients (Windows/Linux/macOS) fixed in 15.84.7; mobile in 15.84.3xx/4xx</li><li>Legacy lines also patched: 15.64.12, 14.7.48883, 13.2.x</li><li>TeamViewer DEX, Frontline and Engage are not affected</li></ul></section><section class="brief-group"><h3>The stopgap</h3><ul><li>Server-side measure: unpatched devices only accept previously-seen partners</li><li>New connections to unpatched devices blocked until updated</li><li>If you can’t update now, stop the TeamViewer services until you can</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50793983" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">275 pts · 65 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The reaction is weary rather than shocked — “not the first time TeamViewer has been compromised,” several saying they abandoned it years ago. The practical advice: use the browser version instead of installing the app, and several wish remote-access tools offered a client-only install (support others, nobody can reach your machine), the way SSH splits client and server. One notes that with agents able to diff the patch, withholding technical details buys less time than it used to. And the market shrugged: TeamViewer stock was up 1.45% in Frankfurt.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">FreeCAD 26.3 released, moving to three releases a year</h2>
+            <p class="body">FreeCAD 26.3 is out — the first release on a new calendar-based schedule of three releases a year, so 26.3 follows 1.1 with nothing skipped or renamed. Headliners: multiple documents editable at once with per-document undo, a new Mass Properties command, parametric Defeaturing and cosmetic threads in Part Design, a Sketcher text tool, Assembly snapshots and Rigid Group joints, 3+2 indexed CAM machining, and automatic hexahedral FEM meshing. Hundreds of bugfixes across every workbench.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Three releases a year now, calendar versioning — next is 27.1</li><li>Multiple documents at once, each with its own tasks and undo stack</li><li>Mass Properties: volume, mass, density, surface area, centre of gravity, inertia</li></ul></section><section class="brief-group"><h3>The workbenches</h3><ul><li>Part Design: parametric Defeaturing, cosmetic threads, point/path/circular patterns</li><li>Assembly: snapshots, Rigid Group joints, link arrays, video export for simulations</li><li>CAM: 3+2 indexed machining, machine library, feeds-and-speeds helper</li></ul></section><section class="brief-group"><h3>The fine print</h3><ul><li>Builds against OpenCASCADE 8 while keeping OpenCASCADE 7 compatibility</li><li>Some defaults and behaviours changed — read the notes, start with a fresh config</li><li>Hundreds of bugfixes across every workbench</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50790663" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">246 pts · 155 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The release velocity itself is the story — faster cadence means features and fixes land sooner, and several report real work done in it (a garden-house planning permission, transformer bobbins, lens caps). The skeptics are unmoved: constraint solving still fights beginners, docs lag the release, and large assemblies are still the production-readiness blocker. The AI angle is everywhere — “anyone else just telling Claude to build models in OpenSCAD?” — and vibe-coded CAD apps like SolidCraft get name-checked as the thing that might finally make easy CAD real. One useful plug: a geometry-cache fork that cuts file sizes ~99% by not storing recomputable geometry.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">No Internet, No Problem: LoRa for an Off-Grid Alpine Hut</h2>
+            <p class="body">Jakob Maier’s family hut in the Austrian Alps has no internet and runs on solar only. He wants temperature, solar-output and battery sensors feeding a dashboard, and his parents’ house is ~3 km away in a straight line. A Python script over a digital elevation model confirmed line of sight, so he built a LoRa link: an EBYTE E32 868 MHz module plus an ESP32-C3 Super Mini and a small OLED, pinging every 5 minutes. First tests worked immediately, indoors, through cloud.</p>
+<div class="brief">
+<section class="brief-group"><h3>The problem</h3><ul><li>Off-grid hut, solar only, no internet; sensors need a way home</li><li>Parents’ house ~3 km away, line of sight confirmed with a DEM path profile</li><li>LoRa fits: low power, long range, small sensor payloads over kilometres</li></ul></section><section class="brief-group"><h3>The build</h3><ul><li>EBYTE E32 868 MHz module, rated ~3 km, with an ESP32-C3 Super Mini</li><li>Small OLED display; data headed for an MQTT broker and a dashboard</li><li>Hut node will gather sensor data over ESP-NOW, forward over LoRa</li></ul></section><section class="brief-group"><h3>The result</h3><ul><li>Pings every 5 minutes worked from the first plug-in</li><li>Both nodes indoors near windows — no elevated outdoor antennas needed</li><li>Next: real sensors, then permanent power and mounting</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50793627" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">235 pts · 73 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>LoRa people came out of the woodwork — a Munich TTN user notes Alpine-hut gateways are surprisingly common, and several report Meshtastic meshes doing the same job on farms. The recurring caveat is bandwidth: LoRa is very, very slow, which is fine for sensor readings and a deal-breaker for anything else. One practical warning: cheap OLEDs have a finite lifespan and aren’t suited to always-on use. And one dissenting voice asks the obvious question — if the hut has no connectivity, maybe that’s a feature, not a problem to solve.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Build a 100% Local Family Medical Companion on Mac with Google MedGemma 2</h2>
+            <p class="body">KinDesk is a fully offline macOS app for family medical records, built on Google’s MedGemma 2 via local Ollama: per-member vaults, encrypted lab PDFs parsed in RAM, 88 biomarkers normalised to LOINC/FHIR R4, and a one-page doctor-visit brief — all on 127.0.0.1, no cloud. The guide is upfront: not an FDA-cleared device, not for clinical diagnosis. Two traps documented: Ollama breaks if you mix tools and JSON format in one call, and Linux RLIMIT_AS sandboxing crashes Python on macOS.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>KinDesk: offline macOS app, MedGemma 2 (26B MLX) via local Ollama</li><li>Per-member vaults, lab PDFs, biomarker trends, printable doctor brief</li><li>FastAPI + SQLite FTS5 on loopback only; Swift WKWebView shell under 2 MB</li></ul></section><section class="brief-group"><h3>The guardrails</h3><ul><li>Pre-model emergency red-flag check before the model sees any prompt</li><li>Sandboxed Python math: AST allowlist + macOS Seatbelt, no network or file writes</li><li>Lab math is deterministic local Python/SQLite — the model never diagnoses</li></ul></section><section class="brief-group"><h3>The traps</h3><ul><li>Ollama: never combine `tools` and JSON `format` in one /api/chat call</li><li>Linux RLIMIT_AS crashes Python on macOS — use Seatbelt + a 50 ms RSS watchdog</li><li>Hardware tiers: 4B edge on 12–16 GB, 26B Q4 on 24–32 GB, 26B bf16 on 64–128 GB</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://ashutoshai.com/showcase/guides/local-family-medical-companion" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50787943" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">215 pts · 80 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread splits between “local-first medical data is obviously the right instinct” and “the model isn’t good enough to trust” — one researcher reports MedGemma failed their medical-consult benchmark a year ago, and another’s test case (two weeks of cough, no fever, joint pain — textbook mycoplasma pneumonia) gets random answers from these models. The writeup itself drew fire for density: jargon-packed summaries that bury the point, and chapters 2–7 behind an email unlock. The counter-view is the optimistic one: a doctor’s brain at home, plus cheap robots doing trivial tests, could eliminate most routine visits.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. Pelican Ride: a 3D ASCII pelican on a bicycle, rendered in a single <pre>\n\nA 3D ASCII pelican riding a bicycle, rendered live in a single <pre> element \u2014 drag to orbit, scroll for cadence, space to hop, click the pelican to squawk. Pure web craft: a full 3D scene, ASCII-shaded, running in the browser with no libraries in sight. The repo is on GitHub for anyone who wants to see how the renderer works.\n\nWhat it is:\n- A 3D pelican on a bicycle, ASCII-rendered live in one <pre>\n- Drag to orbit, scroll for cadence, shift+scroll to zoom, space to hop\n- Click the pelican to squawk, the basket or sky for a fish, B for the bell\n\nWhy it landed:\n- Pure web craft \u2014 no frameworks, just a character grid redrawn every tick\n- Interactive from the first second; zooming out reveals more detail\n- Nostalgia for aalib/bb, the ASCII-rendering demoscene of the 90s\n\nHN take:\n- Not a one-shot AI benchmark entry, despite the pelican subject \u2014 the repo shows real hand-built work\n- Debate over whether AI cheapens this kind of craft, or just removes the scaffolding\n- One commenter already ported the renderer to Node with 24-bit ANSI for the terminal\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-1",
+          "2": "2. Cracking the cryptogram in a Z\u00fcrich law firm\u2019s window\n\nA cryptogram sits in the window of the Walder Wyss law firm at Z\u00fcrich\u2019s H\u00f6schgasse tram stop \u2014 six panels of 3D-cut symbols spelling out Latin text. Do\u011fan Atekin photographed them, transcribed the symbols into codenames, and cracked the substitution cipher with simulated annealing and quadgram scoring, with Claude Opus 5.5 as tutor. The plaintext is a colophon: the four ages of the world from Ovid\u2019s Metamorphoses, rendered in 2015 by artist Urs Beat Rot.\n\nThe puzzle:\n- Six panels of symbols in a law-firm window, right-justified, read left-to-right from inside\n- Each symbol is a path of white line segments on a black rectangle \u2014 48 possible combinations\n- Repeated 3-symbol words pointed to a simple substitution cipher\n\nThe crack:\n- Manual transcription of Panel 1 with help from the author\u2019s brother\n- Simulated annealing with quadgram scoring, taught by Claude Opus 5.5\n- German failed; Latin converged to the same solution from every starting point\n\nWhat it says:\n- A colophon crediting Silvanus and Albanus \u2014 Latin for Walder and Wyss, the founders\n- Draws the four ages of the world from Book 1 of Ovid\u2019s Metamorphoses\n- Artist Ursus Beatus Ruber \u2014 Urs Beat Rot \u2014 \u201cin the year of the Lord 2015\u201d\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-2",
+          "3": "3. I randomly started caring about coconut water\n\nAt 26, Nate Wooding discovered he liked coconut water \u2014 a pink bottle at Trader Joe\u2019s, floral and nutty, the only ingredient coconut water. The rabbit hole: pasteurization destroys the delicate aroma compounds, so until 2011 virtually all US supermarket coconut water was pasteurized; Harmless Harvest\u2019s high-pressure-processed raw water changed that. He\u2019s now reviewed 40+ waters from 30 brands: unpasteurized averages 7.6/10, pasteurized 4.7.\n\nWhy pink:\n- Unpasteurized coconut water turns pink from oxidation \u2014 like an apple browning\n- Pasteurization breaks down the aroma compounds, like orange juice vs shelf-stable juice\n- Raw water only became a supermarket option in 2011, via high-pressure processing\n\nThe data:\n- 40+ waters reviewed from 30 brands, ranked in a public spreadsheet\n- Unpasteurized cluster 6.9\u20138.1, averaging 7.6; pasteurized 2.4\u20137.3, averaging 4.7\n- Top 3: Harmless Harvest, Nana\u2019s Farms, Kirkland (Costco)\n\nThe catch:\n- Raw water costs about twice the pasteurized price and needs refrigeration\n- Only a handful of large companies sell unpasteurized; most people have never tried it\n- Terroir is real: young vs old coconuts, Thai vs Vietnamese, taste different\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-3",
+          "4": "4. Hardware design rules you should never break\n\nPredictable Designs lists 21 hardware rules that can mean a failed certification, a pile of returns, or a battery fire: don\u2019t put connectors on opposite board edges, never ship with the watchdog off, don\u2019t ignore quiescent current \u2014 an AMS1117 can drain a 1,000 mAh battery in ~8 days doing nothing \u2014 don\u2019t leave the debug port open, and don\u2019t trust a ceramic capacitor\u2019s printed value: DC bias can halve it. Each rule comes with the fix.\n\nThe big ones:\n- Connectors on opposite edges turn cables into rabbit-ear antennas \u2014 group them on one edge\n- Watchdog off means a hung product stays hung until someone power-cycles it\n- Quiescent current: a cheap AMS1117 draws ~5 mA idle, draining a battery in about 8 days\n\nThe quiet killers:\n- Ceramic caps lose over half their value under DC bias \u2014 check the curve, not the rating\n- No test points means no production testing \u2014 pogo pins need copper to land on\n- Snap fits tuned on a 3D printer won\u2019t fit in molded ABS or polycarbonate\n\nThe security ones:\n- Open debug ports let anyone dump your firmware in seconds \u2014 enable readout protection\n- ESD diodes cost cents; a zap from a carpet walk can kill a product in the field\n- No secure firmware-update path means no way back from a bad release\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-4",
+          "5": "5. NSA weighing restrictions on AI-powered cryptography work\n\nReuters reports the NSA is weighing sweeping restrictions on AI-powered cryptography research: security clearances for sensitive crypto work, and a first look at significant AI code-breaking findings before publication. Google, OpenAI and Anthropic have already paused AI-powered crypto research at the NSA\u2019s request \u2014 Google at a standstill since November, Anthropic on hold since October. If imposed, it would be the strictest US crypto restriction since the 1990s crypto wars.\n\nWhat\u2019s proposed:\n- Security clearances for sensitive cryptography work by people in AI\n- NSA gets a first look at significant AI-backed code-breaking findings\n- Limits on commercial AI users finding weaknesses in crypto algorithms\n\nThe context:\n- Follows the Dec 2 announcement that one or more important crypto protocols are weaker than believed\n- Bitcoin fell on the news; Google and Mozilla sped up post-quantum migration\n- Labs paused after researchers found weaknesses in the math behind internet crypto\n\nThe doubts:\n- Foreign AI companies would carry out the research Americans could not\n- \u201cThere is no way to maintain a monopoly over math\u201d \u2014 Christopher Soghoian\n- Enforcement unclear: the NSA is not a regulatory agency, and clearances rarely restrict theoretical science\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-5",
+          "6": "6. Intel confirms hyper-threading flaw across multiple CPU generations\n\nIntel confirmed a Hyper-Threading flaw, erratum RPL081: with HT enabled, one logical thread can suffer delayed instruction execution when the sibling thread on the same core runs long-latency instructions under certain microarchitectural conditions. Every affected line is marked \u201cNo Fix\u201d \u2014 no silicon fix is planned. Affected: 12th, 13th and 14th Gen Core, Core Series 1 and 2, Xeon E-2400 and 6300. A BIOS/microcode mitigation may be possible; disabling HT avoids it.\n\nWhat Intel confirmed:\n- One logical thread\u2019s instructions can be delayed by the sibling thread\u2019s long-latency work\n- System software \u201cmay not behave as expected\u201d; Intel doesn\u2019t say which workloads or how often\n- Erratum RPL081, in a document released in late November 2026\n\nWhat\u2019s affected:\n- 12th Gen Core desktop and mobile, 13th Gen (S/H/P/HX/U), 14th Gen (S/HX Refresh)\n- Non-Ultra Core Series 1 and 2, Xeon E-2400 and Xeon 6300\n- Every Alder Lake and Raptor Lake product, from 8P+16E desktop to 2P+8E mobile\n\nThe fix situation:\n- No silicon fix planned \u2014 every affected line marked \u201cNo Fix\u201d\n- A BIOS mitigation may be possible via microcode, the usual LGA-1700 route\n- Disabling HT avoids it, though Intel doesn\u2019t list that as an official workaround\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-6",
+          "7": "7. RCE Exploit in TeamViewer\n\nTeamViewer disclosed a critical vulnerability chain (CVSS 10.0) in its clients that could allow remote code execution over a network, reported through its bug bounty program. Fixed versions are out for all supported platforms \u2014 desktop 15.84.7, plus legacy 15.64.12, 14.7.48883 and 13.2 builds. No sign of exploitation, and technical details are withheld until users have had time to update. As a stopgap, unpatched devices now only accept connections from partners they\u2019ve connected to before.\n\nThe flaw:\n- Critical vulnerability chain in TeamViewer clients \u2014 remote code execution over a network\n- CVSS 3.1 base score 10.0; reported via the bug bounty program\n- No indication it has been exploited; not publicly known before the bulletin\n\nThe fix:\n- Desktop clients (Windows/Linux/macOS) fixed in 15.84.7; mobile in 15.84.3xx/4xx\n- Legacy lines also patched: 15.64.12, 14.7.48883, 13.2.x\n- TeamViewer DEX, Frontline and Engage are not affected\n\nThe stopgap:\n- Server-side measure: unpatched devices only accept previously-seen partners\n- New connections to unpatched devices blocked until updated\n- If you can\u2019t update now, stop the TeamViewer services until you can\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-7",
+          "8": "8. FreeCAD 26.3 released, moving to three releases a year\n\nFreeCAD 26.3 is out \u2014 the first release on a new calendar-based schedule of three releases a year, so 26.3 follows 1.1 with nothing skipped or renamed. Headliners: multiple documents editable at once with per-document undo, a new Mass Properties command, parametric Defeaturing and cosmetic threads in Part Design, a Sketcher text tool, Assembly snapshots and Rigid Group joints, 3+2 indexed CAM machining, and automatic hexahedral FEM meshing. Hundreds of bugfixes across every workbench.\n\nWhat shipped:\n- Three releases a year now, calendar versioning \u2014 next is 27.1\n- Multiple documents at once, each with its own tasks and undo stack\n- Mass Properties: volume, mass, density, surface area, centre of gravity, inertia\n\nThe workbenches:\n- Part Design: parametric Defeaturing, cosmetic threads, point/path/circular patterns\n- Assembly: snapshots, Rigid Group joints, link arrays, video export for simulations\n- CAM: 3+2 indexed machining, machine library, feeds-and-speeds helper\n\nThe fine print:\n- Builds against OpenCASCADE 8 while keeping OpenCASCADE 7 compatibility\n- Some defaults and behaviours changed \u2014 read the notes, start with a fresh config\n- Hundreds of bugfixes across every workbench\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-8",
+          "9": "9. No Internet, No Problem: LoRa for an Off-Grid Alpine Hut\n\nJakob Maier\u2019s family hut in the Austrian Alps has no internet and runs on solar only. He wants temperature, solar-output and battery sensors feeding a dashboard, and his parents\u2019 house is ~3 km away in a straight line. A Python script over a digital elevation model confirmed line of sight, so he built a LoRa link: an EBYTE E32 868 MHz module plus an ESP32-C3 Super Mini and a small OLED, pinging every 5 minutes. First tests worked immediately, indoors, through cloud.\n\nThe problem:\n- Off-grid hut, solar only, no internet; sensors need a way home\n- Parents\u2019 house ~3 km away, line of sight confirmed with a DEM path profile\n- LoRa fits: low power, long range, small sensor payloads over kilometres\n\nThe build:\n- EBYTE E32 868 MHz module, rated ~3 km, with an ESP32-C3 Super Mini\n- Small OLED display; data headed for an MQTT broker and a dashboard\n- Hut node will gather sensor data over ESP-NOW, forward over LoRa\n\nThe result:\n- Pings every 5 minutes worked from the first plug-in\n- Both nodes indoors near windows \u2014 no elevated outdoor antennas needed\n- Next: real sensors, then permanent power and mounting\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-9",
+          "10": "10. Build a 100% Local Family Medical Companion on Mac with Google MedGemma 2\n\nKinDesk is a fully offline macOS app for family medical records, built on Google\u2019s MedGemma 2 via local Ollama: per-member vaults, encrypted lab PDFs parsed in RAM, 88 biomarkers normalised to LOINC/FHIR R4, and a one-page doctor-visit brief \u2014 all on 127.0.0.1, no cloud. The guide is upfront: not an FDA-cleared device, not for clinical diagnosis. Two traps documented: Ollama breaks if you mix tools and JSON format in one call, and Linux RLIMIT_AS sandboxing crashes Python on macOS.\n\nWhat it is:\n- KinDesk: offline macOS app, MedGemma 2 (26B MLX) via local Ollama\n- Per-member vaults, lab PDFs, biomarker trends, printable doctor brief\n- FastAPI + SQLite FTS5 on loopback only; Swift WKWebView shell under 2 MB\n\nThe guardrails:\n- Pre-model emergency red-flag check before the model sees any prompt\n- Sandboxed Python math: AST allowlist + macOS Seatbelt, no network or file writes\n- Lab math is deterministic local Python/SQLite \u2014 the model never diagnoses\n\nThe traps:\n- Ollama: never combine `tools` and JSON `format` in one /api/chat call\n- Linux RLIMIT_AS crashes Python on macOS \u2014 use Seatbelt + a 50 ms RSS watchdog\n- Hardware tiers: 4B edge on 12\u201316 GB, 26B Q4 on 24\u201332 GB, 26B bf16 on 64\u2013128 GB\n\nhttps://tk3369.github.io/hn-daily/2026-12-07/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
