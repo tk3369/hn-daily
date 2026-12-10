@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Wednesday, December 9, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Wednesday, December 9, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-09 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">Nano Banana 3: Google’s image model now edits by object and layer</h2>
+            <p class="body">Google’s Nano Banana 3 is pitched on precise control, not just prettier pictures: isolate any object with a tap or prompt, split a flat image into background/object/text layers, recolor with exact hex codes, and export transparent backgrounds or live editable SVG text. It rolls out today in the Gemini app, Google Flow, the Gemini API, and tools like Adobe, Figma Weave, Comfy and Unreal Engine.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Object isolation: edit one piece while the rest of the scene stays untouched</li><li>Layer split with inpainting behind each piece; transparent backgrounds for stickers and logos</li><li>SVG output with live editable text and scene-aware effects (shadows, curved labels, reflections)</li></ul></section><section class="brief-group"><h3>What improved</h3><ul><li>Multi-turn and subject consistency: characters and products stay recognizable across edits</li><li>Crisp text rendering and in-image translation; native 1K/2K, upscale to 4K and 8K</li><li>Brand/style control from multiple reference images; grounding in Gemini knowledge and web search</li></ul></section><section class="brief-group"><h3>HN take</h3><ul><li>Early test: a zipper-merge diagram finally made sense, where older models produced carnage</li><li>Pricing same as Nano Banana 2.1 up to 4K, roughly 75% cheaper than the old Pro at 1K</li><li>Still fails one commenter’s sailing-knots test — structured knowledge remains shaky</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50810966" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1183 pts · 545 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Hands-on reports lead: one commenter’s zipper-merge diagram finally made sense after previous models produced scenes of carnage, and another built a head-to-head voting app against 2.1 using animal-action prompts. Pricing gets spelled out — same as 2.1 up to 4K, about 75% cheaper than the old Pro — and a Googler shows off transparent-image parallax sites that would once have taken months. The sceptical notes are practical: it still fails a sailing-knots test, and one commenter prefers the AI-writes-Blender/SVG/JS route because the asset stays reproducible instead of purely generative.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Ask HN: I’m burned out — excited by AI, unable to keep up with it</h2>
+            <p class="body">An Ask HN poster says they have never been this burnt out: agentic coding makes creating software easier than ever, but everything changes at once, attention is dispersed, and distribution feels harder than building. If nobody is paying attention because everyone is saturated, what is the point — and how is everyone else coping?</p>
+<div class="brief">
+<section class="brief-group"><h3>The problem</h3><ul><li>Creation got cheap; attention and distribution got scarce</li><li>Too much changing, too many ideas, attention feels dispersed</li><li>Excitement and exhaustion at the same time — not anti-AI, just saturated</li></ul></section><section class="brief-group"><h3>What commenters prescribe</h3><ul><li>Keep work in a box: hours and identity — coding skill is not self-worth</li><li>Burnout is effort without reward; cut effort or move it where reward is likelier</li><li>Write/build for yourself first; hyper-local beats chasing global attention</li></ul></section><section class="brief-group"><h3>The harder line</h3><ul><li>One commenter quit AI altogether in February and says mood normalised</li><li>Another nearly lost his marriage building products, now cuts things out</li><li>Limit AI to work; paper books, handwriting, hiking, instruments off-hours</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50808749" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50808749" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1000 pts · 545 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Recognition first, advice second. The top replies reframe burnout as an effort/reward imbalance — put in more than you get out for long enough and the body learns to stop — and warn against tying identity to coding ability just as AI threatens it. Practical versions: box the work by hours and by self-worth, build for yourself, go hyper-local instead of fighting for global attention. The starkest stories are personal: one commenter gave up AI entirely and felt normal again, another nearly lost his marriage to product-building and is now cutting everything non-essential.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Donald Knuth’s Christmas lecture: “Claude and The Art of Computer Programming”</h2>
+            <p class="body">Knuth’s annual Christmas lecture traced his arc from AI sceptic — in 2022 he dressed down Stephen Wolfram for sending a GPT-generated MMIX program — to a man buried under AI-found errata. The $2.56-per-error bounty that was once a badge of honour now draws batches of 17, 91, 200+ errors, so he has suspended it; agents have also started answering his chapters’ “future research” questions unprompted.</p>
+<div class="brief">
+<section class="brief-group"><h3>The arc</h3><ul><li>2022: Knuth chides Wolfram for wasting intellect on “obvious fakery”</li><li>Then the hallucination collection: a Spanish edition that never existed, AGENT-to-HUMAN word ladders</li><li>From about May, errata emails surge — 17 errors, then 91, then over two hundred</li></ul></section><section class="brief-group"><h3>The turn</h3><ul><li>$2.56 error bounty suspended; a Thanksgiving moratorium on new errors</li><li>LLM reports now include answers to his open “future research” questions</li><li>An agent found a fundamental proof error; a peer’s fix was also agent-suggested</li></ul></section><section class="brief-group"><h3>The quotes (via an attendee)</h3><ul><li>“After September 1, it became hard to distinguish the work from the best graduate student I’ve ever had”</li><li>“I can only conclude that thinking isn’t as hard as we thought it was”</li><li>He has not used AI on his own problems: “I don’t want my brain to rot”</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50809071" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">974 pts · 619 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread is half elegy, half argument. Several commenters push back on the elegiac framing — he is not dying, the title misleads — while others quote the lecture’s sharpest lines about thinking being easier than assumed and intelligence being more about scale. The image that sticks is Knuth and his peers “acting as the corresponding secretaries for their bots”, read by one commenter as the general shape of expert work after AI: less doing, more keeping other activity aligned with the invariants. The writing itself gets praised as extraordinarily skilful, and the talk video is linked for anyone who missed it.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Anneal: formal verification for Rust programs in Lean 4, from Google</h2>
+            <p class="body">Anneal extends Rust’s “if it compiles, it works” promise beyond safe Rust and beyond memory safety: you supply the program, a specification of intended behaviour, and a proof; Anneal checks them against each other in Lean 4 and issues a receipt of what is proven, what is assumed, and what is wrong. It is alpha — “not yet a trustworthy oracle for program correctness, but a useful oracle for program bugginess.”</p>
+<div class="brief">
+<section class="brief-group"><h3>Why safe Rust is not enough</h3><ul><li>Safe code is memory-safe for every input; unsafe code has type-legal but illegal values</li><li>Example: unchecked_div_exact cannot express “rhs != 0 and divisible” in its signature</li><li>Anneal makes developer contracts machine-checked, like types already are</li></ul></section><section class="brief-group"><h3>How it earns trust</h3><ul><li>Proof-finding is untrusted; Lean 4’s small kernel checks proof terms from first principles</li><li>Small auditable TCB: MIR capture, boundary/spec auditing, receipt integrity, MIR semantics</li><li>Refinement proofs vs lean-miri/MiniRust, differential fuzzing vs rustc and Miri, red-team mutation testing</li></ul></section><section class="brief-group"><h3>The caveats</h3><ul><li>Alpha quality, rapid development — cautious excitement, per the README</li><li>Specs currently live out-of-line in Lean modules; inline Rust spec syntax is roadmap work</li><li>FFI and inline asm sit outside the Rust abstract machine and must be axiomatized</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/google/anneal" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50818064" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">548 pts · 159 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>A developer showed up early — the reveal was unplanned, “the internet moves on its own schedule” — and the thread immediately goes comparative: how does this differ from Aeneas, the other Rust-to-Lean verifier, and what does proof buy over unit/integration testing? The most expansive take is compositional: pair Anneal with a formally verified database and agents could prove a whole stateful app implements its business-model spec. The sharpest questions are about ergonomics — what exactly must the programmer write: entry/exit conditions, loop invariants, struct invariants — and whether the same machinery could verify C, where far more software lives.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">State of AI, 2026: 3.1 quadrillion tokens, and agents now send most of them</h2>
+            <p class="body">OpenRouter’s year in numbers: 3.13 quadrillion tokens and 209 billion requests from December 2025 to November 2026, 25× the prior year’s tokens for 9× the spend. The driver is agents — agentic API keys went from 19% of tokens in December 2025 to 79% by November, overtaking humans in early February — and open-weight models, which handled 78% of tokens by late November while closed models still take nearly three-quarters of the dollars.</p>
+<div class="brief">
+<section class="brief-group"><h3>The scale</h3><ul><li>250 trillion tokens in the last full week of November, vs 5.4 trillion a year earlier</li><li>Nearly half the year’s tokens arrived in the last eight full weeks</li><li>About 1.8 new models went live per day; inference providers grew 78 to 131</li></ul></section><section class="brief-group"><h3>The agent shape</h3><ul><li>Average agentic request: 86,200 tokens vs ~3,500 for human keys — a 24× gap</li><li>Agents re-read their own work dozens or hundreds of times per task</li><li>Cached input is the economy: uncached input ~8×, output ~28× the cached price</li></ul></section><section class="brief-group"><h3>The money</h3><ul><li>Paid tokens up 52× January to November, paid spend up 8.4×, price per token down 84%</li><li>Open-weight: 31% of tokens in December 2025 to 78% by late November</li><li>Since early October, weekly spend stopped keeping pace with token growth — tokenmaxxing fading</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50810899" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">537 pts · 180 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Context-checking dominates: OpenRouter is a small window — roughly 250T tokens a week at peak against an estimated 490T a day market-wide — so extrapolating open-vs-closed shares is risky when most closed-model traffic never touches the platform. Still, commenters corroborate the shape from other data: token volume up, spend flat or falling, model-switching getting faster. Practical warnings follow: default routing breaks prompt caches and the fees stack, so pin your provider. And one number stops people: next year models are on pace to write more language than humans have in all of history.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Vega: Niantic Spatial’s foundation model reconstructs whole cities in 3D</h2>
+            <p class="body">Niantic Spatial’s Vega is a foundation model for physical AI: instead of imagining plausible worlds, it reconstructs real places at metric scale and locates machines inside them. Feed-forward reconstruction runs about 15× faster than the previous state of the art — a minute of 360° video in a minute, a 25-acre drone survey in under two — and a 15-billion-Gaussian splat of San Francisco was built in a weekend.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it does</h3><ul><li>Reconstruction: metric-scale splats and aligned meshes, room to city</li><li>Localization: precise vision-based positioning where GPS fails, even at night or years later</li><li>Understanding: objects and change over time at every 3D point of a place</li></ul></section><section class="brief-group"><h3>Why it is fast</h3><ul><li>Compute scales with the size of the place, not the number of images</li><li>One set of weights handles phone, 360°, LiDAR, drone, satellite and archive footage</li><li>Geometry first — walls, mirrors, glass — so meshes hold up for simulation and inspection</li></ul></section><section class="brief-group"><h3>The numbers (vendor-reported)</h3><ul><li>City-scale reconstruction claimed 500× faster; SF splat: 15 billion Gaussians in a weekend</li><li>Large-scene benchmark: 16× faster than Spirula with better perceptual quality (LPIPS 0.191 vs 0.205)</li><li>Underwater site, 1,359 images: 2 min 47 s on one GPU</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.nianticspatial.com/blog/vega" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50813095" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">456 pts · 109 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The San Francisco demo is the hook — one commenter calls a seamless, continuously updated city reconstruction the turbocharged Google Earth they have always wanted, and others see game backgrounds and flight sims stretching for dozens of miles. The questions are operational: how are real-time changes handled, can robots update a shared map themselves, how much Pokémon GO camera data trained this? The uneasy thread is about provenance and purpose: players unknowingly contributing to models now sold for defence and GPS-denied operations. A cookie-banner audio autoplay trick also gets called out.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Local LLM development is here? Qwen4 35B vs Copilot on a real task</h2>
+            <p class="body">A developer ran the same frontend-plus-backend task through Copilot “auto” (which resolved to GPT Terra 6.1) and a local Qwen4 35B-A3B. Planning was a wash — 4.5 vs 5 minutes, near-equal quality — but implementation took 89 minutes and 10 corrections locally vs 58 minutes and 4 with GPT, and the local code shipped two security issues the plan had missed. Verdict: yes, replaceable, but only with tighter requirements — or GPT plans, Qwen implements, cutting token spend ~80%.</p>
+<div class="brief">
+<section class="brief-group"><h3>The test</h3><ul><li>Same prompt, real work task: estimated 1–2 hours with AI, 6–8 without</li><li>Qwen4 35B-A3B: 35B parameters, 3B active per token, running locally</li><li>Copilot auto resolved to GPT Terra 6.1; author normally pays ~$200/month</li></ul></section><section class="brief-group"><h3>Where local lost</h3><ul><li>Not generation speed — “filling in the blanks” of underspecified requirements</li><li>10 correction rounds vs 4; 89 vs 58 minutes end to end</li><li>Two security issues in review, both missing from Qwen’s plan</li></ul></section><section class="brief-group"><h3>The economics</h3><ul><li>GPT run cost 202 credits, about $2; local was “free” ignoring the $6,000 laptop</li><li>Author would gladly pay $2 to save 30 minutes — today</li><li>Hybrid pitch: frontier model plans, local model implements, ~80% less token spend</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50806994" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">432 pts · 377 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread splits on economics, not capability. One side: employer token spend is trivial next to developer hourly cost, so a subpar model that costs extra validation hours never pays. The other: Qwen-family models at 4-bit quants were the tipping point for decent code even on decade-old hardware, and local keeps improving while frontier prices may not stay subsidised. Context limits get flagged — a 4090 cannot hold the multi-hour agent context frontier models use — as does a serious Qwen4 failure mode linked from Reddit. Several expect big companies to end up running their own models in-house.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Restricting LLM use for cryptography research is bad, argues Paul Grubbs</h2>
+            <p class="body">Cryptographer Paul Grubbs argues the new restrictions on LLM-assisted cryptography research — lab safeguards, reported NSA pressure, Anthropic now blocking work on breaking widely used crypto and even designing secure protocols — could strangle independent academic research in one move. Safety concerns are legitimate, he says, but the remedy hands the state control over the instruments of discovery: “the NSA could win the next Crypto War without firing a shot.”</p>
+<div class="brief">
+<section class="brief-group"><h3>The timeline he lays out</h3><ul><li>Dec 2: NSA urges immediate post-quantum migration after undisclosed AI cryptanalysis discoveries</li><li>Dec 4–6: reports of labs asked to pause, clearances weighed, privileged NSA access proposed</li><li>Anthropic safeguards now cover attacks on standard and post-quantum schemes — and protocol design</li></ul></section><section class="brief-group"><h3>Why he says it backfires</h3><ul><li>Safeguards will impede mitigating the very discoveries that prompted them</li><li>Models cannot reliably distinguish legitimate math from an attack on a deployed system</li><li>Kocher-style and Vaudenay-style public research would be exactly what gets blocked</li></ul></section><section class="brief-group"><h3>His alternative</h3><ul><li>Narrow restrictions designed with academic and industry cryptographers, not backroom deals</li><li>Accessible unrestricted access for independent researchers — no clearance or citizenship test</li><li>Prepare for the worst: build local open-weight research stacks you control</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50813672" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">421 pts · 168 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Agreement on the danger, disagreement on feasibility. Several commenters argue restrictions cannot hold — anyone can rent GPUs and run an abliterated open model that lags the frontier by months — while others read the retroactive locking of prime-number research as proof something real was found. The nuclear analogy comes up: a sudden scramble to classify a field once a weapon looks buildable. The darkest take is structural: if models routinely produce world-changing results, normal people will never be allowed near them, and power concentrates whether or not any single restriction works.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Life has seven secrets but I can only remember one at a time</h2>
+            <p class="body">Adam Mastroianni watched a bad car crash in June, vowed never to take life for granted, and six months later had done none of it — the same lesson learned and forgotten at least six times since 2002. His claim: life has perhaps seven Secrets, all obvious (“don’t sweat the small stuff, but for real”), and each revelation dislodges the last because only one fits in the frontal lobe at a time.</p>
+<div class="brief">
+<section class="brief-group"><h3>The pattern</h3><ul><li>Crash witnessed, vow made, vow forgotten — repeated across 2002 to 2026</li><li>Merit badges fall off the sash; the deepest lessons are the hardest to keep pinned</li><li>By 35, few lessons left to learn, many left to believe</li></ul></section><section class="brief-group"><h3>The Secrets</h3><ul><li>Top five regrets of the dying are all things everyone already knows</li><li>“10% aphorism and 90% but for real” — the appendage is the whole content</li><li>Each new Secret pops the previous one out of a one-slot inventory</li></ul></section><section class="brief-group"><h3>The reframe</h3><ul><li>Forgetting and re-learning may be panning for gold: recurrence marks a real Secret</li><li>Depth comes from seeing the same lesson in diverse circumstances</li><li>Like polishing a rock — Sisyphus’s boulder would end up smooth</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.experimental-history.com/p/life-has-seven-secrets-but-i-can" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50810573" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">306 pts · 107 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The title line itself gets quoted as a top-tier banger, and commenters trade their own retention systems: spaced repetition used not for flashcards but to resurface epiphanies, a self-email app, daily meditation, counting down from 11 to start anything unpleasant. One skydiving survivor describes the same invented “second chance” narrative and why it still works. The philosophical split is whether the fix is repetition — religion’s insight, one notes — or whether the forgetting is load-bearing and the lesson only means something each time it is re-earned.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Carmack is curious about the anti-AI motivations — and defends the tools</h2>
+            <p class="body">John Carmack asks what actually motivates anti-AI sentiment, doubting most of it is direct economic threat and suspecting solidarity and team dynamics amplify the kernels that are. His case: every tool from writing to photography to high-level languages displaced skills, that displacement is the price of progress and “on net, a bargain”, and cheaper creation has put art within almost everyone’s reach rather than drowning it in slop.</p>
+<div class="brief">
+<section class="brief-group"><h3>His argument</h3><ul><li>Economically threatened people reason motivatedly — but they are not the majority</li><li>Socrates on writing, painters on photography, assembly programmers on compilers: same pattern</li><li>Crucibles of absolute quality remain, and better tools raise that bar</li></ul></section><section class="brief-group"><h3>The slop question</h3><ul><li>Has photography been destroyed by everyone having a camera? He says the world is visually richer</li><li>Art was for the wealthy; cheap creation and distribution democratised it</li><li>“Better, faster, cheaper — pick two” fails when technology moves: you can get all three</li></ul></section><section class="brief-group"><h3>HN take</h3><ul><li>Top reply: IP theft — training on code and text never meant for that use</li><li>Counter: prove net benefit to ordinary people’s food, shelter and quality of life first</li><li>Pace objection: replacement skills now get displaced before they settle</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://x.com/ID_AA_Carmack/status/2130364067005251907" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50812260" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">300 pts · 725 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread answers his question more bluntly than he posed it. The top reply lists intellectual-property theft first — Stack Overflow and GitHub content captured and redistributed by the labs — and others argue AI has done “zilch” so far for ordinary life: no cheaper food, clothing or shelter, possibly a lost job. A subtler objection is pace: past tools displaced skills into replacement skills, but now the replacements get displaced in turn. Defenders echo Carmack’s progress framing while asking what, exactly, we are progressing towards — and whether “price of progress” still holds when the price is paid by someone else.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. Nano Banana 3: Google\u2019s image model now edits by object and layer\n\nGoogle\u2019s Nano Banana 3 is pitched on precise control, not just prettier pictures: isolate any object with a tap or prompt, split a flat image into background/object/text layers, recolor with exact hex codes, and export transparent backgrounds or live editable SVG text. It rolls out today in the Gemini app, Google Flow, the Gemini API, and tools like Adobe, Figma Weave, Comfy and Unreal Engine.\n\nWhat shipped:\n- Object isolation: edit one piece while the rest of the scene stays untouched\n- Layer split with inpainting behind each piece; transparent backgrounds for stickers and logos\n- SVG output with live editable text and scene-aware effects (shadows, curved labels, reflections)\n\nWhat improved:\n- Multi-turn and subject consistency: characters and products stay recognizable across edits\n- Crisp text rendering and in-image translation; native 1K/2K, upscale to 4K and 8K\n- Brand/style control from multiple reference images; grounding in Gemini knowledge and web search\n\nHN take:\n- Early test: a zipper-merge diagram finally made sense, where older models produced carnage\n- Pricing same as Nano Banana 2.1 up to 4K, roughly 75% cheaper than the old Pro at 1K\n- Still fails one commenter\u2019s sailing-knots test \u2014 structured knowledge remains shaky\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-1",
+          "2": "2. Ask HN: I\u2019m burned out \u2014 excited by AI, unable to keep up with it\n\nAn Ask HN poster says they have never been this burnt out: agentic coding makes creating software easier than ever, but everything changes at once, attention is dispersed, and distribution feels harder than building. If nobody is paying attention because everyone is saturated, what is the point \u2014 and how is everyone else coping?\n\nThe problem:\n- Creation got cheap; attention and distribution got scarce\n- Too much changing, too many ideas, attention feels dispersed\n- Excitement and exhaustion at the same time \u2014 not anti-AI, just saturated\n\nWhat commenters prescribe:\n- Keep work in a box: hours and identity \u2014 coding skill is not self-worth\n- Burnout is effort without reward; cut effort or move it where reward is likelier\n- Write/build for yourself first; hyper-local beats chasing global attention\n\nThe harder line:\n- One commenter quit AI altogether in February and says mood normalised\n- Another nearly lost his marriage building products, now cuts things out\n- Limit AI to work; paper books, handwriting, hiking, instruments off-hours\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-2",
+          "3": "3. Donald Knuth\u2019s Christmas lecture: \u201cClaude and The Art of Computer Programming\u201d\n\nKnuth\u2019s annual Christmas lecture traced his arc from AI sceptic \u2014 in 2022 he dressed down Stephen Wolfram for sending a GPT-generated MMIX program \u2014 to a man buried under AI-found errata. The $2.56-per-error bounty that was once a badge of honour now draws batches of 17, 91, 200+ errors, so he has suspended it; agents have also started answering his chapters\u2019 \u201cfuture research\u201d questions unprompted.\n\nThe arc:\n- 2022: Knuth chides Wolfram for wasting intellect on \u201cobvious fakery\u201d\n- Then the hallucination collection: a Spanish edition that never existed, AGENT-to-HUMAN word ladders\n- From about May, errata emails surge \u2014 17 errors, then 91, then over two hundred\n\nThe turn:\n- $2.56 error bounty suspended; a Thanksgiving moratorium on new errors\n- LLM reports now include answers to his open \u201cfuture research\u201d questions\n- An agent found a fundamental proof error; a peer\u2019s fix was also agent-suggested\n\nThe quotes (via an attendee):\n- \u201cAfter September 1, it became hard to distinguish the work from the best graduate student I\u2019ve ever had\u201d\n- \u201cI can only conclude that thinking isn\u2019t as hard as we thought it was\u201d\n- He has not used AI on his own problems: \u201cI don\u2019t want my brain to rot\u201d\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-3",
+          "4": "4. Anneal: formal verification for Rust programs in Lean 4, from Google\n\nAnneal extends Rust\u2019s \u201cif it compiles, it works\u201d promise beyond safe Rust and beyond memory safety: you supply the program, a specification of intended behaviour, and a proof; Anneal checks them against each other in Lean 4 and issues a receipt of what is proven, what is assumed, and what is wrong. It is alpha \u2014 \u201cnot yet a trustworthy oracle for program correctness, but a useful oracle for program bugginess.\u201d\n\nWhy safe Rust is not enough:\n- Safe code is memory-safe for every input; unsafe code has type-legal but illegal values\n- Example: unchecked_div_exact cannot express \u201crhs != 0 and divisible\u201d in its signature\n- Anneal makes developer contracts machine-checked, like types already are\n\nHow it earns trust:\n- Proof-finding is untrusted; Lean 4\u2019s small kernel checks proof terms from first principles\n- Small auditable TCB: MIR capture, boundary/spec auditing, receipt integrity, MIR semantics\n- Refinement proofs vs lean-miri/MiniRust, differential fuzzing vs rustc and Miri, red-team mutation testing\n\nThe caveats:\n- Alpha quality, rapid development \u2014 cautious excitement, per the README\n- Specs currently live out-of-line in Lean modules; inline Rust spec syntax is roadmap work\n- FFI and inline asm sit outside the Rust abstract machine and must be axiomatized\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-4",
+          "5": "5. State of AI, 2026: 3.1 quadrillion tokens, and agents now send most of them\n\nOpenRouter\u2019s year in numbers: 3.13 quadrillion tokens and 209 billion requests from December 2025 to November 2026, 25\u00d7 the prior year\u2019s tokens for 9\u00d7 the spend. The driver is agents \u2014 agentic API keys went from 19% of tokens in December 2025 to 79% by November, overtaking humans in early February \u2014 and open-weight models, which handled 78% of tokens by late November while closed models still take nearly three-quarters of the dollars.\n\nThe scale:\n- 250 trillion tokens in the last full week of November, vs 5.4 trillion a year earlier\n- Nearly half the year\u2019s tokens arrived in the last eight full weeks\n- About 1.8 new models went live per day; inference providers grew 78 to 131\n\nThe agent shape:\n- Average agentic request: 86,200 tokens vs ~3,500 for human keys \u2014 a 24\u00d7 gap\n- Agents re-read their own work dozens or hundreds of times per task\n- Cached input is the economy: uncached input ~8\u00d7, output ~28\u00d7 the cached price\n\nThe money:\n- Paid tokens up 52\u00d7 January to November, paid spend up 8.4\u00d7, price per token down 84%\n- Open-weight: 31% of tokens in December 2025 to 78% by late November\n- Since early October, weekly spend stopped keeping pace with token growth \u2014 tokenmaxxing fading\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-5",
+          "6": "6. Vega: Niantic Spatial\u2019s foundation model reconstructs whole cities in 3D\n\nNiantic Spatial\u2019s Vega is a foundation model for physical AI: instead of imagining plausible worlds, it reconstructs real places at metric scale and locates machines inside them. Feed-forward reconstruction runs about 15\u00d7 faster than the previous state of the art \u2014 a minute of 360\u00b0 video in a minute, a 25-acre drone survey in under two \u2014 and a 15-billion-Gaussian splat of San Francisco was built in a weekend.\n\nWhat it does:\n- Reconstruction: metric-scale splats and aligned meshes, room to city\n- Localization: precise vision-based positioning where GPS fails, even at night or years later\n- Understanding: objects and change over time at every 3D point of a place\n\nWhy it is fast:\n- Compute scales with the size of the place, not the number of images\n- One set of weights handles phone, 360\u00b0, LiDAR, drone, satellite and archive footage\n- Geometry first \u2014 walls, mirrors, glass \u2014 so meshes hold up for simulation and inspection\n\nThe numbers (vendor-reported):\n- City-scale reconstruction claimed 500\u00d7 faster; SF splat: 15 billion Gaussians in a weekend\n- Large-scene benchmark: 16\u00d7 faster than Spirula with better perceptual quality (LPIPS 0.191 vs 0.205)\n- Underwater site, 1,359 images: 2 min 47 s on one GPU\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-6",
+          "7": "7. Local LLM development is here? Qwen4 35B vs Copilot on a real task\n\nA developer ran the same frontend-plus-backend task through Copilot \u201cauto\u201d (which resolved to GPT Terra 6.1) and a local Qwen4 35B-A3B. Planning was a wash \u2014 4.5 vs 5 minutes, near-equal quality \u2014 but implementation took 89 minutes and 10 corrections locally vs 58 minutes and 4 with GPT, and the local code shipped two security issues the plan had missed. Verdict: yes, replaceable, but only with tighter requirements \u2014 or GPT plans, Qwen implements, cutting token spend ~80%.\n\nThe test:\n- Same prompt, real work task: estimated 1\u20132 hours with AI, 6\u20138 without\n- Qwen4 35B-A3B: 35B parameters, 3B active per token, running locally\n- Copilot auto resolved to GPT Terra 6.1; author normally pays ~$200/month\n\nWhere local lost:\n- Not generation speed \u2014 \u201cfilling in the blanks\u201d of underspecified requirements\n- 10 correction rounds vs 4; 89 vs 58 minutes end to end\n- Two security issues in review, both missing from Qwen\u2019s plan\n\nThe economics:\n- GPT run cost 202 credits, about $2; local was \u201cfree\u201d ignoring the $6,000 laptop\n- Author would gladly pay $2 to save 30 minutes \u2014 today\n- Hybrid pitch: frontier model plans, local model implements, ~80% less token spend\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-7",
+          "8": "8. Restricting LLM use for cryptography research is bad, argues Paul Grubbs\n\nCryptographer Paul Grubbs argues the new restrictions on LLM-assisted cryptography research \u2014 lab safeguards, reported NSA pressure, Anthropic now blocking work on breaking widely used crypto and even designing secure protocols \u2014 could strangle independent academic research in one move. Safety concerns are legitimate, he says, but the remedy hands the state control over the instruments of discovery: \u201cthe NSA could win the next Crypto War without firing a shot.\u201d\n\nThe timeline he lays out:\n- Dec 2: NSA urges immediate post-quantum migration after undisclosed AI cryptanalysis discoveries\n- Dec 4\u20136: reports of labs asked to pause, clearances weighed, privileged NSA access proposed\n- Anthropic safeguards now cover attacks on standard and post-quantum schemes \u2014 and protocol design\n\nWhy he says it backfires:\n- Safeguards will impede mitigating the very discoveries that prompted them\n- Models cannot reliably distinguish legitimate math from an attack on a deployed system\n- Kocher-style and Vaudenay-style public research would be exactly what gets blocked\n\nHis alternative:\n- Narrow restrictions designed with academic and industry cryptographers, not backroom deals\n- Accessible unrestricted access for independent researchers \u2014 no clearance or citizenship test\n- Prepare for the worst: build local open-weight research stacks you control\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-8",
+          "9": "9. Life has seven secrets but I can only remember one at a time\n\nAdam Mastroianni watched a bad car crash in June, vowed never to take life for granted, and six months later had done none of it \u2014 the same lesson learned and forgotten at least six times since 2002. His claim: life has perhaps seven Secrets, all obvious (\u201cdon\u2019t sweat the small stuff, but for real\u201d), and each revelation dislodges the last because only one fits in the frontal lobe at a time.\n\nThe pattern:\n- Crash witnessed, vow made, vow forgotten \u2014 repeated across 2002 to 2026\n- Merit badges fall off the sash; the deepest lessons are the hardest to keep pinned\n- By 35, few lessons left to learn, many left to believe\n\nThe Secrets:\n- Top five regrets of the dying are all things everyone already knows\n- \u201c10% aphorism and 90% but for real\u201d \u2014 the appendage is the whole content\n- Each new Secret pops the previous one out of a one-slot inventory\n\nThe reframe:\n- Forgetting and re-learning may be panning for gold: recurrence marks a real Secret\n- Depth comes from seeing the same lesson in diverse circumstances\n- Like polishing a rock \u2014 Sisyphus\u2019s boulder would end up smooth\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-9",
+          "10": "10. Carmack is curious about the anti-AI motivations \u2014 and defends the tools\n\nJohn Carmack asks what actually motivates anti-AI sentiment, doubting most of it is direct economic threat and suspecting solidarity and team dynamics amplify the kernels that are. His case: every tool from writing to photography to high-level languages displaced skills, that displacement is the price of progress and \u201con net, a bargain\u201d, and cheaper creation has put art within almost everyone\u2019s reach rather than drowning it in slop.\n\nHis argument:\n- Economically threatened people reason motivatedly \u2014 but they are not the majority\n- Socrates on writing, painters on photography, assembly programmers on compilers: same pattern\n- Crucibles of absolute quality remain, and better tools raise that bar\n\nThe slop question:\n- Has photography been destroyed by everyone having a camera? He says the world is visually richer\n- Art was for the wealthy; cheap creation and distribution democratised it\n- \u201cBetter, faster, cheaper \u2014 pick two\u201d fails when technology moves: you can get all three\n\nHN take:\n- Top reply: IP theft \u2014 training on code and text never meant for that use\n- Counter: prove net benefit to ordinary people\u2019s food, shelter and quality of life first\n- Pace objection: replacement skills now get displaced before they settle\n\nhttps://tk3369.github.io/hn-daily/2026-12-09/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

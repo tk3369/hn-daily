@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Tuesday, December 8, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Tuesday, December 8, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-08 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">Six years after one HN comment, a hobby maths degree ends in a distinction</h2>
+            <p class="body">Six years ago, an HN comment nudged Susam Pal to enrol in an Open University maths module after 15 years away from formal education. One module led to another, and this year he finished an MSc in Mathematics with Distinction — a hobby project that never aimed at a degree.</p>
+<div class="brief">
+<section class="brief-group"><h3>The path</h3><ul><li>One HN comment (from @EliRivers) sparked the first module</li><li>Full-time job throughout, studied as a hobby</li><li>Six years, module by module, to an MSc with Distinction</li></ul></section><section class="brief-group"><h3>Why it landed</h3><ul><li>A rare feel-good HN origin story — the community as the spark</li><li>Open University’s distance model fits a working adult’s life</li><li>The blog post walks through every topic covered</li></ul></section><section class="brief-group"><h3>HN take</h3><ul><li>Flood of congratulations, including from EliRivers himself</li><li>Several commenters share their own late-start degrees — a PhD at 42, an audited masters</li><li>OU praised as a British institution worth protecting, alongside the BBC and NHS</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50798828" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50798828" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1176 pts · 140 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Almost entirely congratulations, plus a run of late-start stories — a PhD in computer science at 42 with no formal CS grounding, a year auditing a maths masters that convinced one commenter it wasn’t for them. The Open University itself gets praised as a British institution worth protecting, up there with the BBC and the NHS, and one former OU tutor notes you never learn whether your students finish. The man whose comment started it all, EliRivers, showed up — he’d just sat a language exam and was relieved it wasn’t a three-hour maths paper.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Ten years ago he asked HN for help; 250 applications later, the update</h2>
+            <p class="body">In 2016, three months after graduating, he was back with his parents, turning down €30k maintenance jobs and regretting it as rejections piled up. HN’s advice was blunt — take any job, and see a doctor. Ten years on, he reports back: 250+ applications, a job taken, and an ADHD diagnosis that reframed everything.</p>
+<div class="brief">
+<section class="brief-group"><h3>What happened</h3><ul><li>Graduated 2016, back living with parents within months</li><li>Turned down early €30k Java/PHP offers, then regretted it</li><li>Took HN’s advice: took a job, and got assessed</li></ul></section><section class="brief-group"><h3>The diagnosis</h3><ul><li>ADHD diagnosis explained years of struggle</li><li>Commenters urge not to stop there — check sleep-disordered breathing too</li><li>Mental-health candour drew the warmest responses in the thread</li></ul></section><section class="brief-group"><h3>The hiring angle</h3><ul><li>Juniors need a way in — “how do seniors exist if nobody hires juniors?”</li><li>Several employers say juniors are their best hires: fast, energised, eager</li><li>One wrinkle: part of the update reads AI-assisted, and commenters would rather hear it in his own words</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50805617" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50805617" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">865 pts · 138 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Warm and candid, with mental health at the centre — several share their own seasonal lows, burnout, and diagnoses, and one urges the poster not to stop at ADHD: poor sleep from disordered breathing can mimic it, get a sleep study. The hiring debate is the other half: juniors need a way in, and several employers say juniors are their best hires — fast, energised, eager to learn. One dissenting note: part of the update reads AI-assisted, and commenters would rather hear it in his own words.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Is learning a waste of time when AI can clone your 3-year project in 25 minutes?</h2>
+            <p class="body">He spent three years and ~3,100 hours building a time tracker he wished existed, then a Redditor scoffed, claimed an AI clone in 25 minutes, and came back five minutes later with a broken one. It still got under his skin — and raised the real question: what is worth learning when AI keeps getting better at one-shotting whole apps?</p>
+<div class="brief">
+<section class="brief-group"><h3>The trigger</h3><ul><li>3 years, ~3,100 hours on a time tracker</li><li>A Reddit commenter “cloned it with AI” in 25 minutes — extremely broken</li><li>The last 10% of a project is where the real time goes</li></ul></section><section class="brief-group"><h3>The question</h3><ul><li>If AI can one-shot entire apps, what’s worth learning?</li><li>How do you pick skills that won’t be obsolete in a year?</li><li>Is the journey itself the point, or the marketable output?</li></ul></section><section class="brief-group"><h3>HN take</h3><ul><li>Learning for its own sake may be the most valuable thing left</li><li>“I’ve never regretted learning how something works, to the most foundational level”</li><li>Good-enough beats great for most users — the clone still stung because it shipped</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50797973" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50797973" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">862 pts · 758 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The consensus is no, learning isn’t a waste of time — “learning for its own sake might be the most valuable thing you could possibly be doing” when AI removes the need for critical thought in a typical workday. The practical thread: most users are happy with “good enough”, and the last 10% of a project is where the real time goes — that’s what the broken 25-minute clone proved, not disproved. And the forward-looking advice: don’t stuff your brain with random facts; learn how things work at the foundational level, because that transfers when the tools change.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Linux TCP flaw lets unprivileged users hijack ports — present since kernel 4.11</h2>
+            <p class="body">CVE-2026-143532 lets any unprivileged local user hijack a TCP port owned by another process and receive its traffic. The bug dates to a 2017 performance optimisation in kernel 4.11 that skipped conflict checks; every unpatched kernel since is affected, any configuration. Fixes are out on all supported stable releases.</p>
+<div class="brief">
+<section class="brief-group"><h3>The flaw</h3><ul><li>Local unprivileged user or process can take over another process’s listening port</li><li>Affects TCP listeners on 0.0.0.0; no special configuration needed</li><li>CVSS 7.8 High; deterministic proof of concept published</li></ul></section><section class="brief-group"><h3>The cause</h3><ul><li>A v4.11 (2017) performance optimisation skipped conflict checks</li><li>The fix keeps the optimisation and restores the checks</li><li>Disclosed by Juan Agustin Niccolini on oss-security, Dec 7</li></ul></section><section class="brief-group"><h3>What to do</h3><ul><li>Update to a fixed stable kernel — all supported releases have the fix</li><li>Sandboxed apps are in scope: no sandbox escape needed, just a local process</li><li>Audit what listens on shared hosts; containers share the kernel</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.openwall.com/lists/oss-security/2026/12/07/3" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50800677" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">698 pts · 159 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread reads the disclosure closely: the attack seeds with an IPv6-only bind that doesn’t conflict, then a second bind slips past the skipped conflict check — and the author’s full writeup is linked. The sceptics push back on severity: services that support IPv6 aren’t vulnerable, and the sub-1024 privilege check blocks the obvious targets. The real risk, several say, is shared systems — bastion and jump boxes where an attacker already has a shell. SELinux port labelling gets floated as a mitigation, and one commenter notes they updated their kernel before even knowing the bug existed.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Reef conservationists with no coding background are vibecoding their own tools</h2>
+            <p class="body">At Reef Futures, a conference of underpaid reef conservationists, the author spotted a trend: field workers who have never written code are using AI agents to build the software they need — coral-health tagging systems, fundraising sites, and pipelines that run a GitHub disease-classification model on the day’s GoPro footage. No git, no package management, no support staff.</p>
+<div class="brief">
+<section class="brief-group"><h3>What they’re building</h3><ul><li>Custom tagging/annotation systems tracking coral health over time</li><li>Fundraising and merchandising sites to support the work</li><li>Glue code that runs published research models on field footage</li></ul></section><section class="brief-group"><h3>Why now</h3><ul><li>Many have barely any electricity, zero support staff, some self-funded</li><li>AI agents remove the git-and-package-management barrier</li><li>“Scrappy problem solvers” — they figured it out because nobody else would build it for them</li></ul></section><section class="brief-group"><h3>HN take</h3><ul><li>Same pattern everywhere: internal-tools friction breeds shadow vibecoding</li><li>The system of record with a good API wins — make it easy to layer on top</li><li>VB and Access did this in the 90s; the cycle repeats with a new tool</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://fig.blue/posts/they-are-vibecoding-in-the-field/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50797510" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">634 pts · 336 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Field reports dominate: internal-tools churn at software companies, a maritime-surveillance worker helping small nations fight illegal fishing, a Retool employee who found the US Army Corps of Engineers paying for their product. The strategic takeaway that kept getting quoted: being the system of record with a good API matters more than ever — if people can layer software on top of yours, you survive the AI wave. And the historical parallel: VB and Access did exactly this in the 90s, when business departments built their own systems because IT took months.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">LoRa links a solar-only Alpine hut to the valley, 3 km away</h2>
+            <p class="body">Jakob Maier’s family hut in the Austrian Alps has no internet and runs on solar only. He wants temperature, solar-output and battery sensors feeding a dashboard, and his parents’ house is ~3 km away in a straight line. A Python script over a digital elevation model confirmed line of sight, so he built a LoRa link: an EBYTE E32 868 MHz module plus an ESP32-C3 Super Mini and a small OLED, pinging every 5 minutes.</p>
+<div class="brief">
+<section class="brief-group"><h3>The problem</h3><ul><li>Off-grid hut, solar only, no internet; sensors need a way home</li><li>Parents’ house ~3 km away, line of sight confirmed with a DEM path profile</li><li>LoRa fits: low power, long range, small sensor payloads over kilometres</li></ul></section><section class="brief-group"><h3>The build</h3><ul><li>EBYTE E32 868 MHz module, rated ~3 km, with an ESP32-C3 Super Mini</li><li>Small OLED display; data headed for an MQTT broker and a dashboard</li><li>Hut node will gather sensor data over ESP-NOW, forward over LoRa</li></ul></section><section class="brief-group"><h3>The result</h3><ul><li>Pings every 5 minutes worked from the first plug-in</li><li>Both nodes indoors near windows — no elevated outdoor antennas needed</li><li>Next: real sensors, then permanent power and mounting</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50793627" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">583 pts · 187 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>LoRa enthusiasts came out — a Munich The Things Network user, Meshtastic meshes on farms, and Lacuna Space’s LoRa satellites (“send data from anywhere for a few hundred bucks a year”). The recurring caveat is bandwidth: LoRa is very, very slow, fine for sensor readings and a deal-breaker for anything else. Practical warnings: cheap OLEDs have a finite lifespan and aren’t suited to always-on use. And the obvious question: if the hut has no connectivity, maybe that’s a feature, not a problem.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">TeamViewer patches a CVSS 10.0 RCE chain — update now</h2>
+            <p class="body">TeamViewer disclosed a critical vulnerability chain (CVSS 10.0) in its clients that could allow remote code execution over a network, reported through its bug bounty program. Fixed versions are out for all supported platforms — desktop 15.84.7, plus legacy 15.64.12, 14.7.48883 and 13.2 builds. No sign of exploitation, and technical details are withheld until users have had time to update.</p>
+<div class="brief">
+<section class="brief-group"><h3>The flaw</h3><ul><li>Critical vulnerability chain in TeamViewer clients — remote code execution over a network</li><li>CVSS 3.1 base score 10.0; reported via the bug bounty program</li><li>No indication it has been exploited; not publicly known before the bulletin</li></ul></section><section class="brief-group"><h3>The fix</h3><ul><li>Desktop clients (Windows/Linux/macOS) fixed in 15.84.7; mobile in 15.84.3xx/4xx</li><li>Legacy lines also patched: 15.64.12, 14.7.48883, 13.2.x</li><li>TeamViewer DEX, Frontline and Engage are not affected</li></ul></section><section class="brief-group"><h3>The stopgap</h3><ul><li>Server-side measure: unpatched devices only accept previously-seen partners</li><li>New connections to unpatched devices blocked until updated</li><li>If you can’t update now, stop the TeamViewer services until you can</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50793983" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">566 pts · 155 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The reaction is weary rather than shocked — “not the first time TeamViewer has been compromised,” several saying they abandoned it years ago. The practical advice: use the browser version instead of installing the app, and several wish remote-access tools offered a client-only install (support others, nobody can reach your machine), the way SSH splits client and server. One notes that with agents able to diff the patch, withholding technical details buys less time than it used to. And the market shrugged: TeamViewer stock was up 1.45% in Frankfurt.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Alpöge claims proofs for ABC, Vojta and more — AI-assisted maths, again</h2>
+            <p class="body">Mathematician Alpöge — who previously drew attention for AI-assisted work on the Riemann hypothesis — now claims proofs for the ABC conjecture, Vojta’s conjecture and other major number theory results, announced on X. The claims are unverified: no papers or peer review yet, just the announcement and a thread full of mathematicians trying to work out what, if anything, has actually been proved.</p>
+<div class="brief">
+<section class="brief-group"><h3>The claim</h3><ul><li>Proofs claimed for ABC, Vojta and other major conjectures</li><li>Announced via a post on X, not a paper</li><li>Follows his earlier AI-assisted work on the Riemann hypothesis</li></ul></section><section class="brief-group"><h3>Why people are watching</h3><ul><li>The pace is the story — major results arriving weeks apart</li><li>The method: Claude doing theory-building, finding the right definitions</li><li>Access to frontier models months ahead of the public is itself the advantage, some say</li></ul></section><section class="brief-group"><h3>The scepticism</h3><ul><li>Claims are not proofs until the maths is checked</li><li>ABC has a history of claimed proofs that didn’t survive scrutiny</li><li>If it holds, it’s a landmark; if not, it’s another AI-hype data point</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://twitter.com/__alpoge__/status/2130080183470411888" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50802204" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">495 pts · 460 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The pace is what stunned the thread — “a theorem proving factory” that makes the Riemann hypothesis look like a side project. The mechanism getting the most discussion: Claude doing theory-building, with “the right definition” as the breakthrough that unlocked everything. The resource question splits the room: one mathematician can now be vastly more productive than any other, simply because his workplace has models months ahead of the public. And the forward look: if maths is done, biomedicine is next — Anthropic’s IPO hints say so.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">A $3 thrift-store shirt, a dead Microsoft URL, and a new owner</h2>
+            <p class="body">In 2007 Microsoft printed defyallchallenges.com on Visual Studio campaign T-shirts. The campaign ended, the domain lapsed, and the address went dark. Years later a pre-2010 tech T-shirt collector found one on a thrift rack for $3, typed in the address, found nobody owned it — and registered it. The site is back, rebuilt as a scroll-driven tribute, with a note that Microsoft never endorsed it.</p>
+<div class="brief">
+<section class="brief-group"><h3>The shirt</h3><ul><li>2007 Visual Studio campaign, video games dramatising dev challenges</li><li>Address printed on conference T-shirts; cameo at the Visual Studio Island launch in Second Life</li><li>Campaign wrapped, domain lapsed into the void</li></ul></section><section class="brief-group"><h3>The revival</h3><ul><li>Found on a thrift-store rack for $3 by a pre-2010 T-shirt collector</li><li>Typed the address in, found it unregistered, claimed it</li><li>Rebuilt as a scroll-driven site; “the first challenge was getting this page to load”</li></ul></section><section class="brief-group"><h3>The details</h3><ul><li>Wayback shows little — the original was Flash</li><li>Microsoft later redirected it to a Silverlight pirate page</li><li>Visits counted with Cloudflare Web Analytics, no cookies, no tracking</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://defyallchallenges.com/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50799160" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">444 pts · 96 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Delight, plus archaeology: one commenter dug through the Wayback Machine (little survived — the original was Flash) and found Microsoft’s later Silverlight pirate page. Another checked scroogled.com — Microsoft still owns that one. The site itself gets praised: the scroll-jacking actually works because it respects momentum scrolling. Small fixes offered: an Android Chromium tap-highlight flash, and nostalgia for the psychedelic PlayStation game Jumping Flash! that the style evokes.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Is AI skill even real, or is it just domain knowledge plus a good model?</h2>
+            <p class="body">After a month of AI-workflow sharing sessions at work, the poster argues AI skill barely exists: domain knowledge and the model’s ability determine output quality, and wikis, graph databases and skill frameworks don’t move the needle. The caveat: you can still be totally incompetent with AI tools by failing to give basic context. The thread — 383 comments — mostly disagrees, politely.</p>
+<div class="brief">
+<section class="brief-group"><h3>The claim</h3><ul><li>Output quality ≈ domain knowledge + model ability</li><li>Skills, wikis, graph DBs, frameworks don’t tip the scales</li><li>Workflows are personal, not transferable quality levers</li></ul></section><section class="brief-group"><h3>The concession</h3><ul><li>Total incompetence is possible — no context, no results</li><li>Knowing what’s possible matters more than any framework</li><li>Each model generation rewards more ambition</li></ul></section><section class="brief-group"><h3>The pushback</h3><ul><li>The bitter lesson: today’s prompt tricks are tomorrow’s defaults</li><li>Skill is knowing which tool for which job — a drill is easy to operate, hard to use well</li><li>A priest built a liturgy app in ten days; a CFO built a finance app over nine months — both credit persistence, not frameworks</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50796504" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50796504" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">432 pts · 383 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Mostly disagreement, politely delivered. The strongest counter-evidence is personal: a priest with no tech background built an online Missal in ten days; a hackathon winner shipped a UX-heavy app and video with no UX, app-dev or video skills. The bitter lesson gets invoked repeatedly — today’s hard-won prompt tricks become tomorrow’s defaults. The middle ground that emerges: there is skill, but it’s knowing what’s possible and which tool fits which job — the drilling-machine analogy — not the frameworks and graph databases.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. Six years after one HN comment, a hobby maths degree ends in a distinction\n\nSix years ago, an HN comment nudged Susam Pal to enrol in an Open University maths module after 15 years away from formal education. One module led to another, and this year he finished an MSc in Mathematics with Distinction \u2014 a hobby project that never aimed at a degree.\n\nThe path:\n- One HN comment (from @EliRivers) sparked the first module\n- Full-time job throughout, studied as a hobby\n- Six years, module by module, to an MSc with Distinction\n\nWhy it landed:\n- A rare feel-good HN origin story \u2014 the community as the spark\n- Open University\u2019s distance model fits a working adult\u2019s life\n- The blog post walks through every topic covered\n\nHN take:\n- Flood of congratulations, including from EliRivers himself\n- Several commenters share their own late-start degrees \u2014 a PhD at 42, an audited masters\n- OU praised as a British institution worth protecting, alongside the BBC and NHS\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-1",
+          "2": "2. Ten years ago he asked HN for help; 250 applications later, the update\n\nIn 2016, three months after graduating, he was back with his parents, turning down \u20ac30k maintenance jobs and regretting it as rejections piled up. HN\u2019s advice was blunt \u2014 take any job, and see a doctor. Ten years on, he reports back: 250+ applications, a job taken, and an ADHD diagnosis that reframed everything.\n\nWhat happened:\n- Graduated 2016, back living with parents within months\n- Turned down early \u20ac30k Java/PHP offers, then regretted it\n- Took HN\u2019s advice: took a job, and got assessed\n\nThe diagnosis:\n- ADHD diagnosis explained years of struggle\n- Commenters urge not to stop there \u2014 check sleep-disordered breathing too\n- Mental-health candour drew the warmest responses in the thread\n\nThe hiring angle:\n- Juniors need a way in \u2014 \u201chow do seniors exist if nobody hires juniors?\u201d\n- Several employers say juniors are their best hires: fast, energised, eager\n- One wrinkle: part of the update reads AI-assisted, and commenters would rather hear it in his own words\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-2",
+          "3": "3. Is learning a waste of time when AI can clone your 3-year project in 25 minutes?\n\nHe spent three years and ~3,100 hours building a time tracker he wished existed, then a Redditor scoffed, claimed an AI clone in 25 minutes, and came back five minutes later with a broken one. It still got under his skin \u2014 and raised the real question: what is worth learning when AI keeps getting better at one-shotting whole apps?\n\nThe trigger:\n- 3 years, ~3,100 hours on a time tracker\n- A Reddit commenter \u201ccloned it with AI\u201d in 25 minutes \u2014 extremely broken\n- The last 10% of a project is where the real time goes\n\nThe question:\n- If AI can one-shot entire apps, what\u2019s worth learning?\n- How do you pick skills that won\u2019t be obsolete in a year?\n- Is the journey itself the point, or the marketable output?\n\nHN take:\n- Learning for its own sake may be the most valuable thing left\n- \u201cI\u2019ve never regretted learning how something works, to the most foundational level\u201d\n- Good-enough beats great for most users \u2014 the clone still stung because it shipped\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-3",
+          "4": "4. Linux TCP flaw lets unprivileged users hijack ports \u2014 present since kernel 4.11\n\nCVE-2026-143532 lets any unprivileged local user hijack a TCP port owned by another process and receive its traffic. The bug dates to a 2017 performance optimisation in kernel 4.11 that skipped conflict checks; every unpatched kernel since is affected, any configuration. Fixes are out on all supported stable releases.\n\nThe flaw:\n- Local unprivileged user or process can take over another process\u2019s listening port\n- Affects TCP listeners on 0.0.0.0; no special configuration needed\n- CVSS 7.8 High; deterministic proof of concept published\n\nThe cause:\n- A v4.11 (2017) performance optimisation skipped conflict checks\n- The fix keeps the optimisation and restores the checks\n- Disclosed by Juan Agustin Niccolini on oss-security, Dec 7\n\nWhat to do:\n- Update to a fixed stable kernel \u2014 all supported releases have the fix\n- Sandboxed apps are in scope: no sandbox escape needed, just a local process\n- Audit what listens on shared hosts; containers share the kernel\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-4",
+          "5": "5. Reef conservationists with no coding background are vibecoding their own tools\n\nAt Reef Futures, a conference of underpaid reef conservationists, the author spotted a trend: field workers who have never written code are using AI agents to build the software they need \u2014 coral-health tagging systems, fundraising sites, and pipelines that run a GitHub disease-classification model on the day\u2019s GoPro footage. No git, no package management, no support staff.\n\nWhat they\u2019re building:\n- Custom tagging/annotation systems tracking coral health over time\n- Fundraising and merchandising sites to support the work\n- Glue code that runs published research models on field footage\n\nWhy now:\n- Many have barely any electricity, zero support staff, some self-funded\n- AI agents remove the git-and-package-management barrier\n- \u201cScrappy problem solvers\u201d \u2014 they figured it out because nobody else would build it for them\n\nHN take:\n- Same pattern everywhere: internal-tools friction breeds shadow vibecoding\n- The system of record with a good API wins \u2014 make it easy to layer on top\n- VB and Access did this in the 90s; the cycle repeats with a new tool\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-5",
+          "6": "6. LoRa links a solar-only Alpine hut to the valley, 3 km away\n\nJakob Maier\u2019s family hut in the Austrian Alps has no internet and runs on solar only. He wants temperature, solar-output and battery sensors feeding a dashboard, and his parents\u2019 house is ~3 km away in a straight line. A Python script over a digital elevation model confirmed line of sight, so he built a LoRa link: an EBYTE E32 868 MHz module plus an ESP32-C3 Super Mini and a small OLED, pinging every 5 minutes.\n\nThe problem:\n- Off-grid hut, solar only, no internet; sensors need a way home\n- Parents\u2019 house ~3 km away, line of sight confirmed with a DEM path profile\n- LoRa fits: low power, long range, small sensor payloads over kilometres\n\nThe build:\n- EBYTE E32 868 MHz module, rated ~3 km, with an ESP32-C3 Super Mini\n- Small OLED display; data headed for an MQTT broker and a dashboard\n- Hut node will gather sensor data over ESP-NOW, forward over LoRa\n\nThe result:\n- Pings every 5 minutes worked from the first plug-in\n- Both nodes indoors near windows \u2014 no elevated outdoor antennas needed\n- Next: real sensors, then permanent power and mounting\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-6",
+          "7": "7. TeamViewer patches a CVSS 10.0 RCE chain \u2014 update now\n\nTeamViewer disclosed a critical vulnerability chain (CVSS 10.0) in its clients that could allow remote code execution over a network, reported through its bug bounty program. Fixed versions are out for all supported platforms \u2014 desktop 15.84.7, plus legacy 15.64.12, 14.7.48883 and 13.2 builds. No sign of exploitation, and technical details are withheld until users have had time to update.\n\nThe flaw:\n- Critical vulnerability chain in TeamViewer clients \u2014 remote code execution over a network\n- CVSS 3.1 base score 10.0; reported via the bug bounty program\n- No indication it has been exploited; not publicly known before the bulletin\n\nThe fix:\n- Desktop clients (Windows/Linux/macOS) fixed in 15.84.7; mobile in 15.84.3xx/4xx\n- Legacy lines also patched: 15.64.12, 14.7.48883, 13.2.x\n- TeamViewer DEX, Frontline and Engage are not affected\n\nThe stopgap:\n- Server-side measure: unpatched devices only accept previously-seen partners\n- New connections to unpatched devices blocked until updated\n- If you can\u2019t update now, stop the TeamViewer services until you can\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-7",
+          "8": "8. Alp\u00f6ge claims proofs for ABC, Vojta and more \u2014 AI-assisted maths, again\n\nMathematician Alp\u00f6ge \u2014 who previously drew attention for AI-assisted work on the Riemann hypothesis \u2014 now claims proofs for the ABC conjecture, Vojta\u2019s conjecture and other major number theory results, announced on X. The claims are unverified: no papers or peer review yet, just the announcement and a thread full of mathematicians trying to work out what, if anything, has actually been proved.\n\nThe claim:\n- Proofs claimed for ABC, Vojta and other major conjectures\n- Announced via a post on X, not a paper\n- Follows his earlier AI-assisted work on the Riemann hypothesis\n\nWhy people are watching:\n- The pace is the story \u2014 major results arriving weeks apart\n- The method: Claude doing theory-building, finding the right definitions\n- Access to frontier models months ahead of the public is itself the advantage, some say\n\nThe scepticism:\n- Claims are not proofs until the maths is checked\n- ABC has a history of claimed proofs that didn\u2019t survive scrutiny\n- If it holds, it\u2019s a landmark; if not, it\u2019s another AI-hype data point\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-8",
+          "9": "9. A $3 thrift-store shirt, a dead Microsoft URL, and a new owner\n\nIn 2007 Microsoft printed defyallchallenges.com on Visual Studio campaign T-shirts. The campaign ended, the domain lapsed, and the address went dark. Years later a pre-2010 tech T-shirt collector found one on a thrift rack for $3, typed in the address, found nobody owned it \u2014 and registered it. The site is back, rebuilt as a scroll-driven tribute, with a note that Microsoft never endorsed it.\n\nThe shirt:\n- 2007 Visual Studio campaign, video games dramatising dev challenges\n- Address printed on conference T-shirts; cameo at the Visual Studio Island launch in Second Life\n- Campaign wrapped, domain lapsed into the void\n\nThe revival:\n- Found on a thrift-store rack for $3 by a pre-2010 T-shirt collector\n- Typed the address in, found it unregistered, claimed it\n- Rebuilt as a scroll-driven site; \u201cthe first challenge was getting this page to load\u201d\n\nThe details:\n- Wayback shows little \u2014 the original was Flash\n- Microsoft later redirected it to a Silverlight pirate page\n- Visits counted with Cloudflare Web Analytics, no cookies, no tracking\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-9",
+          "10": "10. Is AI skill even real, or is it just domain knowledge plus a good model?\n\nAfter a month of AI-workflow sharing sessions at work, the poster argues AI skill barely exists: domain knowledge and the model\u2019s ability determine output quality, and wikis, graph databases and skill frameworks don\u2019t move the needle. The caveat: you can still be totally incompetent with AI tools by failing to give basic context. The thread \u2014 383 comments \u2014 mostly disagrees, politely.\n\nThe claim:\n- Output quality \u2248 domain knowledge + model ability\n- Skills, wikis, graph DBs, frameworks don\u2019t tip the scales\n- Workflows are personal, not transferable quality levers\n\nThe concession:\n- Total incompetence is possible \u2014 no context, no results\n- Knowing what\u2019s possible matters more than any framework\n- Each model generation rewards more ambition\n\nThe pushback:\n- The bitter lesson: today\u2019s prompt tricks are tomorrow\u2019s defaults\n- Skill is knowing which tool for which job \u2014 a drill is easy to operate, hard to use well\n- A priest built a liturgy app in ten days; a CFO built a finance app over nine months \u2014 both credit persistence, not frameworks\n\nhttps://tk3369.github.io/hn-daily/2026-12-08/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

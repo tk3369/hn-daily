@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Thursday, December 10, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Thursday, December 10, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-10 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">GitHub Sponsors took a $1,000 fee on a $1,000 donation</h2>
+            <p class="body">OpenFreeMap says GitHub Sponsors swapped one-time donations and fees for at least two years: a $1,000 organization donation paid out $60, while 0%-fee personal donations paid out $0. About $5,400 collected for the project was kept as “fees.”</p>
+<div class="brief">
+<section class="brief-group"><h3>What happened</h3><ul><li>Organization one-time tiers paid exactly the 6% fee: $1,000 → $60, $100 → $6, $50 → $3</li><li>Personal donations are missing from exports; over $4,200 should have arrived and $0 did</li><li>One sponsor was charged $1,060 total, with $1,000 booked as GitHub’s fee</li></ul></section><section class="brief-group"><h3>Scale</h3><ul><li>OpenFreeMap reports 219 million monthly unique visitors and 2 PB served monthly</li><li>Monthly sponsorships, about €1,100/month, appear unaffected; the bug hits one-time sponsorships</li><li>First affected one-time sponsorship was in September 2024</li></ul></section><section class="brief-group"><h3>What to do</h3><ul><li>Check Sponsors Activity Feed against the Transaction Export CSV</li><li>Use monthly sponsorships, cancellable immediately, until one-time is fixed</li><li>Open question: how much of GitHub Sponsors’ cited $40M was mishandled</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://hyperknot.com/blog/github-sponsors-fee-bug/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50837118" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1237 pts · 263 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Most called it a serious accounting failure and wanted a postmortem, asking how many projects were affected, how repayments would work after ownership changes or abandoned projects, and whether regulators would intervene. A GitHub staff commenter said only “We’re looking into this.” Others debated whether AI autocomplete caused it, with no evidence in the thread.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">The internet needs new locks — don’t let NSA pick them</h2>
+            <p class="body">After AI labs reportedly found weaknesses in deployed cryptography, NSA urged immediate post-quantum migration on Dec. 2, 2026. Soghoian argues its approved list favors fast, structured algorithms over conservative options, and locking down research will push cryptographers to foreign open-weight AI.</p>
+<div class="brief">
+<section class="brief-group"><h3>What NSA signaled</h3><ul><li>Approved elliptic curves are 384 bits or more, widely read as 256-bit curves being broken or much weaker</li><li>Google says Chrome will stop trusting certificates using the common 256-bit curve on March 15, 2027</li><li>No agency has named the vulnerable algorithms; NYT reports attack cost at hundreds of millions to billions</li></ul></section><section class="brief-group"><h3>The argument</h3><ul><li>Choose the strongest openly vetted options now — a bigger “crumple zone” — to avoid repeated emergency migrations</li><li>Prefer FrodoKEM over ML-KEM and SLH-DSA over ML-DSA, accepting larger keys/signatures</li><li>NSA history cited: Dual_EC_DRBG backdoor and oblique 2015 warnings on 256-bit curves</li></ul></section><section class="brief-group"><h3>Tradeoffs</h3><ul><li>FrodoKEM keys are about 14× larger and somewhat slower; no major browser supports it yet</li><li>SLH-DSA signatures are bigger and slower, but fine for software/firmware signing</li><li>Pausing frontier-lab crypto research may push work to Chinese open-weight models and services</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://soghoian.net/blog/internet-needs-new-locks/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50826306" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1209 pts · 490 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Skeptics pushed back that NSA may now be more trustworthy because adversaries could exploit planted weaknesses, citing DES S-boxes versus Dual_EC_DRBG, and asked which independent cryptographers actually recommend alternatives. Others backed multiple post-quantum schemes including FrodoKEM in browsers, treated Bitcoin’s secp256k1 as a canary, or argued locking down frontier AI research is futile.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">After Oakland installed classroom air purifiers, kids missed less school</h2>
+            <p class="body">A seven-week Jan.–Feb. 2025 study in four Oakland elementary schools found 41% and 22% less airborne bacteria in the two schools with plug-in plasma purifiers versus controls. Illness absences stayed roughly flat there while rising at controls, prompting district-wide rollout to vulnerable spaces.</p>
+<div class="brief">
+<section class="brief-group"><h3>Study design</h3><ul><li>Paired West and East Oakland schools: Hoover and Global Family treated; MLK Jr. and Bridges Academy controls</li><li>Purifiers in every classroom plus libraries/cafeterias; daily air samples for seven weeks</li><li>Ran during a COVID-19, influenza and RSV surge; buildings built 1960–1976</li></ul></section><section class="brief-group"><h3>Results</h3><ul><li>Hoover averaged 41% less airborne bacteria than MLK; Global Family 22% less than Bridges</li><li>Illness absences roughly flat year-over-year at treated schools, up at controls</li><li>MLK had twice as many sickness absences as Hoover in the study period</li></ul></section><section class="brief-group"><h3>Rollout</h3><ul><li>Purifiers installed in every early-childhood center over the summer</li><li>This fall: special-education and transitional-kindergarten classes, nurse’s offices, main offices</li><li>Vendor Protect/ED presented the study; district also publishes classroom temperature/air dashboards</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50828982" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">683 pts · 317 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Most welcomed the result as a no-behavior-change win from cleaning indoor air, a pandemic lesson they say institutions resisted, while noting CO₂ buildup and ventilation also matter for cognition. Skeptics were surprised small low-CFM units could have such impact and suggested randomizing the rollout order for a stronger controlled experiment.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium</h2>
+            <p class="body">Cloudflare will stop answering 1.1.1.1 DNS queries from Belgium-geolocated IPs on Jan. 2, 2027, rather than block allegedly infringing sites under a Brussels court order. Penalties are €100,000 per day; it has appealed but expects at least temporary removal.</p>
+<div class="brief">
+<section class="brief-group"><h3>The order</h3><ul><li>French-speaking Commercial Court of Brussels, at DAZN and The 12th Player’s request</li><li>Cloudflare, Google and Cisco directed to block sites via public DNS resolvers</li><li>Ex parte order March 2025; penalties begin accruing in January 2027</li></ul></section><section class="brief-group"><h3>Impact</h3><ul><li>Belgium-geolocated queries get a DNS error; sites/apps simply fail to load</li><li>Use seen on home ISPs plus government, hospitals, universities, rail/energy, banks, EU institutions</li><li>Hardcoded resolvers in routers, thermostats and sensors may be unfixable without replacement</li></ul></section><section class="brief-group"><h3>Exceptions and checks</h3><ul><li>Zero Trust and WARP are unaffected; only the public resolver is withdrawn</li><li>Check one.one.one.one/help for “Connected to 1.1.1.1”</li><li>IP geolocation errors may also hit users in northern France or southern Netherlands</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50836021" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">593 pts · 337 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Many blamed European courts and sports-streaming rightsholders for prioritizing blocking over infrastructure, and thanked Cloudflare for withdrawing as Quad9 did in France. Others questioned the technical claim, arguing country-specific blocking is feasible and this is a business/precedent decision, or suggested routing Belgians to 1.1.1.2 for Families instead of failing queries.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Theta: a foundation model trained on neural network weights directly</h2>
+            <p class="body">Weight Space Labs released Theta, a 3B-parameter variational autoencoder trained on 50,000 curated open-weight models from 3.2M+ on Hugging Face. It embeds networks in a smooth latent space, reconstructs unseen ones at 2× compression, and enables gradient-based latent optimization.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>3B parameters, 170B training weight tokens, code on GitHub and weights on Hugging Face</li><li>Weights tokenized as 256-weight neuron rows; 128-d latent gives 2× compression</li><li>Trained unsupervised to reconstruct weights, with text conditioning dropped 10% of samples</li></ul></section><section class="brief-group"><h3>Measured results</h3><ul><li>94% of models’ nearest latent neighbor is from the same domain</li><li>Reconstructed ResNet-50: 60.4% ImageNet top-1, 67.4% after 10 refinement steps vs. 76.3% original</li><li>CIFAR-10 CNN reached 66% in 2.8× fewer steps than Adam on weights</li></ul></section><section class="brief-group"><h3>Limits</h3><ul><li>Training models capped around 3B parameters; 7B–70B LLM checkpoints excluded</li><li>Reconstruction is lossy; sampling functional networks is a claim, not demonstrated training replacement</li><li>Compared with LLM weight-editing at ~2 tokens/weight, e.g. 355k tokens to repair a 172k-weight policy</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50823377" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">579 pts · 185 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Skeptics challenged the “foundation model” label for a variational autoencoder and the claim sampling could make training obsolete, expecting lossy “eigenface”-like networks rather than real ones. Others saw promise in latent optimization, model lineage and poisoned-model detection, but asked how many of the 50,000 models are near-duplicate fine-tunes and noted no tests above 3B.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Olo brings a BeOS-spirit desktop to Linux, built for agents</h2>
+            <p class="body">Olo is a beta Wayland desktop for Fedora 44 and 45 on x86_64: a window server plus 24 native Rust apps on one shared kit, with BeOS-style yellow tabs, a Deskbar, and a menu bar in every window. It installs beside GNOME under the MIT licence, and every window exposes a named control tree agents can drive by CLI.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Seven tiling layouts per workspace plus floating windows, five looks, 23 colour schemes, and in-place upgrades that keep windows open</li><li>24 native apps including Tracker, Terminal, Calendar, Passwords, and Agent Armada for Claude Code, Codex, Antigravity, and Pi fleets</li><li>Agent Screens: each agent gets its own screen and reads windows, web pages, and GTK/Qt apps as structured trees, not pixels</li></ul></section><section class="brief-group"><h3>Measured</h3><ul><li>Idle Calendar: 4–10 frames per 10 s down to 0, at 0.0% CPU and 0 wakeups/s; month stepping 0.71 ms per frame against an 8.3 ms budget at 120 Hz</li><li>Idle Agent Screen CPU 1.9% to 0.1%, wakeups 90/s to 8/s; unchanged chart redraws cut CPU from 8.60% to 0.90%</li><li>Full-screen 5K window GPU memory shrinks from 244 MiB to 44 MiB after 30 s unfocused, restoring in 1.4–3.1 ms</li></ul></section><section class="brief-group"><h3>Caveat</h3><ul><li>Beta software, developed and tested mainly on one Lenovo ThinkPad P1 Gen 9; expect unmapped function keys, untuned touchpads, or missing display modes on untested hardware</li><li>Installer targets stock Fedora 44/45 Workstation; building from source also supports aarch64 and atomic desktops such as Silverblue</li><li>Agent Armada also ships standalone as a Linux Wayland AppImage, so the agent tooling does not require adopting the desktop</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://olo-desktop.com/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50829167" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">504 pts · 247 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The author showed up to say Olo started as a desktop for himself, is his daily driver, and will have bugs and rough edges, inviting people to fork it and evolve it with coding agents. Commenters praised the 1990s-style standard components and the look, and pointed to Haiku as the established BeOS successor, but several pushed back on the AI marketing copy and deep AI integration as a selling point, and raised the usual vibecoded-project question of long-term support.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Danish nonprofit Facebook alternative Theta passes two-year user goal in two days</h2>
+            <p class="body">Theta, a cooperative-run Danish social network built around groups, events, and private messages, drew 86,000 sign-ups in two days against a 50,000-user goal for the end of 2028, then 98,000 by December 9. It is run by the Os &amp; Data cooperative, funded by eight Danish foundations, with no ads at launch.</p>
+<div class="brief">
+<section class="brief-group"><h3>The numbers</h3><ul><li>86,000 accounts by the morning of December 8 (Ritzau), 98,000 by December 9 (AFP) — 1.72× and 1.96× the 2028 goal</li><li>Budget is over 25 million Danish kroner, about 3.3 million euros, for the first two years; 40 civil-society organisations and nine media organisations signed on</li><li>Context: Facebook has about 4.7 million Danish users, so 98,000 sign-ups is roughly 2% of that</li></ul></section><section class="brief-group"><h3>How it works</h3><ul><li>Posting requires identity confirmation via MitID or a video call showing a passport or licence; Theta does not receive name, address, or national ID number through MitID</li><li>Data stored in Denmark, open code so other countries can follow, and cooperative ownership described as a guard against a buyout</li><li>Aimed at the 48,000 Danish-run groups Os &amp; Data mapped, with 100,000 volunteer administrators; group-history import from Facebook is still in development</li></ul></section><section class="brief-group"><h3>Open questions</h3><ul><li>Counts are accounts created, reported by the operator with no independent audit; no active-user figure has been published</li><li>A DR radio show created a fake profile in a partner’s name validated with someone else’s MitID; voluntary name verification was promised in response</li><li>No ads and no data harvesting at launch, but ads on ethical terms later have not been ruled out</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://maccus.fr/en/theta-danish-social-network/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50836606" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">406 pts · 192 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters liked the groups-first focus, arguing local clubs, schools, and scout troops are what actually lock Danes into Facebook, and that verified identity could make marketplace or ridesharing features work better than on open networks. Skeptics questioned whether donation and foundation funding survives after the launch spike, noted that a national network cannot connect you with people met abroad, and suggested protocols over platforms; one commenter detailed the KYC requirement — zero-knowledge MitID proof or a scheduled ID video chat — before anyone can post.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">iDroid runs iOS 27 as an app on Android, no root or emulation</h2>
+            <p class="body">iDroid runs unmodified iOS natively on an Android phone’s arm64 CPU inside an ordinary app — no flashing, no root, no CPU emulation, and no hypervisor. A small program, ikernel, stands in for Apple’s XNU kernel; the app contains no Apple software and downloads firmware directly from Apple’s servers.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it works</h3><ul><li>Android and iPhone share arm64, so only the kernel is replaced: every iOS system call is intercepted via seccomp and answered by ikernel (BSD calls, Mach IPC, IOKit)</li><li>Each iOS process runs as a real Linux process in the app sandbox, sharing kernel state through shared memory</li><li>Metal is translated to Vulkan via reims-vgpu and metal2vulkan on supported GPUs, up to 120 FPS, with CPU rendering as fallback</li></ul></section><section class="brief-group"><h3>Requirements</h3><ul><li>arm64 with LSE atomics, Linux kernel 5.13 or later (5.10 on some devices), 8 GB RAM, 50 GB free storage</li><li>Firmware is iOS 27.2.1 for iPhone 14, about 11 GB downloaded from Apple; later boots reach the Home Screen in under a minute</li><li>Unencrypted .ipa files can be installed; encrypted App Store downloads will not run, and there is no lock screen</li></ul></section><section class="brief-group"><h3>Caveat</h3><ul><li>Explicitly work in progress: expect rough edges and missing features, and check KNOWN-ISSUES.md for device and GPU compatibility</li><li>Setup requires lifting Android’s child-process limit via Developer options or ADB and allowing background running</li><li>GPL-3.0, independent of Apple and Google; complying with Apple’s firmware licence is left to the user</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/tiann/iDroid" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50833569" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">398 pts · 137 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>One commenter who tried it confirmed iOS runs but reported broken swipe gestures, a non-working camera, and Wi-Fi that would not connect — good for a demo, not yet usable — and another hit setup and GPU problems on a Pixel. Others were more interested in the mechanism, calling the SIGSYS trapping of XNU system calls neat, and in the use case: testing multiplatform or iOS-only apps without buying a Mac and iPhone, which several called a potential breakthrough for app testing.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">.NET Framework flaw lets unauthenticated attackers run code through ASP.NET</h2>
+            <p class="body">CVE-2026-142748 is a code-injection flaw in the .NET Framework ASP.NET runtime compilation pipeline: one crafted, unauthenticated request runs code with the web application’s permissions, no user interaction needed. Microsoft rates it critical at CVSS 9.8 and fixed it in its December 8, 2026 security updates, with no workaround.</p>
+<div class="brief">
+<section class="brief-group"><h3>Exposure</h3><ul><li>Affects .NET Framework 3.5, 4.6.2–4.7.2, 4.8, and 4.8.1 on supported Windows and Windows Server 2016–2025; .NET 5+ and .NET Core are not affected</li><li>Any ASP.NET app allowing runtime compilation is exposed, including third-party frameworks and products such as Exchange and SharePoint, not just Web Forms, MVC, and Web Pages</li><li>Microsoft reported no exploitation and no prior public disclosure as of December 8, and lists no mitigations or workarounds</li></ul></section><section class="brief-group"><h3>Recommended actions</h3><ul><li>Inventory every IIS server whose app pools use a .NET CLR version rather than No Managed Code, starting with internet-reachable servers</li><li>Install the matching December 8 update per Windows and Framework version — for example KB5137282 on Windows Server 2025 — then restart</li><li>Confirm IIS is serving from the updated Framework after the restart</li></ul></section><section class="brief-group"><h3>Coverage</h3><ul><li>Cloudflare’s Free and Managed Rulesets each carry two WAF rules for this CVE with Block as the default action, the second added December 9</li><li>The WAF rules are a compensating control, not a fix for the vulnerable Framework</li><li>Windows Server 2012 and 2012 R2 are not listed in Microsoft’s advisory</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50828804" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">298 pts · 114 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Several commenters reported already being probed or hit, including one whose apps all run .NET Core but whose default IIS website still had the Framework enabled, and another citing the UK NCSC saying it is aware of active exploitation despite Microsoft’s December 8 no-exploitation statement. The thread turned to defence economics — whether a managed WAF or managed hosting is now table stakes for exposed services — and to why teams remain stuck on Framework, with Razor Pages migration and WCF named as common blockers.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Meta’s Universal Brain Model: one encoder for five brain devices, 113k hours</h2>
+            <p class="body">Universal Brain Model is a single foundation model that reads EEG, MEG, intracranial EEG, fMRI, and fNIRS recordings, each through its own input layer, pretrained on 113k hours by reconstructing masked brain signals and predicting stimuli. It ranks first on every device of NeuralBench — 74 tasks, 60 models — with performance scaling with model size.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Four released sizes from xtiny (1.6M encoder parameters) to base (85M); a 308M large model is listed as coming soon</li><li>Released v0.1 checkpoints were trained on a subset of the pretraining studies; updated checkpoints are promised</li><li>Install via pip on Python 3.12+, weights download from Hugging Face with no login; code is MIT, weights are CC BY-NC 4.0 non-commercial</li></ul></section><section class="brief-group"><h3>How it reads signals</h3><ul><li>Recordings are cut into tokens per device — for example 8 s EEG/MEG windows at 200 Hz, 16 s fMRI at 1 Hz — with channel positions supplied as inputs</li><li>Pretraining combines masked-signal reconstruction with predicting text, speech, image, and video stimuli</li><li>CPU-runnable tutorial notebooks cover MEG/EEG stimulus decoding, iEEG grip force, fNIRS age group, and fMRI image category</li></ul></section><section class="brief-group"><h3>Caveat</h3><ul><li>NeuralBench test data are held out of pretraining, and benchmark scores are relative to the best model per task</li><li>Pretraining configs run on Slurm and skip datasets whose study class is not installed</li><li>Weights are non-commercial, which limits production and product use despite the MIT code licence</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50832741" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">287 pts · 168 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Reaction split between unease and deflation: some commenters said flatly they do not want Meta doing this and worried about recommendation systems tuned to brain activity, while others stressed this reads coarse brain activity, not thoughts, comparing it to inferring computation from CPU fan noise and noting far-field reconstruction is an underdetermined problem. A neuroscientist who tried it on their own data was underwhelmed versus previous foundation models on a visual localizer and flagged the 500 ms time resolution, and others described it more plainly as a multimodal feature extractor — an autoencoder on brain data, not a brain simulation.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. GitHub Sponsors took a $1,000 fee on a $1,000 donation\n\nOpenFreeMap says GitHub Sponsors swapped one-time donations and fees for at least two years: a $1,000 organization donation paid out $60, while 0%-fee personal donations paid out $0. About $5,400 collected for the project was kept as \u201cfees.\u201d\n\nWhat happened:\n- Organization one-time tiers paid exactly the 6% fee: $1,000 \u2192 $60, $100 \u2192 $6, $50 \u2192 $3\n- Personal donations are missing from exports; over $4,200 should have arrived and $0 did\n- One sponsor was charged $1,060 total, with $1,000 booked as GitHub\u2019s fee\n\nScale:\n- OpenFreeMap reports 219 million monthly unique visitors and 2 PB served monthly\n- Monthly sponsorships, about \u20ac1,100/month, appear unaffected; the bug hits one-time sponsorships\n- First affected one-time sponsorship was in September 2024\n\nWhat to do:\n- Check Sponsors Activity Feed against the Transaction Export CSV\n- Use monthly sponsorships, cancellable immediately, until one-time is fixed\n- Open question: how much of GitHub Sponsors\u2019 cited $40M was mishandled\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-1",
+          "2": "2. The internet needs new locks \u2014 don\u2019t let NSA pick them\n\nAfter AI labs reportedly found weaknesses in deployed cryptography, NSA urged immediate post-quantum migration on Dec. 2, 2026. Soghoian argues its approved list favors fast, structured algorithms over conservative options, and locking down research will push cryptographers to foreign open-weight AI.\n\nWhat NSA signaled:\n- Approved elliptic curves are 384 bits or more, widely read as 256-bit curves being broken or much weaker\n- Google says Chrome will stop trusting certificates using the common 256-bit curve on March 15, 2027\n- No agency has named the vulnerable algorithms; NYT reports attack cost at hundreds of millions to billions\n\nThe argument:\n- Choose the strongest openly vetted options now \u2014 a bigger \u201ccrumple zone\u201d \u2014 to avoid repeated emergency migrations\n- Prefer FrodoKEM over ML-KEM and SLH-DSA over ML-DSA, accepting larger keys/signatures\n- NSA history cited: Dual_EC_DRBG backdoor and oblique 2015 warnings on 256-bit curves\n\nTradeoffs:\n- FrodoKEM keys are about 14\u00d7 larger and somewhat slower; no major browser supports it yet\n- SLH-DSA signatures are bigger and slower, but fine for software/firmware signing\n- Pausing frontier-lab crypto research may push work to Chinese open-weight models and services\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-2",
+          "3": "3. After Oakland installed classroom air purifiers, kids missed less school\n\nA seven-week Jan.\u2013Feb. 2025 study in four Oakland elementary schools found 41% and 22% less airborne bacteria in the two schools with plug-in plasma purifiers versus controls. Illness absences stayed roughly flat there while rising at controls, prompting district-wide rollout to vulnerable spaces.\n\nStudy design:\n- Paired West and East Oakland schools: Hoover and Global Family treated; MLK Jr. and Bridges Academy controls\n- Purifiers in every classroom plus libraries/cafeterias; daily air samples for seven weeks\n- Ran during a COVID-19, influenza and RSV surge; buildings built 1960\u20131976\n\nResults:\n- Hoover averaged 41% less airborne bacteria than MLK; Global Family 22% less than Bridges\n- Illness absences roughly flat year-over-year at treated schools, up at controls\n- MLK had twice as many sickness absences as Hoover in the study period\n\nRollout:\n- Purifiers installed in every early-childhood center over the summer\n- This fall: special-education and transitional-kindergarten classes, nurse\u2019s offices, main offices\n- Vendor Protect/ED presented the study; district also publishes classroom temperature/air dashboards\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-3",
+          "4": "4. Cloudflare\u2019s forced withdrawal of 1.1.1.1 from Belgium\n\nCloudflare will stop answering 1.1.1.1 DNS queries from Belgium-geolocated IPs on Jan. 2, 2027, rather than block allegedly infringing sites under a Brussels court order. Penalties are \u20ac100,000 per day; it has appealed but expects at least temporary removal.\n\nThe order:\n- French-speaking Commercial Court of Brussels, at DAZN and The 12th Player\u2019s request\n- Cloudflare, Google and Cisco directed to block sites via public DNS resolvers\n- Ex parte order March 2025; penalties begin accruing in January 2027\n\nImpact:\n- Belgium-geolocated queries get a DNS error; sites/apps simply fail to load\n- Use seen on home ISPs plus government, hospitals, universities, rail/energy, banks, EU institutions\n- Hardcoded resolvers in routers, thermostats and sensors may be unfixable without replacement\n\nExceptions and checks:\n- Zero Trust and WARP are unaffected; only the public resolver is withdrawn\n- Check one.one.one.one/help for \u201cConnected to 1.1.1.1\u201d\n- IP geolocation errors may also hit users in northern France or southern Netherlands\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-4",
+          "5": "5. Theta: a foundation model trained on neural network weights directly\n\nWeight Space Labs released Theta, a 3B-parameter variational autoencoder trained on 50,000 curated open-weight models from 3.2M+ on Hugging Face. It embeds networks in a smooth latent space, reconstructs unseen ones at 2\u00d7 compression, and enables gradient-based latent optimization.\n\nWhat shipped:\n- 3B parameters, 170B training weight tokens, code on GitHub and weights on Hugging Face\n- Weights tokenized as 256-weight neuron rows; 128-d latent gives 2\u00d7 compression\n- Trained unsupervised to reconstruct weights, with text conditioning dropped 10% of samples\n\nMeasured results:\n- 94% of models\u2019 nearest latent neighbor is from the same domain\n- Reconstructed ResNet-50: 60.4% ImageNet top-1, 67.4% after 10 refinement steps vs. 76.3% original\n- CIFAR-10 CNN reached 66% in 2.8\u00d7 fewer steps than Adam on weights\n\nLimits:\n- Training models capped around 3B parameters; 7B\u201370B LLM checkpoints excluded\n- Reconstruction is lossy; sampling functional networks is a claim, not demonstrated training replacement\n- Compared with LLM weight-editing at ~2 tokens/weight, e.g. 355k tokens to repair a 172k-weight policy\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-5",
+          "6": "6. Olo brings a BeOS-spirit desktop to Linux, built for agents\n\nOlo is a beta Wayland desktop for Fedora 44 and 45 on x86_64: a window server plus 24 native Rust apps on one shared kit, with BeOS-style yellow tabs, a Deskbar, and a menu bar in every window. It installs beside GNOME under the MIT licence, and every window exposes a named control tree agents can drive by CLI.\n\nWhat shipped:\n- Seven tiling layouts per workspace plus floating windows, five looks, 23 colour schemes, and in-place upgrades that keep windows open\n- 24 native apps including Tracker, Terminal, Calendar, Passwords, and Agent Armada for Claude Code, Codex, Antigravity, and Pi fleets\n- Agent Screens: each agent gets its own screen and reads windows, web pages, and GTK/Qt apps as structured trees, not pixels\n\nMeasured:\n- Idle Calendar: 4\u201310 frames per 10 s down to 0, at 0.0% CPU and 0 wakeups/s; month stepping 0.71 ms per frame against an 8.3 ms budget at 120 Hz\n- Idle Agent Screen CPU 1.9% to 0.1%, wakeups 90/s to 8/s; unchanged chart redraws cut CPU from 8.60% to 0.90%\n- Full-screen 5K window GPU memory shrinks from 244 MiB to 44 MiB after 30 s unfocused, restoring in 1.4\u20133.1 ms\n\nCaveat:\n- Beta software, developed and tested mainly on one Lenovo ThinkPad P1 Gen 9; expect unmapped function keys, untuned touchpads, or missing display modes on untested hardware\n- Installer targets stock Fedora 44/45 Workstation; building from source also supports aarch64 and atomic desktops such as Silverblue\n- Agent Armada also ships standalone as a Linux Wayland AppImage, so the agent tooling does not require adopting the desktop\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-6",
+          "7": "7. Danish nonprofit Facebook alternative Theta passes two-year user goal in two days\n\nTheta, a cooperative-run Danish social network built around groups, events, and private messages, drew 86,000 sign-ups in two days against a 50,000-user goal for the end of 2028, then 98,000 by December 9. It is run by the Os & Data cooperative, funded by eight Danish foundations, with no ads at launch.\n\nThe numbers:\n- 86,000 accounts by the morning of December 8 (Ritzau), 98,000 by December 9 (AFP) \u2014 1.72\u00d7 and 1.96\u00d7 the 2028 goal\n- Budget is over 25 million Danish kroner, about 3.3 million euros, for the first two years; 40 civil-society organisations and nine media organisations signed on\n- Context: Facebook has about 4.7 million Danish users, so 98,000 sign-ups is roughly 2% of that\n\nHow it works:\n- Posting requires identity confirmation via MitID or a video call showing a passport or licence; Theta does not receive name, address, or national ID number through MitID\n- Data stored in Denmark, open code so other countries can follow, and cooperative ownership described as a guard against a buyout\n- Aimed at the 48,000 Danish-run groups Os & Data mapped, with 100,000 volunteer administrators; group-history import from Facebook is still in development\n\nOpen questions:\n- Counts are accounts created, reported by the operator with no independent audit; no active-user figure has been published\n- A DR radio show created a fake profile in a partner\u2019s name validated with someone else\u2019s MitID; voluntary name verification was promised in response\n- No ads and no data harvesting at launch, but ads on ethical terms later have not been ruled out\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-7",
+          "8": "8. iDroid runs iOS 27 as an app on Android, no root or emulation\n\niDroid runs unmodified iOS natively on an Android phone\u2019s arm64 CPU inside an ordinary app \u2014 no flashing, no root, no CPU emulation, and no hypervisor. A small program, ikernel, stands in for Apple\u2019s XNU kernel; the app contains no Apple software and downloads firmware directly from Apple\u2019s servers.\n\nHow it works:\n- Android and iPhone share arm64, so only the kernel is replaced: every iOS system call is intercepted via seccomp and answered by ikernel (BSD calls, Mach IPC, IOKit)\n- Each iOS process runs as a real Linux process in the app sandbox, sharing kernel state through shared memory\n- Metal is translated to Vulkan via reims-vgpu and metal2vulkan on supported GPUs, up to 120 FPS, with CPU rendering as fallback\n\nRequirements:\n- arm64 with LSE atomics, Linux kernel 5.13 or later (5.10 on some devices), 8 GB RAM, 50 GB free storage\n- Firmware is iOS 27.2.1 for iPhone 14, about 11 GB downloaded from Apple; later boots reach the Home Screen in under a minute\n- Unencrypted .ipa files can be installed; encrypted App Store downloads will not run, and there is no lock screen\n\nCaveat:\n- Explicitly work in progress: expect rough edges and missing features, and check KNOWN-ISSUES.md for device and GPU compatibility\n- Setup requires lifting Android\u2019s child-process limit via Developer options or ADB and allowing background running\n- GPL-3.0, independent of Apple and Google; complying with Apple\u2019s firmware licence is left to the user\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-8",
+          "9": "9. .NET Framework flaw lets unauthenticated attackers run code through ASP.NET\n\nCVE-2026-142748 is a code-injection flaw in the .NET Framework ASP.NET runtime compilation pipeline: one crafted, unauthenticated request runs code with the web application\u2019s permissions, no user interaction needed. Microsoft rates it critical at CVSS 9.8 and fixed it in its December 8, 2026 security updates, with no workaround.\n\nExposure:\n- Affects .NET Framework 3.5, 4.6.2\u20134.7.2, 4.8, and 4.8.1 on supported Windows and Windows Server 2016\u20132025; .NET 5+ and .NET Core are not affected\n- Any ASP.NET app allowing runtime compilation is exposed, including third-party frameworks and products such as Exchange and SharePoint, not just Web Forms, MVC, and Web Pages\n- Microsoft reported no exploitation and no prior public disclosure as of December 8, and lists no mitigations or workarounds\n\nRecommended actions:\n- Inventory every IIS server whose app pools use a .NET CLR version rather than No Managed Code, starting with internet-reachable servers\n- Install the matching December 8 update per Windows and Framework version \u2014 for example KB5137282 on Windows Server 2025 \u2014 then restart\n- Confirm IIS is serving from the updated Framework after the restart\n\nCoverage:\n- Cloudflare\u2019s Free and Managed Rulesets each carry two WAF rules for this CVE with Block as the default action, the second added December 9\n- The WAF rules are a compensating control, not a fix for the vulnerable Framework\n- Windows Server 2012 and 2012 R2 are not listed in Microsoft\u2019s advisory\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-9",
+          "10": "10. Meta\u2019s Universal Brain Model: one encoder for five brain devices, 113k hours\n\nUniversal Brain Model is a single foundation model that reads EEG, MEG, intracranial EEG, fMRI, and fNIRS recordings, each through its own input layer, pretrained on 113k hours by reconstructing masked brain signals and predicting stimuli. It ranks first on every device of NeuralBench \u2014 74 tasks, 60 models \u2014 with performance scaling with model size.\n\nWhat shipped:\n- Four released sizes from xtiny (1.6M encoder parameters) to base (85M); a 308M large model is listed as coming soon\n- Released v0.1 checkpoints were trained on a subset of the pretraining studies; updated checkpoints are promised\n- Install via pip on Python 3.12+, weights download from Hugging Face with no login; code is MIT, weights are CC BY-NC 4.0 non-commercial\n\nHow it reads signals:\n- Recordings are cut into tokens per device \u2014 for example 8 s EEG/MEG windows at 200 Hz, 16 s fMRI at 1 Hz \u2014 with channel positions supplied as inputs\n- Pretraining combines masked-signal reconstruction with predicting text, speech, image, and video stimuli\n- CPU-runnable tutorial notebooks cover MEG/EEG stimulus decoding, iEEG grip force, fNIRS age group, and fMRI image category\n\nCaveat:\n- NeuralBench test data are held out of pretraining, and benchmark scores are relative to the best model per task\n- Pretraining configs run on Slurm and skip datasets whose study class is not installed\n- Weights are non-commercial, which limits production and product use despite the MIT code licence\n\nhttps://tk3369.github.io/hn-daily/2026-12-10/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
