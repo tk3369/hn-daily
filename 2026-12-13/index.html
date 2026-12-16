@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Sunday, December 13, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Sunday, December 13, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-13 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">How diplomats see the world: a boring-by-design fact-checking machine</h2>
+            <p class="body">A former Foreign Service officer argues the national security apparatus at its best is a distributed fact-checking machine: diplomats optimise for small, measured, accurate updates to a shared model of the world, where journalism optimises for the dramatic and advocacy for change. The output is two-to-five-page cables nobody would call news.</p>
+<div class="brief">
+<section class="brief-group"><h3>The method</h3><ul><li>Granular, quarter-by-quarter pictures built from proxies — kettle and soccer-ball imports for Egyptian poverty</li><li>Sources weighted by context and incentive: practitioners and officials off the record over public voices</li><li>Cables need sign-off across sections and the ambassador, forcing the version that holds from every angle</li></ul></section><section class="brief-group"><h3>The culture</h3><ul><li>Entry by exam, not connections or expertise; ranked list, most candidates fail, list expires in 18 months</li><li>Rotation every two to three years prevents entrenchment; promotion requires two regions, worldwide availability</li><li>Distance from US partisan sorting is structural: the local politics are not yours</li></ul></section><section class="brief-group"><h3>Scale</h3><ul><li>About 14,000 Foreign Service personnel and 13,000 State civil servants in 2020</li><li>Roughly 4,000 political appointee positions across a two-million-person federal government</li><li>Embassies keep reporting and citizen services running with or without an ambassador in post</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://asteriskmag.com/issues/15/how-diplomats-see-the-world" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50861500" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">808 pts · 195 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Readers praised the writing and the recruiting detail, and a former embassy worker confirmed it as spot on while lamenting Foreign Service pay and recognition. The sharpest caution was structural: institutions track reality where it helps them survive, and course-correcting truths that threaten the institution itself is harder. Rotation surprised many — expertise deliberately traded for anti-entrenchment.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Re-used images in Alzheimer&#x27;s papers: 17 of the top 200 groups, found for under $100</h2>
+            <p class="body">Casey Handmer pointed an image-matching engine at Alzheimer&#x27;s research and found obvious image recycling in 17 of the top 200 most-cited research groups, for under $100 of tokens and a few days on one desktop GPU. Six groups reused an image under a different experiment in ways that bear on their claims. He is explicit: this shows duplicated figures, not intent or fraud.</p>
+<div class="brief">
+<section class="brief-group"><h3>How he looked</h3><ul><li>Top 200 groups by last/corresponding-author citations; about 28,000 papers, 14,700 with figure files, 86,000 images</li><li>GPU matched every image region against every other from the same researcher, allowing crop, rescale, rotation, mirroring, recolouring</li><li>1,616 candidate pairs checked by eye against originals and captions; most innocent — templates, credited reviews, corrections</li></ul></section><section class="brief-group"><h3>What he found</h3><ul><li>Six groups: same image, different experiment, bearing on claims; three more where it matters less; others reused without credit</li><li>One case: confocal fields are a histone mark in one 2020 paper and an oligodendrocyte marker in another, correlation up to 0.88</li><li>Another: a post-mortem brain section reappears as cells in a dish; a correction fixed Figure 4 and missed Figure 7</li></ul></section><section class="brief-group"><h3>Caveat</h3><ul><li>Only open-access figures were searchable; retracted papers lose figure files, so clean here does not mean clean</li><li>Duplication can be assembly error, mislabelling or undisclosed shared controls — journals and institutions must judge intent</li><li>Field context: 421 retractions in about 260,000 records, roughly twice the PubMed rate; he estimates most errors remain undiscovered</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://science.caseyhandmer.com/alzheimers/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50870018" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">608 pts · 274 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>A field researcher pushed back on scale: detected problems in about 0.1% of the literature is an undercount, but not catastrophic, and amyloid&#x27;s role does not rest on a few falsified papers. Others asked the obvious question — if one person can do this for $100, why do journals not run it on every submission? Several found the framing about care for the old dimming the young alienating and strategically unwise.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">OpenAI posts an abc conjecture proof with an explicit, computable bound</h2>
+            <p class="body">OpenAI&#x27;s December 11 paper claims a proof of the abc conjecture: for coprime a + b = c, an explicit upper bound on c against rad(abc) to the 1+epsilon, with the least such bound computable for rational epsilon. The route is an effective truncated Vojta inequality. This is a claimed proof, posted as a preprint — the checking, not the posting, is what will settle it.</p>
+<div class="brief">
+<section class="brief-group"><h3>The claim</h3><ul><li>Theorem A: c is at most the larger of rad(abc) to the 1+epsilon and a tower-of-exponentials threshold in 1/epsilon</li><li>Also claimed: abc over every fixed number field, plus a height inequality for marked curves</li><li>Exponent 1+epsilon is near-optimal: exponent one with any fixed constant already fails on simple families</li></ul></section><section class="brief-group"><h3>The method</h3><ul><li>Effective truncated Vojta inequality, specialised numerically to the line marked at 0, 1 and infinity</li><li>One triple is turned into two integer matrices whose common divisor is large against their size</li><li>Local approximations at many primes replace the many triples a comparison argument would otherwise need</li></ul></section><section class="brief-group"><h3>Status</h3><ul><li>Preprint dated December 11, 2026, in the openai/math repository, alongside a Lean formalisation</li><li>Independent verification of the companion Riemann work passed; statement fidelity is the open question there too</li><li>Treat as claimed, not confirmed, until mathematicians outside OpenAI have checked the argument end to end</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50867875" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">584 pts · 544 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread&#x27;s context was bigger than one paper: the same drop includes the extended Riemann hypothesis, weeks after a separate announced result, plus Schanuel and Vojta conjectures. Commenters marvelled and worried in equal measure — what happens to mathematicians, and whether labs would release a comparably large energy breakthrough as openly. Nobody in the top comments claimed to have verified the proof itself.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Extended Riemann hypothesis: independent Lean verification, all checks pass</h2>
+            <p class="body">Andrew Sutherland at MIT independently checked OpenAI&#x27;s Lean proof of the extended Riemann hypothesis — which implies the classical and generalised versions — and every check passes. The solution is 1,081 modules and 199,784 lines of Lean on top of Mathlib. His caveat is precise: the checks prove the formal statements, not that the statements say what the papers claim.</p>
+<div class="brief">
+<section class="brief-group"><h3>What was checked</h3><ul><li>Sandboxed build, no network: 210 seconds, zero errors; Mathlib byte-identical to a pristine copy</li><li>Kernel replay of 2,008 modules (this proof plus the abc modules) accepted by both Lean and lean4lean checkers</li><li>All five theorems depend on exactly the standard axioms: propext, Classical.choice, Quot.sound</li></ul></section><section class="brief-group"><h3>What it covers</h3><ul><li>Classical Riemann hypothesis, using Mathlib&#x27;s own definition — the Millennium Prize statement</li><li>Generalised RH for primitive Dirichlet characters; extended RH for Dedekind zeta functions of number fields</li><li>Hecke and Artin L-function results in the same family also pass every check</li></ul></section><section class="brief-group"><h3>The caveat</h3><ul><li>The five sorry warnings are in OpenAI&#x27;s challenge files — the statements — not in the solution</li><li>Whether the formal statements faithfully capture the intended conjectures is a human, mathematical judgement</li><li>A 200k-line machine proof gives certainty of a different kind: no readable argument a person can survey</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://math.mit.edu/~drew/erh/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50870672" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">419 pts · 228 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Confidence in the verification itself was high — multiple kernels, a methodical checker, standard axioms only. The argument was about meaning: whether the Lean statements match the English claims, whether unsurveyable proofs deliver the understanding proofs used to, and whether labs are building a shared foundation or competing monuments. One reader asked about the sorry warnings and was pointed to the challenge-versus-solution distinction.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Cat Petting Simulator: trace the cat, stretch the tail, no consequences</h2>
+            <p class="body">A tiny Japanese web toy: drag along the cat&#x27;s head or back to pet it, drag outward from the tail to stretch it, or use spacebar for the back and T for the tail. There are volume and chonkiness controls and a sibling horse-riding simulator. That is the whole product, and on a Sunday front page that was enough.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>Single page, no account, no score: a drawn cat you pet with mouse, touch or keyboard</li><li>Tail stretches when traced outward and returns when you come back past its base</li><li>Hidden depth, such as it is: volume and chonkiness controls, plus a horse variant</li></ul></section><section class="brief-group"><h3>Why it travelled</h3><ul><li>Feels like a 2005 internet find you would immediately send to everyone you know</li><li>The cat never bites, claws or objects — the absence of punishment is the joke and the appeal</li><li>A reminder that small, finished, legible toys still beat feature lists</li></ul></section><section class="brief-group"><h3>Caveat</h3><ul><li>Reactions are minimal; one commenter found it far worse than modern coding agents should produce</li><li>No failure state means no game — it is a fidget, not a simulator in any strict sense</li><li>Charm is the entire moat; there is nothing here to copy-protect or monetise</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://pet-the-cat.pages.dev/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50869171" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">377 pts · 122 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread was mostly people testing the cat&#x27;s limits — petting too fast, wrong direction, wrong hemisphere — and reporting that it never bites. Nostalgia dominated: a 2005-style discovery, forwarded to friends. The dissent was that a modern agent should produce something more reactive, and the realism lobby wanted half-healed scratch marks on the hand.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS</h2>
+            <p class="body">A researcher published, without prior coordination, a stack of over-the-air breaks in MediaTek&#x27;s proprietary mt_wifi access-point driver, tested on a GL.iNet GL-MT6000: WPA2 and WPA3 authentication bypass, passive WPA3 session-key recovery in about 10 seconds, and pre-auth router reboots. None of the firmware images examined fixes the worst five. The practical fix he names is OpenWrt with the open mt76 driver.</p>
+<div class="brief">
+<section class="brief-group"><h3>The breaks</h3><ul><li>WPS vendor element accepted without RSN validation — WPS need not be enabled; then a zero-PMK handshake with a guessable nonce</li><li>Stale SAE login reuse: spoof a departed WPA3 client&#x27;s MAC, no SAE exchange, nothing to guess</li><li>SAE randomness is a 32-bit LFSR seeded from jiffies: search 2^32 states, recover the PMK from a captured login</li></ul></section><section class="brief-group"><h3>Also in the list</h3><ul><li>Unauthenticated frame injection; a known CVE fix present in source but absent from shipped 7.6.x firmware</li><li>Predictable group key, PMF-bypassing client disconnection, two pre-auth null-dereference reboots</li><li>47 further issues from fuzzing and binary reading, 17 of them memory-safety bugs</li></ul></section><section class="brief-group"><h3>Exposure</h3><ul><li>mt_wifi ships in stock firmware from GL.iNet, ASUS, Xiaomi, TP-Link, Cudy and others; auth runs in-kernel, no hostapd</li><li>Published uncoordinated on oss-security; the driver is proprietary, so fixes depend on vendor firmware cycles</li><li>OpenWrt plus mt76 avoids this driver entirely where the hardware is supported</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.openwall.com/lists/oss-security/2026/12/12/5" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50867581" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">371 pts · 113 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Reaction was alarm plus disclosure ethics. MediaTek silicon is in a large share of the world&#x27;s access points, WPS-off-but-vulnerable has happened before, and several owners noted firmware untouched since 2023. Others criticised publishing without coordination, leaving millions of devices exposed while vendors scramble. The practical question — which prosumer gear is affected — went largely unanswered in the top comments.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">TableTop-Beamer: projection mapping that turns a board game into a haunted ship</h2>
+            <p class="body">TableTop-Beamer beams animations from a ceiling short-throw projector onto a physical board game — alarms, fires, intruders — triggered room by room from a phone. For Nemesis and Nemesis: Lockdown, a board camera auto-calibrates the projection, reads the game state, and can run an optional AI Xeno Player. It is a hobby project, GPL-3.0, and openly AI-assisted.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it works</h3><ul><li>Paint polygonal rooms on the board, assign animations, group into clusters, trigger from phone or tablet</li><li>Two synced browsers: control dashboard and a fullscreen output view on a Raspberry Pi driving the projector</li><li>WebGL mesh-warp mapping, per-board profiles, coded effects plus GIF/MP4/audio uploads</li></ul></section><section class="brief-group"><h3>The camera layer</h3><ul><li>Auto-calibration from projected test patterns, fine-tuned against printed room outlines</li><li>24-class local detector reads miniatures, tokens, damage cubes and the round/time/self-destruct tracks</li><li>Effects respond to state: fire, malfunction, power, alert and ship-wide finale sequences</li></ul></section><section class="brief-group"><h3>Cost and caveat</h3><ul><li>Needs a short-throw projector, Pi 4/5, a server on the LAN, and ideally a 4K USB camera</li><li>Training images come from the author&#x27;s own table; recognition may miss pieces on other setups</li><li>AI Xeno Player is optional and off by default; bring your own AI subscription or API key</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/McFredward/TableTop-Beamer" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50867196" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">359 pts · 73 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Admiration, then the theatre-of-the-mind objection: spectacle burdens game masters with asset prep and can crowd out imagination. Others compared it to DynamicLand and Tilt Five, asked why not a flatscreen table, and saw convention booths more than weekly game night. The Magic: The Gathering version — projecting live counters onto creatures — got genuine longing.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Ask HN: What are you optimistic about?</h2>
+            <p class="body">An edge.org-style annual question, run on HN: what are you optimistic about? With 659 comments at snapshot time it was the day&#x27;s biggest conversation. The top answers cluster on local AI, cheap clean energy, medicine, and a backlash toward real-world interaction — personal and civilisational optimism side by side.</p>
+<div class="brief">
+<section class="brief-group"><h3>The answers</h3><ul><li>Local AI: models that needed two laptops a few months ago now run at 40+ tokens/s with 500k context on a gaming laptop</li><li>Renewables: photovoltaic and battery cost curves cutting emissions and petro-state leverage</li><li>Medicine: one commenter with blood cancer reckons they are among the last to die of it or first to be cured</li></ul></section><section class="brief-group"><h3>The other register</h3><ul><li>De-digitalisation: as AI content floods the internet, real people and their idiosyncrasies become the scarce good</li><li>Ukraine ending the war on survivable terms; neurodivergent awareness replacing shame as a motivator</li><li>Hobby electronics: PCB fabrication, components and LLM-assisted datasheet work keep getting cheaper</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>A useful sentiment sample from a technically literate crowd that skews pessimistic by default</li><li>Optimism here is mostly capability-shaped: things getting cheaper, faster, more local</li><li>The pessimistic counterweight is named in-thread too: biological and nuclear risk, concentration of power</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50872798" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50872798" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">324 pts · 659 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread itself is the story, and it stayed unusually warm. Builders reported shipping things with AI that were impossible two years ago and sketched a solarpunk path — cheap energy, climate reversal, an end to factory farming. Personal stakes ran underneath: a cancer cure, a war&#x27;s end. Even the de-digitalisation answer was optimistic, betting on an Arts-and-Crafts reaction to AI slop.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Healthcare CEOs took home $4.3B in 2025; average $17M, up 19%</h2>
+            <p class="body">Stat&#x27;s analysis of SEC filings, reported by Ars Technica, finds CEOs of 237 top healthcare companies averaged $17 million in fiscal 2025, up 19% from $14.3 million, with more than 350 healthcare CEOs collectively taking home $4.3 billion. The measure is actual realised gains from exercising vested stock, not the compensation-table figure.</p>
+<div class="brief">
+<section class="brief-group"><h3>Measured</h3><ul><li>96 CEOs made at least $10 million; six made $100 million or more</li><li>Regeneron&#x27;s Leonard Schleifer topped the list at $514 million, nearly all vested stock and options</li><li>Eli Lilly&#x27;s David Ricks made $104 million; Hims &amp; Hers&#x27; Andrew Dudum over $96 million</li></ul></section><section class="brief-group"><h3>Method</h3><ul><li>Companies worth at least $1 billion in May: pharma, biotech, insurers, hospitals, devices, health tech</li><li>Actual realised gains — money collected exercising vested stock in 2025, whenever granted</li><li>Closer to taxable income than the listed compensation table, per Stat</li></ul></section><section class="brief-group"><h3>Context</h3><ul><li>GLP-1 economics run through the top of the list: Lilly near $60 billion in expected GLP-1 sales</li><li>Employer programmes are pulling back GLP-1 coverage on cost while compounded versions spread</li><li>The figures land against rising premiums, hospital bills and prescription prices for patients</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://arstechnica.com/health/2026/12/report-healthcare-ceos-made-17m-on-average-last-year-a-19-increase/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50875995" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">275 pts · 218 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The top comments mostly argued scale: $4.3 billion is about $14 per American and under 0.1% of $5.3 trillion in annual health spending, so CEO pay is a rounding error, not the cost problem. Others wanted earnings caps or a shame list anyway. The substantive thread was why US care costs so much more per person than peer systems, Medicare included.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Acorn co-founder Chris Curry dies aged 80</h2>
+            <p class="body">Chris Curry, co-founder of Acorn Computers and a leading figure in British computing, has died aged 80, the BBC reports. Acorn&#x27;s BBC Micro introduced a generation of British schoolchildren to computing, and the company developed the original Arm processor. Arm called him a computing pioneer who helped build the culture behind its first chip.</p>
+<div class="brief">
+<section class="brief-group"><h3>The record</h3><ul><li>Founded Acorn in Cambridge in December 1978 with Hermann Hauser and Andy Hopper</li><li>BBC Micro and Archimedes machines were classroom staples through the 1980s and 90s</li><li>Before Acorn, worked at Sinclair Radionics alongside Sir Clive Sinclair</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>Acorn developed the original Arm processor; Arm chips now run phones, smart TVs and cars worldwide</li><li>The BBC Micro made programming a mass school subject a decade before the web</li><li>Curry was played by Martin Freeman in the BBC drama Micro Men, opposite Sinclair</li></ul></section><section class="brief-group"><h3>Caveat</h3><ul><li>Acorn itself did not survive as the platform winner; its legacy travelled through Arm</li><li>The BBC report is brief — tributes and a fuller obituary record are still to come</li><li>Credit is shared: Hauser, Hopper and the wider Acorn engineering team built it with him</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.bbc.co.uk/news/articles/cw62p1pevy79o" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50861722" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">257 pts · 61 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread was a memory wall: BBC B and Electron classrooms, cassette-loaded Elite and Repton, library magazines with BASIC listings to type in, Archimedes machines that felt ahead of the PCs of the day. Several commenters still own their Beebs. The consensus line was that Acorn&#x27;s classroom reach plus Arm&#x27;s origin makes Curry foundational, not merely nostalgic.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. How diplomats see the world: a boring-by-design fact-checking machine\n\nA former Foreign Service officer argues the national security apparatus at its best is a distributed fact-checking machine: diplomats optimise for small, measured, accurate updates to a shared model of the world, where journalism optimises for the dramatic and advocacy for change. The output is two-to-five-page cables nobody would call news.\n\nThe method:\n- Granular, quarter-by-quarter pictures built from proxies \u2014 kettle and soccer-ball imports for Egyptian poverty\n- Sources weighted by context and incentive: practitioners and officials off the record over public voices\n- Cables need sign-off across sections and the ambassador, forcing the version that holds from every angle\n\nThe culture:\n- Entry by exam, not connections or expertise; ranked list, most candidates fail, list expires in 18 months\n- Rotation every two to three years prevents entrenchment; promotion requires two regions, worldwide availability\n- Distance from US partisan sorting is structural: the local politics are not yours\n\nScale:\n- About 14,000 Foreign Service personnel and 13,000 State civil servants in 2020\n- Roughly 4,000 political appointee positions across a two-million-person federal government\n- Embassies keep reporting and citizen services running with or without an ambassador in post\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-1",
+          "2": "2. Re-used images in Alzheimer's papers: 17 of the top 200 groups, found for under $100\n\nCasey Handmer pointed an image-matching engine at Alzheimer's research and found obvious image recycling in 17 of the top 200 most-cited research groups, for under $100 of tokens and a few days on one desktop GPU. Six groups reused an image under a different experiment in ways that bear on their claims. He is explicit: this shows duplicated figures, not intent or fraud.\n\nHow he looked:\n- Top 200 groups by last/corresponding-author citations; about 28,000 papers, 14,700 with figure files, 86,000 images\n- GPU matched every image region against every other from the same researcher, allowing crop, rescale, rotation, mirroring, recolouring\n- 1,616 candidate pairs checked by eye against originals and captions; most innocent \u2014 templates, credited reviews, corrections\n\nWhat he found:\n- Six groups: same image, different experiment, bearing on claims; three more where it matters less; others reused without credit\n- One case: confocal fields are a histone mark in one 2020 paper and an oligodendrocyte marker in another, correlation up to 0.88\n- Another: a post-mortem brain section reappears as cells in a dish; a correction fixed Figure 4 and missed Figure 7\n\nCaveat:\n- Only open-access figures were searchable; retracted papers lose figure files, so clean here does not mean clean\n- Duplication can be assembly error, mislabelling or undisclosed shared controls \u2014 journals and institutions must judge intent\n- Field context: 421 retractions in about 260,000 records, roughly twice the PubMed rate; he estimates most errors remain undiscovered\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-2",
+          "3": "3. OpenAI posts an abc conjecture proof with an explicit, computable bound\n\nOpenAI's December 11 paper claims a proof of the abc conjecture: for coprime a + b = c, an explicit upper bound on c against rad(abc) to the 1+epsilon, with the least such bound computable for rational epsilon. The route is an effective truncated Vojta inequality. This is a claimed proof, posted as a preprint \u2014 the checking, not the posting, is what will settle it.\n\nThe claim:\n- Theorem A: c is at most the larger of rad(abc) to the 1+epsilon and a tower-of-exponentials threshold in 1/epsilon\n- Also claimed: abc over every fixed number field, plus a height inequality for marked curves\n- Exponent 1+epsilon is near-optimal: exponent one with any fixed constant already fails on simple families\n\nThe method:\n- Effective truncated Vojta inequality, specialised numerically to the line marked at 0, 1 and infinity\n- One triple is turned into two integer matrices whose common divisor is large against their size\n- Local approximations at many primes replace the many triples a comparison argument would otherwise need\n\nStatus:\n- Preprint dated December 11, 2026, in the openai/math repository, alongside a Lean formalisation\n- Independent verification of the companion Riemann work passed; statement fidelity is the open question there too\n- Treat as claimed, not confirmed, until mathematicians outside OpenAI have checked the argument end to end\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-3",
+          "4": "4. Extended Riemann hypothesis: independent Lean verification, all checks pass\n\nAndrew Sutherland at MIT independently checked OpenAI's Lean proof of the extended Riemann hypothesis \u2014 which implies the classical and generalised versions \u2014 and every check passes. The solution is 1,081 modules and 199,784 lines of Lean on top of Mathlib. His caveat is precise: the checks prove the formal statements, not that the statements say what the papers claim.\n\nWhat was checked:\n- Sandboxed build, no network: 210 seconds, zero errors; Mathlib byte-identical to a pristine copy\n- Kernel replay of 2,008 modules (this proof plus the abc modules) accepted by both Lean and lean4lean checkers\n- All five theorems depend on exactly the standard axioms: propext, Classical.choice, Quot.sound\n\nWhat it covers:\n- Classical Riemann hypothesis, using Mathlib's own definition \u2014 the Millennium Prize statement\n- Generalised RH for primitive Dirichlet characters; extended RH for Dedekind zeta functions of number fields\n- Hecke and Artin L-function results in the same family also pass every check\n\nThe caveat:\n- The five sorry warnings are in OpenAI's challenge files \u2014 the statements \u2014 not in the solution\n- Whether the formal statements faithfully capture the intended conjectures is a human, mathematical judgement\n- A 200k-line machine proof gives certainty of a different kind: no readable argument a person can survey\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-4",
+          "5": "5. Cat Petting Simulator: trace the cat, stretch the tail, no consequences\n\nA tiny Japanese web toy: drag along the cat's head or back to pet it, drag outward from the tail to stretch it, or use spacebar for the back and T for the tail. There are volume and chonkiness controls and a sibling horse-riding simulator. That is the whole product, and on a Sunday front page that was enough.\n\nWhat it is:\n- Single page, no account, no score: a drawn cat you pet with mouse, touch or keyboard\n- Tail stretches when traced outward and returns when you come back past its base\n- Hidden depth, such as it is: volume and chonkiness controls, plus a horse variant\n\nWhy it travelled:\n- Feels like a 2005 internet find you would immediately send to everyone you know\n- The cat never bites, claws or objects \u2014 the absence of punishment is the joke and the appeal\n- A reminder that small, finished, legible toys still beat feature lists\n\nCaveat:\n- Reactions are minimal; one commenter found it far worse than modern coding agents should produce\n- No failure state means no game \u2014 it is a fidget, not a simulator in any strict sense\n- Charm is the entire moat; there is nothing here to copy-protect or monetise\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-5",
+          "6": "6. MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS\n\nA researcher published, without prior coordination, a stack of over-the-air breaks in MediaTek's proprietary mt_wifi access-point driver, tested on a GL.iNet GL-MT6000: WPA2 and WPA3 authentication bypass, passive WPA3 session-key recovery in about 10 seconds, and pre-auth router reboots. None of the firmware images examined fixes the worst five. The practical fix he names is OpenWrt with the open mt76 driver.\n\nThe breaks:\n- WPS vendor element accepted without RSN validation \u2014 WPS need not be enabled; then a zero-PMK handshake with a guessable nonce\n- Stale SAE login reuse: spoof a departed WPA3 client's MAC, no SAE exchange, nothing to guess\n- SAE randomness is a 32-bit LFSR seeded from jiffies: search 2^32 states, recover the PMK from a captured login\n\nAlso in the list:\n- Unauthenticated frame injection; a known CVE fix present in source but absent from shipped 7.6.x firmware\n- Predictable group key, PMF-bypassing client disconnection, two pre-auth null-dereference reboots\n- 47 further issues from fuzzing and binary reading, 17 of them memory-safety bugs\n\nExposure:\n- mt_wifi ships in stock firmware from GL.iNet, ASUS, Xiaomi, TP-Link, Cudy and others; auth runs in-kernel, no hostapd\n- Published uncoordinated on oss-security; the driver is proprietary, so fixes depend on vendor firmware cycles\n- OpenWrt plus mt76 avoids this driver entirely where the hardware is supported\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-6",
+          "7": "7. TableTop-Beamer: projection mapping that turns a board game into a haunted ship\n\nTableTop-Beamer beams animations from a ceiling short-throw projector onto a physical board game \u2014 alarms, fires, intruders \u2014 triggered room by room from a phone. For Nemesis and Nemesis: Lockdown, a board camera auto-calibrates the projection, reads the game state, and can run an optional AI Xeno Player. It is a hobby project, GPL-3.0, and openly AI-assisted.\n\nHow it works:\n- Paint polygonal rooms on the board, assign animations, group into clusters, trigger from phone or tablet\n- Two synced browsers: control dashboard and a fullscreen output view on a Raspberry Pi driving the projector\n- WebGL mesh-warp mapping, per-board profiles, coded effects plus GIF/MP4/audio uploads\n\nThe camera layer:\n- Auto-calibration from projected test patterns, fine-tuned against printed room outlines\n- 24-class local detector reads miniatures, tokens, damage cubes and the round/time/self-destruct tracks\n- Effects respond to state: fire, malfunction, power, alert and ship-wide finale sequences\n\nCost and caveat:\n- Needs a short-throw projector, Pi 4/5, a server on the LAN, and ideally a 4K USB camera\n- Training images come from the author's own table; recognition may miss pieces on other setups\n- AI Xeno Player is optional and off by default; bring your own AI subscription or API key\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-7",
+          "8": "8. Ask HN: What are you optimistic about?\n\nAn edge.org-style annual question, run on HN: what are you optimistic about? With 659 comments at snapshot time it was the day's biggest conversation. The top answers cluster on local AI, cheap clean energy, medicine, and a backlash toward real-world interaction \u2014 personal and civilisational optimism side by side.\n\nThe answers:\n- Local AI: models that needed two laptops a few months ago now run at 40+ tokens/s with 500k context on a gaming laptop\n- Renewables: photovoltaic and battery cost curves cutting emissions and petro-state leverage\n- Medicine: one commenter with blood cancer reckons they are among the last to die of it or first to be cured\n\nThe other register:\n- De-digitalisation: as AI content floods the internet, real people and their idiosyncrasies become the scarce good\n- Ukraine ending the war on survivable terms; neurodivergent awareness replacing shame as a motivator\n- Hobby electronics: PCB fabrication, components and LLM-assisted datasheet work keep getting cheaper\n\nWhy it matters:\n- A useful sentiment sample from a technically literate crowd that skews pessimistic by default\n- Optimism here is mostly capability-shaped: things getting cheaper, faster, more local\n- The pessimistic counterweight is named in-thread too: biological and nuclear risk, concentration of power\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-8",
+          "9": "9. Healthcare CEOs took home $4.3B in 2025; average $17M, up 19%\n\nStat's analysis of SEC filings, reported by Ars Technica, finds CEOs of 237 top healthcare companies averaged $17 million in fiscal 2025, up 19% from $14.3 million, with more than 350 healthcare CEOs collectively taking home $4.3 billion. The measure is actual realised gains from exercising vested stock, not the compensation-table figure.\n\nMeasured:\n- 96 CEOs made at least $10 million; six made $100 million or more\n- Regeneron's Leonard Schleifer topped the list at $514 million, nearly all vested stock and options\n- Eli Lilly's David Ricks made $104 million; Hims & Hers' Andrew Dudum over $96 million\n\nMethod:\n- Companies worth at least $1 billion in May: pharma, biotech, insurers, hospitals, devices, health tech\n- Actual realised gains \u2014 money collected exercising vested stock in 2025, whenever granted\n- Closer to taxable income than the listed compensation table, per Stat\n\nContext:\n- GLP-1 economics run through the top of the list: Lilly near $60 billion in expected GLP-1 sales\n- Employer programmes are pulling back GLP-1 coverage on cost while compounded versions spread\n- The figures land against rising premiums, hospital bills and prescription prices for patients\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-9",
+          "10": "10. Acorn co-founder Chris Curry dies aged 80\n\nChris Curry, co-founder of Acorn Computers and a leading figure in British computing, has died aged 80, the BBC reports. Acorn's BBC Micro introduced a generation of British schoolchildren to computing, and the company developed the original Arm processor. Arm called him a computing pioneer who helped build the culture behind its first chip.\n\nThe record:\n- Founded Acorn in Cambridge in December 1978 with Hermann Hauser and Andy Hopper\n- BBC Micro and Archimedes machines were classroom staples through the 1980s and 90s\n- Before Acorn, worked at Sinclair Radionics alongside Sir Clive Sinclair\n\nWhy it matters:\n- Acorn developed the original Arm processor; Arm chips now run phones, smart TVs and cars worldwide\n- The BBC Micro made programming a mass school subject a decade before the web\n- Curry was played by Martin Freeman in the BBC drama Micro Men, opposite Sinclair\n\nCaveat:\n- Acorn itself did not survive as the platform winner; its legacy travelled through Arm\n- The BBC report is brief \u2014 tributes and a fuller obituary record are still to come\n- Credit is shared: Hauser, Hopper and the wider Acorn engineering team built it with him\n\nhttps://tk3369.github.io/hn-daily/2026-12-13/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

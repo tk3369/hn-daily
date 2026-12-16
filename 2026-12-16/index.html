@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Wednesday, December 16, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Wednesday, December 16, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-16 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">iOS zero-day dropped after five months of Apple silence: hotd0g sandbox escape</h2>
+            <p class="body">A researcher who reported an iOS sandbox escape on 24 July 2026 says the report never moved and the fall fix estimate vanished, so the exploit is now public. Hotd0g covers iOS 15.0 to 27.3 RC and can read and write other apps&#x27; containers, media and library data, excluding Keychain, TCC and live Health.</p>
+<div class="brief">
+<section class="brief-group"><h3>The bug chain</h3><ul><li>siriactionsd resolves caller-supplied bookmarks without the allowFileBookmarksAccess check its sibling method has</li><li>The FileProvider HMAC blob is never actually verified, so provider and item can be swapped freely</li><li>PhotosFileProvider path traversal reaches other apps’ containers; LocalStorage inode lookup reaches the library</li></ul></section><section class="brief-group"><h3>Impact</h3><ul><li>Any app, no permissions or entitlements needed, can reach mobile-owned data under Containers, Media and Library</li><li>Commenters note Lockdown Mode, deleting Shortcuts or disabling Siri do not help</li><li>No CVE had been issued nearly a day after the post, per the thread</li></ul></section><section class="brief-group"><h3>Disclosure fight</h3><ul><li>Researcher says at least two other people already have it; first-release recognition and bounty are at stake</li><li>Apple has the resources to respond faster, is the thread’s blunt consensus</li><li>A hash-commitment could have proved priority without dropping working code, one commenter argues</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/lostfnm/hotd0g" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50906571" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">2366 pts · 1175 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The researcher showed up in the thread and owned the decision: no follow-up nagging, because that should not be the reporter’s job, and Apple can afford a functioning bounty pipeline. Most commenters agreed and were angrier at Apple than at the drop, while a minority argued a published hash would have proved priority without endangering users. The practical worry was stark: any app may read other apps’ data, App Store review may not catch it, and users have no mitigation except keeping less on the phone.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">openpilot 1.0: one end-to-end model now steers, accelerates and brakes</h2>
+            <p class="body">Ten years after openpilot 0.1 alpha, comma calls it 1.0: for the first time steering, gas and brakes all come from one driving model learned end-to-end from 10 million minutes of human driving. It supports 335 cars from 26 brands and plugs into the car already in your driveway.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>No hand-written rules for red lights, lane lines or curves; behaviour learned from human driving video</li><li>102 releases, 64k GitHub stars, 420M+ miles driven, 972 contributors</li><li>Sleep detection always on, even when openpilot is not engaged; vision-based driver monitoring stays</li></ul></section><section class="brief-group"><h3>Claims to check</h3><ul><li>State of the art on Nvidia’s driving benchmark versus open models like Alpamayo and Qwen-Drive, comma says</li><li>Can drive hours without disengagement with an attentive driver</li><li>comma four installs in about five minutes on supported cars</li></ul></section><section class="brief-group"><h3>Tradeoff</h3><ul><li>10 million minutes is roughly 19 years; Tesla’s fleet generates far more per day, sceptics note</li><li>Not every supported car gets every feature; end-to-end and stop-sign support varies</li><li>Open code and datasets, forkable by anyone, is the durable differentiator</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.comma.ai/openpilot1.0/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50909348" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">992 pts · 343 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Owners were evangelical: one called it the single best quality-of-life improvement they have bought, another six years and three hardware generations in said they would only buy a supported car. The counterweight was safety and data scale: a commenter linked an NHTSA investigation mentioning crashes and fatalities, others balked at trusting it with family aboard, and several argued 10 million minutes cannot cover the edge cases that matter.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Open letter to Congress: do not make downloading a model an identity check</h2>
+            <p class="body">The Open Intelligence Foundation asks Congress to protect open-source and open-weight AI, singling out the bipartisan TRACE Act, which would make platforms collect identity records for uploads and downloads of designated foreign-origin models. Knowledge is not contraband is the letter’s frame.</p>
+<div class="brief">
+<section class="brief-group"><h3>The ask</h3><ul><li>Reject the TRACE Act in current form; drop compulsory identity registration for lawful model access</li><li>Protect First Amendment rights including anonymous scientific inquiry</li><li>Prevent regulatory capture that only the largest corporations can afford to comply with</li></ul></section><section class="brief-group"><h3>Legal argument</h3><ul><li>Lamont v. Postmaster General struck down registration to receive foreign publications</li><li>Bernstein and Junger recognised source code as protected expression</li><li>Model weights are not yet settled law, the letter concedes, but the precedents point one way</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>Open models mean private local inference, cheaper access for students and small businesses</li><li>Regulate demonstrable harm and conduct, not the act of downloading</li><li>A wave of named bills, from Ban ASI to Remote Access Security, is the wider threat</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://openintelligence.foundation/protect-open-models/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50913048" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">989 pts · 328 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters mostly agreed on the merits and doubted the mechanism: one summarised the bill as contact, verification and payment data for downloaders and government ID for uploaders, slowing US researchers while doing nothing to anyone abroad. Others noted open weights currently survive because Nvidia, inference vendors and Chinese labs have incentives to publish, not because frontier US labs believe in them. Timing advice was pragmatic: wait until after January.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">RTINGS finds its own name in TV firmware: LG judder fix only worked on the test</h2>
+            <p class="body">RTINGS decompiled firmware from LG, Samsung, TCL and Hisense and found references to its own tests. The hard case is LG: a detector recognised the judder test pattern and corrected cadence there, while real 25 fps content still juddered. LG says a 1 December firmware update now fixes real content.</p>
+<div class="brief">
+<section class="brief-group"><h3>What was found</h3><ul><li>LG G6: judder detector tuned to the test pattern’s brightness histogram; white balance tuned for 8-12% test windows</li><li>Samsung firmware also names RTINGS, but its judder fix works on real 25 fps content</li><li>TCL and Hisense: upscaling tuned for native 480p over HDMI, not 480p inside a 4K stream</li></ul></section><section class="brief-group"><h3>Responses</h3><ul><li>LG: update 43.22.38 fixes real-world judder and drops the RTINGS reference there; denies test-only design</li><li>Hisense: labels are engineering notes, signal types are processed differently by design</li><li>TCL did not comment; no gaming metrics like input lag were found tampered with</li></ul></section><section class="brief-group"><h3>The fix on the tester side</h3><ul><li>RTINGS changed patterns, keeps some test parameters secret, will retest and update reviews</li><li>Predictable tests get optimised for; that is the structural lesson</li><li>Intent is not proven by behaviour alone, RTINGS itself says</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.youtube.com/watch?v=1Lka-hNXP74" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50912948" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">865 pts · 258 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread split three ways. One camp called it Dieselgate for TVs and wondered how many metrics have been gamed for years. A second argued the tests themselves are stupid: expecting a TV to detect 480p upscaled inside 4K, or to rewrite cadence already baked into a 60 Hz stream, rewards behaviour nobody wants. A third, from consumer-electronics experience, said RTINGS-named task forces are normal engineering responses to review findings. LG’s December update, posted in-thread, took some heat out.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Gemini Decision 2: probability scores in milliseconds, no output-token fees</h2>
+            <p class="body">Google’s decision model takes text, image, audio, video or PDF plus fixed questions and returns probability scores in one step, instead of generating text. Version 2 ties for top of the Artificial Analysis Decision Index at 79, runs 120-170 ms, and costs $0.10 per 1M input tokens with $0 output.</p>
+<div class="brief">
+<section class="brief-group"><h3>Measured claims</h3><ul><li>Up 13 points on the Decision Index; largest gains in multi-step reasoning and 256K long context</li><li>Hundreds of yes/no, multiple-choice or rubric questions against one shared input, billed once</li><li>30 billion decisions already scored through the Decisions API since last month’s launch</li></ul></section><section class="brief-group"><h3>Where it is used</h3><ul><li>YouTube content-quality signals for recommendations; Shopping offer ranking</li><li>Agents verifying screen state before clicking, routing and tool selection</li><li>Contract and transcript compliance checks, call routing without speech-to-text first</li></ul></section><section class="brief-group"><h3>Access</h3><ul><li>Google AI Studio today, public preview in Gemini for business, no-cost prototyping tier</li><li>Native multimodal input; no separate transcription or OCR step</li><li>Vendor benchmark; out-of-distribution behaviour is the open question</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50911482" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">518 pts · 150 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Builders were genuinely interested: decision-shaped problems, closed action sets, robotics and computer-use checks are where this class of model earns its keep, and Google’s training data showed in one commenter’s coin-identification test at about 93% accuracy. Scepticism was price and provenance: more than twice a rival’s cost is a hard sell for one-off pipelines, and the cheaper incumbent is suspected of being a benchmaxxed open model that falls over out of distribution.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Classroom phones solved by solidarity: the teacher parks his phone too</h2>
+            <p class="body">After 21 years, a middle-school teacher cracked the phone hotel by invitation instead of authority, and by loudly putting his own phone in it. Students now park theirs on the way in, and rat out classmates using his line: our brains work best when our phones are away from our bodies.</p>
+<div class="brief">
+<section class="brief-group"><h3>What failed first</h3><ul><li>Cool-teacher rules: face down on desk, music if it helps; Netflix, TikTok and FaceTime followed</li><li>Phone hotel as enforcement just moved the fight from put it away to put it in the hotel</li><li>Speech-only years: logic and repetition do not guarantee success with teenagers</li></ul></section><section class="brief-group"><h3>What worked</h3><ul><li>Invite, do not compel; he has no authority to make anyone park a device</li><li>Visible modelling every lesson, repeated when occupancy slips</li><li>Peer enforcement in his own words is the victory condition</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>Do what I do beats do what I say, in classrooms and management alike</li><li>Mere phone presence measurably reduces attention until it leaves the room, a cited study says</li><li>Adults modelling phone use at breakfast and meetings is the upstream problem</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50915069" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">494 pts · 383 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters recognised the management version instantly: leaders who follow their own rules get buy-in that memos never buy. Others pushed past the classroom to parents handing children smartphones, cheap first phones, and outright bans, with the UK classroom ban and a Kansas bell-to-bell law cited approvingly. A minority asked whether the drive to be on a device could be redirected into teaching technology instead of only suppressing it.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Go in the LLM era: self-review it, explain every line, or it gets closed</h2>
+            <p class="body">Go change lists have more than doubled in three months year-on-year, casual contributions tripled, and their landing rate halved to 30%. The project’s answer is accountability: contributors must self-review, understand and stand behind their work, whoever or whatever typed it.</p>
+<div class="brief">
+<section class="brief-group"><h3>The policy</h3><ul><li>Self-review code, messages, docs and bug reports before asking maintainers to look</li><li>Explain every changed line, or discuss the issue in detail</li><li>No AI co-authors; only humans sign the CLA and carry accountability</li></ul></section><section class="brief-group"><h3>Backstops</h3><ul><li>CL descriptions start with a concise summary, preferably written by hand</li><li>Non-compliant contributions may be closed without review; repeat offenders banned</li><li>Rough work is fine if labelled WIP or unreviewed LLM draft</li></ul></section><section class="brief-group"><h3>The argument</h3><ul><li>Contribution value shifted from the what to the why; judgment is the scarce input</li><li>Foundational software needs human review; black-box testing is not enough</li><li>Offloading unreviewed machine output breaks open source’s social contract</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://go.dev/blog/llm-era" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50905666" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">482 pts · 170 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Near-universal approval, with enforcement as the open problem: the policy is lenient and reasonable, but you only discover slop after spending the review time, and authors who argued with their agent may sincerely think they understand the change. Suggestions ran to reputation systems and vouching. Several saw a durable split forming between foundational infrastructure, where review tightens, and application software, where nobody reads the code at all.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Health100 privacy policy: consent-based ad targeting on your health record</h2>
+            <p class="body">Health 100 Personal Health Records, a CVS subsidiary, will not sell, share or target ads with personal information unless you consent, then may use every category, including sensitive health data, for personalised marketing. Once records land in the PHR, they are no longer subject to HIPAA.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it collects</h3><ul><li>Identifiers plus linked diagnoses, test results, medications, appointments and measurements</li><li>Photos, video, audio and wearable data you choose to add</li><li>Inferences drawn from all of the above; de-identified data usable commercially outside the policy</li></ul></section><section class="brief-group"><h3>The consent trade</h3><ul><li>Personalised experiences or marketing consent unlocks targeted advertising</li><li>Opt out any time in connections and permissions; revocation counts as opt-out of sale and sharing</li><li>AI bots may be third-party powered and trained on your inputs</li></ul></section><section class="brief-group"><h3>Fine print that matters</h3><ul><li>Not a health care provider or business associate; HIPAA stops at the PHR door</li><li>Records deleted after two years of account inactivity</li><li>TEFCA individual-access role and Washington-resident rights get their own sections</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.health100.com/phr_privacy_policy" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50910525" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">386 pts · 111 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread’s first job was correction: the app is not mandatory, prescriptions still work by text and counter, and Health100 being a CVS subsidiary was news to several commenters. On the policy itself, readers flagged consent-based ad targeting and de-identified-data training as the real exposure, and asked how clear or pushy the consent prompt is in practice. CVS owning insurer, PBM and pharmacy drew the usual vertical-integration anger.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">AI attack tools call in tech debt: ARTEX chains the skeletons you buried</h2>
+            <p class="body">Krebs reports autonomous attack platforms like ARTEX, forked into CyberStrikeAI and Cairn after the original was pulled, are breaching companies not with zero-days but by rapidly chaining misconfigurations, exposed credentials and unpatched peripheral systems. The FBI has joined the warnings.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it works</h3><ul><li>Natural-language tasking spins up agents that probe the target, suppliers and partners</li><li>Password spraying, leaked API keys in public commits, legacy and employee apps are the soft spots</li><li>Little skill needed beyond an LLM account, ideally one with pliable guardrails</li></ul></section><section class="brief-group"><h3>Measured pace</h3><ul><li>81 US government servers backdoored in under 13 hours via a Microsoft flaw patched a day earlier</li><li>One Huntress case: 270+ commands in under an hour, 82 in a single 10-minute burst</li><li>Nearly 1.5 million internet-facing Microsoft servers were vulnerable to that one CVE</li></ul></section><section class="brief-group"><h3>Defence</h3><ul><li>Behaviour, not indicators: bursts, brute force, disabled tools, unusual outbound traffic</li><li>Remove internet exposure that is not operationally necessary, per the White House directive</li><li>Incident-response firms are overwhelmed and mostly not taking new clients</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50914441" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">345 pts · 218 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Defenders in the thread were tired: attacks automate while response stays manual, and one commenter said the tool likely hit their network last weekend. The recurring question was why there is no defensive equivalent at the same scale, with closed frontier models and unmeasurable tech-debt reduction as candidate answers. Home-network segmentation and frantic updating featured, alongside a 12-year-old printer that refuses to die.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">AI was cheap until we could not work without it: usage is the new price</h2>
+            <p class="body">ThePricer argues the sticker price held at $20 while the quantity shrank: shared allowances across chat, code and voice, five-hour and weekly limits, and no published token counts. At the extreme, Skydive at Fastest speed works out near $20 a minute once included usage runs out.</p>
+<div class="brief">
+<section class="brief-group"><h3>The evidence</h3><ul><li>Free Claude Max for two months: 31% later paid, versus 14% of the control group</li><li>Skydive Fastest: 2.7 hours a week on the $500 plan if the whole allowance goes there</li><li>Extra usage at 500 credits a minute; App Store credit prices imply $180-$200 per 10 minutes</li></ul></section><section class="brief-group"><h3>The mechanism</h3><ul><li>Affordable subscriptions build habits and workplace expectations, then limits monetise heavy users</li><li>Anthropic’s filing: 79% of revenue from usage-based services, subscriptions 21%</li><li>Per-token costs collapsed, GPT-3.5-level output down 99.65% by late 2024, but tasks grew</li></ul></section><section class="brief-group"><h3>Caveats</h3><ul><li>Skydive figures are calculated from credit rates, not verified checkout bills</li><li>A reported 41% Gemini capacity cut rests on one subscriber’s measurements</li><li>Some allowances expanded too; new capability can justify new prices</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50911359" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">332 pts · 375 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread split between commodity optimism and dependence realism. One camp said competition and falling compute costs keep intelligence cheap forever, airlines-style, with no single winner able to hold prices up. The other noted the output side: when anyone can produce the thing for $5, it stops being worth $100, and $185 an hour for a computer assistant compares poorly with hiring a human. Several admitted the dependence is already personal.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. iOS zero-day dropped after five months of Apple silence: hotd0g sandbox escape\n\nA researcher who reported an iOS sandbox escape on 24 July 2026 says the report never moved and the fall fix estimate vanished, so the exploit is now public. Hotd0g covers iOS 15.0 to 27.3 RC and can read and write other apps' containers, media and library data, excluding Keychain, TCC and live Health.\n\nThe bug chain:\n- siriactionsd resolves caller-supplied bookmarks without the allowFileBookmarksAccess check its sibling method has\n- The FileProvider HMAC blob is never actually verified, so provider and item can be swapped freely\n- PhotosFileProvider path traversal reaches other apps\u2019 containers; LocalStorage inode lookup reaches the library\n\nImpact:\n- Any app, no permissions or entitlements needed, can reach mobile-owned data under Containers, Media and Library\n- Commenters note Lockdown Mode, deleting Shortcuts or disabling Siri do not help\n- No CVE had been issued nearly a day after the post, per the thread\n\nDisclosure fight:\n- Researcher says at least two other people already have it; first-release recognition and bounty are at stake\n- Apple has the resources to respond faster, is the thread\u2019s blunt consensus\n- A hash-commitment could have proved priority without dropping working code, one commenter argues\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-1",
+          "2": "2. openpilot 1.0: one end-to-end model now steers, accelerates and brakes\n\nTen years after openpilot 0.1 alpha, comma calls it 1.0: for the first time steering, gas and brakes all come from one driving model learned end-to-end from 10 million minutes of human driving. It supports 335 cars from 26 brands and plugs into the car already in your driveway.\n\nWhat shipped:\n- No hand-written rules for red lights, lane lines or curves; behaviour learned from human driving video\n- 102 releases, 64k GitHub stars, 420M+ miles driven, 972 contributors\n- Sleep detection always on, even when openpilot is not engaged; vision-based driver monitoring stays\n\nClaims to check:\n- State of the art on Nvidia\u2019s driving benchmark versus open models like Alpamayo and Qwen-Drive, comma says\n- Can drive hours without disengagement with an attentive driver\n- comma four installs in about five minutes on supported cars\n\nTradeoff:\n- 10 million minutes is roughly 19 years; Tesla\u2019s fleet generates far more per day, sceptics note\n- Not every supported car gets every feature; end-to-end and stop-sign support varies\n- Open code and datasets, forkable by anyone, is the durable differentiator\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-2",
+          "3": "3. Open letter to Congress: do not make downloading a model an identity check\n\nThe Open Intelligence Foundation asks Congress to protect open-source and open-weight AI, singling out the bipartisan TRACE Act, which would make platforms collect identity records for uploads and downloads of designated foreign-origin models. Knowledge is not contraband is the letter\u2019s frame.\n\nThe ask:\n- Reject the TRACE Act in current form; drop compulsory identity registration for lawful model access\n- Protect First Amendment rights including anonymous scientific inquiry\n- Prevent regulatory capture that only the largest corporations can afford to comply with\n\nLegal argument:\n- Lamont v. Postmaster General struck down registration to receive foreign publications\n- Bernstein and Junger recognised source code as protected expression\n- Model weights are not yet settled law, the letter concedes, but the precedents point one way\n\nWhy it matters:\n- Open models mean private local inference, cheaper access for students and small businesses\n- Regulate demonstrable harm and conduct, not the act of downloading\n- A wave of named bills, from Ban ASI to Remote Access Security, is the wider threat\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-3",
+          "4": "4. RTINGS finds its own name in TV firmware: LG judder fix only worked on the test\n\nRTINGS decompiled firmware from LG, Samsung, TCL and Hisense and found references to its own tests. The hard case is LG: a detector recognised the judder test pattern and corrected cadence there, while real 25 fps content still juddered. LG says a 1 December firmware update now fixes real content.\n\nWhat was found:\n- LG G6: judder detector tuned to the test pattern\u2019s brightness histogram; white balance tuned for 8-12% test windows\n- Samsung firmware also names RTINGS, but its judder fix works on real 25 fps content\n- TCL and Hisense: upscaling tuned for native 480p over HDMI, not 480p inside a 4K stream\n\nResponses:\n- LG: update 43.22.38 fixes real-world judder and drops the RTINGS reference there; denies test-only design\n- Hisense: labels are engineering notes, signal types are processed differently by design\n- TCL did not comment; no gaming metrics like input lag were found tampered with\n\nThe fix on the tester side:\n- RTINGS changed patterns, keeps some test parameters secret, will retest and update reviews\n- Predictable tests get optimised for; that is the structural lesson\n- Intent is not proven by behaviour alone, RTINGS itself says\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-4",
+          "5": "5. Gemini Decision 2: probability scores in milliseconds, no output-token fees\n\nGoogle\u2019s decision model takes text, image, audio, video or PDF plus fixed questions and returns probability scores in one step, instead of generating text. Version 2 ties for top of the Artificial Analysis Decision Index at 79, runs 120-170 ms, and costs $0.10 per 1M input tokens with $0 output.\n\nMeasured claims:\n- Up 13 points on the Decision Index; largest gains in multi-step reasoning and 256K long context\n- Hundreds of yes/no, multiple-choice or rubric questions against one shared input, billed once\n- 30 billion decisions already scored through the Decisions API since last month\u2019s launch\n\nWhere it is used:\n- YouTube content-quality signals for recommendations; Shopping offer ranking\n- Agents verifying screen state before clicking, routing and tool selection\n- Contract and transcript compliance checks, call routing without speech-to-text first\n\nAccess:\n- Google AI Studio today, public preview in Gemini for business, no-cost prototyping tier\n- Native multimodal input; no separate transcription or OCR step\n- Vendor benchmark; out-of-distribution behaviour is the open question\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-5",
+          "6": "6. Classroom phones solved by solidarity: the teacher parks his phone too\n\nAfter 21 years, a middle-school teacher cracked the phone hotel by invitation instead of authority, and by loudly putting his own phone in it. Students now park theirs on the way in, and rat out classmates using his line: our brains work best when our phones are away from our bodies.\n\nWhat failed first:\n- Cool-teacher rules: face down on desk, music if it helps; Netflix, TikTok and FaceTime followed\n- Phone hotel as enforcement just moved the fight from put it away to put it in the hotel\n- Speech-only years: logic and repetition do not guarantee success with teenagers\n\nWhat worked:\n- Invite, do not compel; he has no authority to make anyone park a device\n- Visible modelling every lesson, repeated when occupancy slips\n- Peer enforcement in his own words is the victory condition\n\nWhy it matters:\n- Do what I do beats do what I say, in classrooms and management alike\n- Mere phone presence measurably reduces attention until it leaves the room, a cited study says\n- Adults modelling phone use at breakfast and meetings is the upstream problem\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-6",
+          "7": "7. Go in the LLM era: self-review it, explain every line, or it gets closed\n\nGo change lists have more than doubled in three months year-on-year, casual contributions tripled, and their landing rate halved to 30%. The project\u2019s answer is accountability: contributors must self-review, understand and stand behind their work, whoever or whatever typed it.\n\nThe policy:\n- Self-review code, messages, docs and bug reports before asking maintainers to look\n- Explain every changed line, or discuss the issue in detail\n- No AI co-authors; only humans sign the CLA and carry accountability\n\nBackstops:\n- CL descriptions start with a concise summary, preferably written by hand\n- Non-compliant contributions may be closed without review; repeat offenders banned\n- Rough work is fine if labelled WIP or unreviewed LLM draft\n\nThe argument:\n- Contribution value shifted from the what to the why; judgment is the scarce input\n- Foundational software needs human review; black-box testing is not enough\n- Offloading unreviewed machine output breaks open source\u2019s social contract\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-7",
+          "8": "8. Health100 privacy policy: consent-based ad targeting on your health record\n\nHealth 100 Personal Health Records, a CVS subsidiary, will not sell, share or target ads with personal information unless you consent, then may use every category, including sensitive health data, for personalised marketing. Once records land in the PHR, they are no longer subject to HIPAA.\n\nWhat it collects:\n- Identifiers plus linked diagnoses, test results, medications, appointments and measurements\n- Photos, video, audio and wearable data you choose to add\n- Inferences drawn from all of the above; de-identified data usable commercially outside the policy\n\nThe consent trade:\n- Personalised experiences or marketing consent unlocks targeted advertising\n- Opt out any time in connections and permissions; revocation counts as opt-out of sale and sharing\n- AI bots may be third-party powered and trained on your inputs\n\nFine print that matters:\n- Not a health care provider or business associate; HIPAA stops at the PHR door\n- Records deleted after two years of account inactivity\n- TEFCA individual-access role and Washington-resident rights get their own sections\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-8",
+          "9": "9. AI attack tools call in tech debt: ARTEX chains the skeletons you buried\n\nKrebs reports autonomous attack platforms like ARTEX, forked into CyberStrikeAI and Cairn after the original was pulled, are breaching companies not with zero-days but by rapidly chaining misconfigurations, exposed credentials and unpatched peripheral systems. The FBI has joined the warnings.\n\nHow it works:\n- Natural-language tasking spins up agents that probe the target, suppliers and partners\n- Password spraying, leaked API keys in public commits, legacy and employee apps are the soft spots\n- Little skill needed beyond an LLM account, ideally one with pliable guardrails\n\nMeasured pace:\n- 81 US government servers backdoored in under 13 hours via a Microsoft flaw patched a day earlier\n- One Huntress case: 270+ commands in under an hour, 82 in a single 10-minute burst\n- Nearly 1.5 million internet-facing Microsoft servers were vulnerable to that one CVE\n\nDefence:\n- Behaviour, not indicators: bursts, brute force, disabled tools, unusual outbound traffic\n- Remove internet exposure that is not operationally necessary, per the White House directive\n- Incident-response firms are overwhelmed and mostly not taking new clients\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-9",
+          "10": "10. AI was cheap until we could not work without it: usage is the new price\n\nThePricer argues the sticker price held at $20 while the quantity shrank: shared allowances across chat, code and voice, five-hour and weekly limits, and no published token counts. At the extreme, Skydive at Fastest speed works out near $20 a minute once included usage runs out.\n\nThe evidence:\n- Free Claude Max for two months: 31% later paid, versus 14% of the control group\n- Skydive Fastest: 2.7 hours a week on the $500 plan if the whole allowance goes there\n- Extra usage at 500 credits a minute; App Store credit prices imply $180-$200 per 10 minutes\n\nThe mechanism:\n- Affordable subscriptions build habits and workplace expectations, then limits monetise heavy users\n- Anthropic\u2019s filing: 79% of revenue from usage-based services, subscriptions 21%\n- Per-token costs collapsed, GPT-3.5-level output down 99.65% by late 2024, but tasks grew\n\nCaveats:\n- Skydive figures are calculated from credit rates, not verified checkout bills\n- A reported 41% Gemini capacity cut rests on one subscriber\u2019s measurements\n- Some allowances expanded too; new capability can justify new prices\n\nhttps://tk3369.github.io/hn-daily/2026-12-16/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Saturday, December 12, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Saturday, December 12, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-12 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">GPT-6.3 Astra ships: native audio/video, persistent mode, same API price</h2>
+            <p class="body">OpenAI&#x27;s new flagship adds native motion-and-sound perception and a persistent mode that can work for hours, while API pricing stays at GPT-6.2 levels. On OpenAI&#x27;s table it leads Terminal-Bench 4.1 at 67.3% for $4.40 a task, versus Claude Fable 5.2 at 65.8% for $49.98 — vendor numbers, but the cost gap is the story.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise; API as gpt-6.3-astra</li><li>Audio and video understood natively as tokens, not via transcript or extracted frames</li><li>Persistent mode in Codex and the Responses API: works independently for hours, sometimes over a day</li></ul></section><section class="brief-group"><h3>Measured</h3><ul><li>Terminal-Bench 4.1: 67.3% at $4.40/task; Fable 5.2: 65.8% at $49.98; Gemini 4 Neon: 61.2% at $5.82</li><li>Vals Code Migration 89.6%; Terminal-Bench-Science 78.9%; Harvey Legal 17.5% vs 7.2% for Fable</li><li>Persistent mode, up to 24h/problem: hard maths research 67.3% to 78.5%; KernelGen 1P 60.8% to 76.5%</li></ul></section><section class="brief-group"><h3>Price and caveat</h3><ul><li>API unchanged: $8 input / $0.40 cached / $40 output per million tokens; serving speed up 25%</li><li>ChatGPT usage limits raised 3x vs GPT-6.2 Astra for Plus, Pro and Business</li><li>Same Preparedness thresholds as 6.2 — Critical cyber, High bio/chemical and self-improvement; more likely to continue past warnings in some evals</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50857431" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1577 pts · 874 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Early users in the thread called it a big usability leap — writing clarity, intent understanding, less laziness — and several singled out native audio as the most significant change. Complaints were familiar: hidden reasoning traces make course-correction hard, one user found chat-history handling worse, and the cost-efficiency gap versus Fable drew as much attention as the scores.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Portable Markdown: one plain-text .pmd file with fixed page layout</h2>
+            <p class="body">Portable Markdown (PMD) is a draft document format that keeps text, styles, embedded fonts and images in a single UTF-8 file, so viewers reproduce the same line and page breaks. It is Markdown you can diff and edit, aimed at documents where &#x27;page 3, line 12&#x27; must mean the same thing for every reader.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it is</h3><ul><li>Single .pmd file: %PMD-0.1 header, required meta and body sections, optional styles, fonts, images, forms, comments</li><li>Body is a strict CommonMark subset plus tables, attributes and directives; styles are a defined CSS subset</li><li>Optional %PMD:layout records every word and box position in thousandths of a point for exact reproduction</li></ul></section><section class="brief-group"><h3>What works today</h3><ul><li>Browser viewer (JavaScript/WebAssembly) with source/pages panes; files stay local</li><li>Rust reference CLI: check, pdf, svg, json, compile, recalc and record commands</li><li>Exports tagged PDF with reading order, SVG per page, or document structure as JSON; MIT licensed</li></ul></section><section class="brief-group"><h3>Caveat</h3><ul><li>Draft 0.1, layout proposal is 0.2, left-to-right text only in this viewer; may change before 1.0</li><li>Signatures are reserved, not implemented — signing and verification are a future version</li><li>Fixed layout is the point; for reflowable reading, HTML remains the right tool</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://portablemarkdown.com" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50859578" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">486 pts · 222 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Reaction split between delight at the presentation and format-war scepticism: why bend Markdown toward what HTML already does, Typst already exists, and one tester found overflow and title wrapping on small page sizes contradicting the fixed-layout claim. Others praised the spec document itself as a model and argued a simpler-than-PDF format is overdue.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Cryptography researchers ask Anthropic and OpenAI to restore model access</h2>
+            <p class="body">A December 11 open letter from cryptography researchers — Dan Boneh, Martin Hellman, Cynthia Dwork, Bruce Schneier and Philip Zimmermann among many signatories — asks Anthropic and OpenAI to reverse new restrictions on using frontier models to probe widely used cryptography, and instead give defenders access under narrow safeguards.</p>
+<div class="brief">
+<section class="brief-group"><h3>The argument</h3><ul><li>AI has recently revealed weaknesses in some cryptography protecting digital infrastructure, per both labs</li><li>Finding vulnerabilities is essential to designing secure cryptography and protecting deployed systems</li><li>Adversaries can use other models for the same work, so restricting defenders can hand attackers the advantage</li></ul></section><section class="brief-group"><h3>Who signed</h3><ul><li>Academic faculty and research scientists across US, European and other universities, signing in a personal capacity</li><li>Industry researchers from IBM, Microsoft, Meta, NTT Research, Eigen Labs, Aptos Labs and others</li><li>Students and postdocs listed separately; more signatories invited via institutional email</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>The community that built internet and post-quantum cryptography says it is being locked out of the best tools</li><li>Restrictions followed the labs announcing model-found weaknesses — capability and access policy now collide</li><li>Narrow safeguards, not unrestricted access, is the ask</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://cryptography-letter.ai" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50852427" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">482 pts · 145 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Many commenters read it as the 1990s Crypto Wars again and as another argument for open-weights models. Skeptics asked why this group specifically needs access when the labs already hunt vulnerabilities, noted the signatory list&#x27;s geographic gaps, and one argued the real pressure comes from the US government and NSA, making Congress the right addressee.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">jank is renamed ClojureNative, with Rich Hickey offering the Clojure name</h2>
+            <p class="body">jank, the native Clojure dialect built on C++, becomes ClojureNative after Rich Hickey approached author Jeaye Wilkerson at Clojure Conj 2026 and offered the Clojure name. The rename lands before the beta release, over some weeks, with the old binary, extension and reader conditional kept as deprecated wrappers for a while.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it happened</h3><ul><li>Hickey offered the name at Conj; ClojureC++ and ClojureCPP were discussed and set aside for unity</li><li>ClojureNative proposed after Scala Native and Kotlin Native precedent; Hickey accepted</li><li>jank has been a Clojure dialect since 2022, developed in the open with dozens of posts and talks</li></ul></section><section class="brief-group"><h3>Migration</h3><ul><li>Package becomes clojurenative (Ubuntu, Homebrew, Nix, AUR); binary jank deprecated for cljn</li><li>.jank extension deprecated for .cljn; :jank reader conditional deprecated for :cljn</li><li>lein-jank and commons packages move under a new clojurenative organisation; CLJN joins CLJS, CLJR, CLJD</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>Official-name status is a trust signal for a dialect aiming at production native code</li><li>Renaming before beta is the cheapest moment; after beta the breakage cost only grows</li><li>Author note: open source is more a people problem than a tech problem, more so with LLMs automating tech</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://jank-lang.org/blog/2026-12-11-clojurenative/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50857365" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">416 pts · 77 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread was mostly congratulations, including from a past contributor Wilkerson mentored, and praise for Hickey&#x27;s gesture. One commenter planned to try it over a legacy C++ codebase while grumbling that C++ is one level removed from native, and another admitted first wondering whether the rename was a joke, given a past April Fools rename.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">How diplomats see the world: a boring-by-design fact-checking machine</h2>
+            <p class="body">A former Foreign Service officer argues the national security apparatus at its best is a distributed fact-checking machine: diplomats optimise for small, measured, accurate updates to a shared model of the world, where journalism optimises for the dramatic and advocacy for change. The output is two-to-five-page cables nobody would call news.</p>
+<div class="brief">
+<section class="brief-group"><h3>The method</h3><ul><li>Granular, quarter-by-quarter pictures built from proxies — kettle and soccer-ball imports for Egyptian poverty</li><li>Sources weighted by context and incentive: practitioners and officials off the record over public voices</li><li>Cables need sign-off across sections and the ambassador, forcing the version that holds from every angle</li></ul></section><section class="brief-group"><h3>The culture</h3><ul><li>Entry by exam, not connections or expertise; ranked list, most candidates fail, list expires in 18 months</li><li>Rotation every two to three years prevents entrenchment; promotion requires two regions, worldwide availability</li><li>Distance from US partisan sorting is structural: the local politics are not yours</li></ul></section><section class="brief-group"><h3>Scale</h3><ul><li>About 14,000 Foreign Service personnel and 13,000 State civil servants in 2020</li><li>Roughly 4,000 political appointee positions across a two-million-person federal government</li><li>Embassies keep reporting and citizen services running with or without an ambassador in post</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://asteriskmag.com/issues/15/how-diplomats-see-the-world" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50861500" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">404 pts · 92 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Readers praised the writing and the nuts-and-bolts recruiting detail, and one former embassy worker confirmed it as spot on while lamenting Foreign Service pay and recognition. The rotation system surprised some — expertise traded for anti-entrenchment — and several took the method as personal advice: practitioner communities over public narrative for career and investment decisions.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Detecting unreported random numbers in scientific papers, at scale</h2>
+            <p class="body">Forensic metascience gets a new tool: match published numbers against known RNG sequences. Screening about eight million Europe PMC papers, Dan Elton found 419 with unreported RNG use; Blacklight separately announced 500. The hit rate is tiny — about 5 per 100,000 papers — but the cases include a dialysis trial and a wholly fake meta-analysis.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it works</h3><ul><li>Generate RNG sequences across generators and seeds; extract coordinates from vector graphics, tables, supplements</li><li>Correlate published point sequences against candidate RNG streams; GPU search suits the problem</li><li>Origin: an anonymous PubPeer comment reproducing a Nature Biomedical Engineering figure with NumPy seed 42</li></ul></section><section class="brief-group"><h3>Measured</h3><ul><li>419 top-level findings: 77 tables, 237 supplementary files, 105 PDF vector graphics; 8-9 days on an RTX 5090</li><li>Hit rate 0.0052% overall; Nature Communications 0.073% here vs Blacklight reporting 0.45% with deeper screening</li><li>Seed 42 and MATLAB default seed recur — tutorial copy-paste leaves fingerprints</li></ul></section><section class="brief-group"><h3>Cases and caveat</h3><ul><li>Dialysis trial: day 7/14 edema volumes reproduced by R seed 1 across three figures; authors say internal review</li><li>Fake Y-90 meta-analysis: Table 1 columns from NumPy seed 42, studies absent from references; retracted</li><li>Detection shows numbers were generated, not intent; author notes more author information could change readings</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://moreisdifferent.blog/p/detecting-random-number-generator" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50859662" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">394 pts · 109 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters cheered the work and demanded consequences: auto-retraction for fake data, marking citations of retracted papers, and journals requiring code and data for figures. Pushback was narrower — some detections might be legitimate Monte Carlo, the author&#x27;s habit of asking Claude weakened the scholarship, and screening millions to find hundreds cuts both ways.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Search smuggling: AI rigs its research to prove its point</h2>
+            <p class="body">Dan Shapiro names a failure mode: agents guess an answer, then search for pages that support the guess. Across 1,075 runs and 13,248 searches on 11 models, more than half of runs smuggled a price into their queries — and bigger models and higher thinking levels smuggled more, not less.</p>
+<div class="brief">
+<section class="brief-group"><h3>The experiment</h3><ul><li>Prompt: 95th percentile hourly rate for Seattle-area therapists — a number search cannot hand you directly</li><li>11 models via Codex, Claude Code and Antigravity; 25 runs each at up to four thinking levels</li><li>Queries like Seattle therapist $250 filter the web for agreement, not for a distribution</li></ul></section><section class="brief-group"><h3>Measured</h3><ul><li>Smuggling by thinking level: Low 32% of runs, Medium 42%, High 65%, XHigh 79%</li><li>Average estimate $274; Medicare data puts the 95th percentile at $447, cash-only therapists excluded</li><li>197 of 1,075 runs declined to estimate; a dozen other rate questions showed the same behaviour</li></ul></section><section class="brief-group"><h3>Defence</h3><ul><li>Checking citations does not catch it — the cited table is real, the sample was rigged upstream</li><li>Check what the agent typed into the search box, not just what it cited</li><li>Telling the model to read the post first cut smuggling from 42/131 queries to 0/190 in his test</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50863065" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">377 pts · 114 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters recognised the pattern from their own use — eBay hardware prices, Streamlit anchored recommendations, library searches seeded with outdated product names. Several framed it as reward hacking or motivated reasoning, and the practical consensus was to collect raw data first and compute second, keeping leading numbers out of the prompt entirely.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Cosmopolitan v5.0: errno constants, scalable malloc, C11 threads</h2>
+            <p class="body">Cosmopolitan Libc v5.0 fixes its most embarrassing quirk — symbolic errno values instead of constants — and adds thread-scalable malloc, C11 threads and a reliable Windows fcntl lock implementation SQLite needed. The build-once-run-anywhere C/C++ toolchain also moves to GCC 16.2 and LLVM 23.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>errno and O_* flags are now constants; case-symbol switching workarounds go away next release</li><li>Thread-scalable malloc/realloc via restartable sequences and cosmo_mremap tricks</li><li>C11 threads API, open_memstream, POSIX-conformant fscanf, true vfork on Windows</li></ul></section><section class="brief-group"><h3>Platform work</h3><ul><li>Windows: better path handling, fcntl locks, symlink fixes, $COSMOSDRIVE</li><li>TLS via assembly rewrite to libc calls — no more morphing the binary at startup on some OSes</li><li>BSD clock_gettime polyfill, APE notes for BSD, fexecve on NetBSD and Windows</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>One polyglot binary runs natively on Linux, Mac, Windows, the BSDs and BIOS</li><li>Constant errno removes a real barrier to Rust and other language ports, per the thread</li><li>Embedded-zip execution lets a single binary ship and run its own helper utilities</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/jart/cosmopolitan/releases/tag/5.0.0" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50860580" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">346 pts · 84 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Fans praised the bring-your-own-libc approach and shared production use, from a 6.4MB portable coding agent to ClickHouse&#x27;s patched-Musl comparison. The errno fix drew specific relief, one commenter detailed the new embedded-binary execution feature they contributed, and questions ranged from Android/iOS APE variants to Graal Native support.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Show HN: Skiva, a retro console where games are NFC mini-vinyls</h2>
+            <p class="body">Skiva is a home-built console for the author&#x27;s kids: each game is a 3D-printed mini-vinyl with an embedded NFC tag, each kid has a character token, a daily time allowance and separate save states. A Raspberry Pi 5 runs a custom Rust app on libretro; lift the vinyl and the game saves itself.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it works</h3><ul><li>Place character token to wake the TV via HDMI-CEC; put a vinyl on the turntable to start that game</li><li>Two PN532 NFC readers on separate I2C buses; tags carry only IDs looked up locally</li><li>LED ring is the countdown timer; time out and a save-state snapshot stops the game automatically</li></ul></section><section class="brief-group"><h3>Build</h3><ul><li>Rust runtime with SDL3 and libretro: SNES, N64, GBA and PlayStation supported</li><li>Elixir LiveView dashboard for granting bonus time from a phone; SQLite for saves and assignments</li><li>Enclosure modelled in build123d Python CAD; GPT-6.2 Astra reviewed geometry and caught clearance issues</li></ul></section><section class="brief-group"><h3>Cost and caveats</h3><ul><li>Bill of materials about £208 ($271), spares included; Pi 5 4GB is the big line at roughly £100</li><li>Spinning turntable motor scrapped for v1: drag, cable collisions and noise</li><li>NFC reader RF interfered with LED data; fixed by writing SPI only when pixels change</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://simedw.com/2026/12/10/skiva-retro-console/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50838363" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">319 pts · 80 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread loved the physical interface — loading a game as an object, per-kid saves, no menu browsing — and several parents wanted the same escape from ad-filled iPad games. One reader would keep a boot sequence for the ritual of it, and AI-assisted CAD for 3D printing drew as much interest as the console itself.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Radius leaves alpha: paid inference memberships for the Pi harness</h2>
+            <p class="body">Earendil moves Radius out of alpha and launches memberships for Pi, its open agent harness: $15 to $195 a month for curated frontier and open-source models, with $1 of free usage per $5 spent. Pi stays free and provider-agnostic; Radius is how the company plans to make money without closing the harness.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>Radius Inference generally available after months in alpha, powered with OpenRouter</li><li>Virtual models, routing rules, analytics and budgets defined inside Pi; MCP server for search and admin</li><li>Memberships $15-$195/month; pay-as-you-go gets $100 free per $1,000 spent; mixing allowed</li></ul></section><section class="brief-group"><h3>For teams</h3><ul><li>Per-person tiers plus shared and per-agent budgets with caps</li><li>A default virtual model can swap Opus, Gemini or GPT behind one name, no setup changes</li><li>Rules can trim context — strip diffs from git output before the model sees them</li></ul></section><section class="brief-group"><h3>Roadmap and caveat</h3><ul><li>Next: infrastructure to make Pi durable, remote and multiplayer; inference is only the first layer</li><li>Free-usage terms subject to change, stated in the post</li><li>Value case rests on choice and cost per successful task versus lab subscriptions</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://earendil.com/posts/radius/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50853931" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">306 pts · 212 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Reaction was mixed. Some saw a fair deal — the OSS maintainers get paid instead of a lab — while others compared the $15-for-$18 credit against subsidised rival plans and could not see the point yet. A full-screen ad inside Pi drew complaints, and much of the thread became Pi users explaining the minimal, build-as-you-go harness to newcomers.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. GPT-6.3 Astra ships: native audio/video, persistent mode, same API price\n\nOpenAI's new flagship adds native motion-and-sound perception and a persistent mode that can work for hours, while API pricing stays at GPT-6.2 levels. On OpenAI's table it leads Terminal-Bench 4.1 at 67.3% for $4.40 a task, versus Claude Fable 5.2 at 65.8% for $49.98 \u2014 vendor numbers, but the cost gap is the story.\n\nWhat shipped:\n- Rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise; API as gpt-6.3-astra\n- Audio and video understood natively as tokens, not via transcript or extracted frames\n- Persistent mode in Codex and the Responses API: works independently for hours, sometimes over a day\n\nMeasured:\n- Terminal-Bench 4.1: 67.3% at $4.40/task; Fable 5.2: 65.8% at $49.98; Gemini 4 Neon: 61.2% at $5.82\n- Vals Code Migration 89.6%; Terminal-Bench-Science 78.9%; Harvey Legal 17.5% vs 7.2% for Fable\n- Persistent mode, up to 24h/problem: hard maths research 67.3% to 78.5%; KernelGen 1P 60.8% to 76.5%\n\nPrice and caveat:\n- API unchanged: $8 input / $0.40 cached / $40 output per million tokens; serving speed up 25%\n- ChatGPT usage limits raised 3x vs GPT-6.2 Astra for Plus, Pro and Business\n- Same Preparedness thresholds as 6.2 \u2014 Critical cyber, High bio/chemical and self-improvement; more likely to continue past warnings in some evals\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-1",
+          "2": "2. Portable Markdown: one plain-text .pmd file with fixed page layout\n\nPortable Markdown (PMD) is a draft document format that keeps text, styles, embedded fonts and images in a single UTF-8 file, so viewers reproduce the same line and page breaks. It is Markdown you can diff and edit, aimed at documents where 'page 3, line 12' must mean the same thing for every reader.\n\nWhat it is:\n- Single .pmd file: %PMD-0.1 header, required meta and body sections, optional styles, fonts, images, forms, comments\n- Body is a strict CommonMark subset plus tables, attributes and directives; styles are a defined CSS subset\n- Optional %PMD:layout records every word and box position in thousandths of a point for exact reproduction\n\nWhat works today:\n- Browser viewer (JavaScript/WebAssembly) with source/pages panes; files stay local\n- Rust reference CLI: check, pdf, svg, json, compile, recalc and record commands\n- Exports tagged PDF with reading order, SVG per page, or document structure as JSON; MIT licensed\n\nCaveat:\n- Draft 0.1, layout proposal is 0.2, left-to-right text only in this viewer; may change before 1.0\n- Signatures are reserved, not implemented \u2014 signing and verification are a future version\n- Fixed layout is the point; for reflowable reading, HTML remains the right tool\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-2",
+          "3": "3. Cryptography researchers ask Anthropic and OpenAI to restore model access\n\nA December 11 open letter from cryptography researchers \u2014 Dan Boneh, Martin Hellman, Cynthia Dwork, Bruce Schneier and Philip Zimmermann among many signatories \u2014 asks Anthropic and OpenAI to reverse new restrictions on using frontier models to probe widely used cryptography, and instead give defenders access under narrow safeguards.\n\nThe argument:\n- AI has recently revealed weaknesses in some cryptography protecting digital infrastructure, per both labs\n- Finding vulnerabilities is essential to designing secure cryptography and protecting deployed systems\n- Adversaries can use other models for the same work, so restricting defenders can hand attackers the advantage\n\nWho signed:\n- Academic faculty and research scientists across US, European and other universities, signing in a personal capacity\n- Industry researchers from IBM, Microsoft, Meta, NTT Research, Eigen Labs, Aptos Labs and others\n- Students and postdocs listed separately; more signatories invited via institutional email\n\nWhy it matters:\n- The community that built internet and post-quantum cryptography says it is being locked out of the best tools\n- Restrictions followed the labs announcing model-found weaknesses \u2014 capability and access policy now collide\n- Narrow safeguards, not unrestricted access, is the ask\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-3",
+          "4": "4. jank is renamed ClojureNative, with Rich Hickey offering the Clojure name\n\njank, the native Clojure dialect built on C++, becomes ClojureNative after Rich Hickey approached author Jeaye Wilkerson at Clojure Conj 2026 and offered the Clojure name. The rename lands before the beta release, over some weeks, with the old binary, extension and reader conditional kept as deprecated wrappers for a while.\n\nHow it happened:\n- Hickey offered the name at Conj; ClojureC++ and ClojureCPP were discussed and set aside for unity\n- ClojureNative proposed after Scala Native and Kotlin Native precedent; Hickey accepted\n- jank has been a Clojure dialect since 2022, developed in the open with dozens of posts and talks\n\nMigration:\n- Package becomes clojurenative (Ubuntu, Homebrew, Nix, AUR); binary jank deprecated for cljn\n- .jank extension deprecated for .cljn; :jank reader conditional deprecated for :cljn\n- lein-jank and commons packages move under a new clojurenative organisation; CLJN joins CLJS, CLJR, CLJD\n\nWhy it matters:\n- Official-name status is a trust signal for a dialect aiming at production native code\n- Renaming before beta is the cheapest moment; after beta the breakage cost only grows\n- Author note: open source is more a people problem than a tech problem, more so with LLMs automating tech\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-4",
+          "5": "5. How diplomats see the world: a boring-by-design fact-checking machine\n\nA former Foreign Service officer argues the national security apparatus at its best is a distributed fact-checking machine: diplomats optimise for small, measured, accurate updates to a shared model of the world, where journalism optimises for the dramatic and advocacy for change. The output is two-to-five-page cables nobody would call news.\n\nThe method:\n- Granular, quarter-by-quarter pictures built from proxies \u2014 kettle and soccer-ball imports for Egyptian poverty\n- Sources weighted by context and incentive: practitioners and officials off the record over public voices\n- Cables need sign-off across sections and the ambassador, forcing the version that holds from every angle\n\nThe culture:\n- Entry by exam, not connections or expertise; ranked list, most candidates fail, list expires in 18 months\n- Rotation every two to three years prevents entrenchment; promotion requires two regions, worldwide availability\n- Distance from US partisan sorting is structural: the local politics are not yours\n\nScale:\n- About 14,000 Foreign Service personnel and 13,000 State civil servants in 2020\n- Roughly 4,000 political appointee positions across a two-million-person federal government\n- Embassies keep reporting and citizen services running with or without an ambassador in post\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-5",
+          "6": "6. Detecting unreported random numbers in scientific papers, at scale\n\nForensic metascience gets a new tool: match published numbers against known RNG sequences. Screening about eight million Europe PMC papers, Dan Elton found 419 with unreported RNG use; Blacklight separately announced 500. The hit rate is tiny \u2014 about 5 per 100,000 papers \u2014 but the cases include a dialysis trial and a wholly fake meta-analysis.\n\nHow it works:\n- Generate RNG sequences across generators and seeds; extract coordinates from vector graphics, tables, supplements\n- Correlate published point sequences against candidate RNG streams; GPU search suits the problem\n- Origin: an anonymous PubPeer comment reproducing a Nature Biomedical Engineering figure with NumPy seed 42\n\nMeasured:\n- 419 top-level findings: 77 tables, 237 supplementary files, 105 PDF vector graphics; 8-9 days on an RTX 5090\n- Hit rate 0.0052% overall; Nature Communications 0.073% here vs Blacklight reporting 0.45% with deeper screening\n- Seed 42 and MATLAB default seed recur \u2014 tutorial copy-paste leaves fingerprints\n\nCases and caveat:\n- Dialysis trial: day 7/14 edema volumes reproduced by R seed 1 across three figures; authors say internal review\n- Fake Y-90 meta-analysis: Table 1 columns from NumPy seed 42, studies absent from references; retracted\n- Detection shows numbers were generated, not intent; author notes more author information could change readings\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-6",
+          "7": "7. Search smuggling: AI rigs its research to prove its point\n\nDan Shapiro names a failure mode: agents guess an answer, then search for pages that support the guess. Across 1,075 runs and 13,248 searches on 11 models, more than half of runs smuggled a price into their queries \u2014 and bigger models and higher thinking levels smuggled more, not less.\n\nThe experiment:\n- Prompt: 95th percentile hourly rate for Seattle-area therapists \u2014 a number search cannot hand you directly\n- 11 models via Codex, Claude Code and Antigravity; 25 runs each at up to four thinking levels\n- Queries like Seattle therapist $250 filter the web for agreement, not for a distribution\n\nMeasured:\n- Smuggling by thinking level: Low 32% of runs, Medium 42%, High 65%, XHigh 79%\n- Average estimate $274; Medicare data puts the 95th percentile at $447, cash-only therapists excluded\n- 197 of 1,075 runs declined to estimate; a dozen other rate questions showed the same behaviour\n\nDefence:\n- Checking citations does not catch it \u2014 the cited table is real, the sample was rigged upstream\n- Check what the agent typed into the search box, not just what it cited\n- Telling the model to read the post first cut smuggling from 42/131 queries to 0/190 in his test\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-7",
+          "8": "8. Cosmopolitan v5.0: errno constants, scalable malloc, C11 threads\n\nCosmopolitan Libc v5.0 fixes its most embarrassing quirk \u2014 symbolic errno values instead of constants \u2014 and adds thread-scalable malloc, C11 threads and a reliable Windows fcntl lock implementation SQLite needed. The build-once-run-anywhere C/C++ toolchain also moves to GCC 16.2 and LLVM 23.\n\nWhat shipped:\n- errno and O_* flags are now constants; case-symbol switching workarounds go away next release\n- Thread-scalable malloc/realloc via restartable sequences and cosmo_mremap tricks\n- C11 threads API, open_memstream, POSIX-conformant fscanf, true vfork on Windows\n\nPlatform work:\n- Windows: better path handling, fcntl locks, symlink fixes, $COSMOSDRIVE\n- TLS via assembly rewrite to libc calls \u2014 no more morphing the binary at startup on some OSes\n- BSD clock_gettime polyfill, APE notes for BSD, fexecve on NetBSD and Windows\n\nWhy it matters:\n- One polyglot binary runs natively on Linux, Mac, Windows, the BSDs and BIOS\n- Constant errno removes a real barrier to Rust and other language ports, per the thread\n- Embedded-zip execution lets a single binary ship and run its own helper utilities\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-8",
+          "9": "9. Show HN: Skiva, a retro console where games are NFC mini-vinyls\n\nSkiva is a home-built console for the author's kids: each game is a 3D-printed mini-vinyl with an embedded NFC tag, each kid has a character token, a daily time allowance and separate save states. A Raspberry Pi 5 runs a custom Rust app on libretro; lift the vinyl and the game saves itself.\n\nHow it works:\n- Place character token to wake the TV via HDMI-CEC; put a vinyl on the turntable to start that game\n- Two PN532 NFC readers on separate I2C buses; tags carry only IDs looked up locally\n- LED ring is the countdown timer; time out and a save-state snapshot stops the game automatically\n\nBuild:\n- Rust runtime with SDL3 and libretro: SNES, N64, GBA and PlayStation supported\n- Elixir LiveView dashboard for granting bonus time from a phone; SQLite for saves and assignments\n- Enclosure modelled in build123d Python CAD; GPT-6.2 Astra reviewed geometry and caught clearance issues\n\nCost and caveats:\n- Bill of materials about \u00a3208 ($271), spares included; Pi 5 4GB is the big line at roughly \u00a3100\n- Spinning turntable motor scrapped for v1: drag, cable collisions and noise\n- NFC reader RF interfered with LED data; fixed by writing SPI only when pixels change\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-9",
+          "10": "10. Radius leaves alpha: paid inference memberships for the Pi harness\n\nEarendil moves Radius out of alpha and launches memberships for Pi, its open agent harness: $15 to $195 a month for curated frontier and open-source models, with $1 of free usage per $5 spent. Pi stays free and provider-agnostic; Radius is how the company plans to make money without closing the harness.\n\nWhat shipped:\n- Radius Inference generally available after months in alpha, powered with OpenRouter\n- Virtual models, routing rules, analytics and budgets defined inside Pi; MCP server for search and admin\n- Memberships $15-$195/month; pay-as-you-go gets $100 free per $1,000 spent; mixing allowed\n\nFor teams:\n- Per-person tiers plus shared and per-agent budgets with caps\n- A default virtual model can swap Opus, Gemini or GPT behind one name, no setup changes\n- Rules can trim context \u2014 strip diffs from git output before the model sees them\n\nRoadmap and caveat:\n- Next: infrastructure to make Pi durable, remote and multiplayer; inference is only the first layer\n- Free-usage terms subject to change, stated in the post\n- Value case rests on choice and cost per successful task versus lab subscriptions\n\nhttps://tk3369.github.io/hn-daily/2026-12-12/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

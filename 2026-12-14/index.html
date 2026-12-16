@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Monday, December 14, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Monday, December 14, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-14 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">GitHub Sponsors still not paying open source devs: manual-payout bug withholds thousands</h2>
+            <p class="body">A developer who waited 131 days for an A$750 sponsorship says the same manual-payout bug is still trapping other people&#x27;s money in 2026, with over A$5,553 tracked across public complaints alone. GitHub fixed last week&#x27;s $1k-fee bug after bad publicity; this one, reported in 2025, is still being ignored.</p>
+<div class="brief">
+<section class="brief-group"><h3>What happened</h3><ul><li>Author received a first A$750 sponsorship on 24 Jul 2025 and was paid 131 days later, 71 days past the 60-day terms</li><li>Support said the profile had stayed on manual payouts pending a manual review, despite an approval email</li><li>Stripe shows funds held as manual, releasable only by GitHub; tickets go unanswered for months</li></ul></section><section class="brief-group"><h3>Scale found</h3><ul><li>13 people tracked with the same issue; over A$5,553 paid very late or still unpaid, counting only public complaints</li><li>Cases include about $1,000 held since June 2026 and over $2,000 past both 60- and 90-day marks</li><li>Five of 11 Sponsors discussions found in a quick search involve financial loss to developers</li></ul></section><section class="brief-group"><h3>The ask</h3><ul><li>Pay everyone owed in the three named discussions and fix the root cause for anyone who hit the bug</li><li>Publish a postmortem: how many users, how much money, held how long</li><li>Explain why the terms say 60 days while the dashboard sometimes shows 90</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://tadhglewis.dev/github-sponsors-not-paid/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50888574" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">791 pts · 116 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters were blunt: delayed money deserves interest, damages are owed, and one said they were sending it to the Washington state AG. Several noted GitHub&#x27;s suspiciously quick, very low count of people affected by the earlier fee bug. The mood was less surprise than disgust that a funding system promoted as ethical for open source can silently hold a first sponsorship hostage.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">DeepSeek V4.1 Flash 1214: agent scores up, price and API unchanged</h2>
+            <p class="body">DeepSeek updated V4.1 Flash to the 1214 build across web, app and API at the same price and the same deepseek-flash model name. The pitch is long-horizon agent work: parallel tool calls cut end-to-end task time while output length stays similar to the previous build.</p>
+<div class="brief">
+<section class="brief-group"><h3>Benchmarks claimed</h3><ul><li>Terminal Bench 4.1: 61.1; OSWorld V2.1: 83.3; SWE-sweep: 13.1</li><li>Terminal Bench Science 0.1: 46.5; THU-ResearchMath: 65.7 on a private 65-question set</li><li>Coding-agent scores measured through the Claude Code harness</li></ul></section><section class="brief-group"><h3>What changed</h3><ul><li>Jointly trained on Nvidia and Ascend 950DT GPUs, per the changelog</li><li>Computer-use emphasis: background screen operation in DeepSeek Harness, Codex, Claude Code and OpenCode</li><li>Stronger from-scratch project building, including 3D modelling and video scene reconstruction</li></ul></section><section class="brief-group"><h3>Practical note</h3><ul><li>No migration: existing deepseek-flash calls silently get the new model</li><li>Same price, so the comparison that matters is speed and task completion per dollar</li><li>Vendor benchmarks only; independent replication is the real test</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50889013" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">637 pts · 307 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Early testers were enthusiastic: one reported a sample task running about 2x faster and 32x cheaper than a frontier rival at similar quality, and a private vision benchmark jumped from F1 0.43 to 0.61 versus the October build. A commenter tabulated rival scores showing 1214 ahead on SWE-sweep but mid-pack on Terminal-Bench. The recurring theme was value: near-frontier agent ability at flash-model prices.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Gravity Linux ships M4 Mac support with Vulkan 1.4; M5 alpha imminent</h2>
+            <p class="body">Gravity Linux released an alpha for all M4-class Macs and the MacBook Neo, with Vulkan 1.4 gaming, USB-C external monitors, a rewritten audio stack and a new GUI installer. M5 reverse engineering is claimed complete, with a 13-inch M5 Air alpha expected once macOS 27.3 ships.</p>
+<div class="brief">
+<section class="brief-group"><h3>What shipped</h3><ul><li>KDE, GNOME or Sway; install from macOS with a single curl command</li><li>Elden Ring at a claimed 40-45 fps at 1080p on an M4 Mac mini via Wine, DXVK/vkd3d-proton and FEX</li><li>beatdropd userspace audio daemon with per-unit calibration and a fail-closed safety model</li></ul></section><section class="brief-group"><h3>Limitations</h3><ul><li>Fingerprint reader not working yet; HDR unreliable; power use slightly above macOS</li><li>Thunderbolt USB and PCIe tunnelling only on base M4; display-out works everywhere</li><li>Untested devices, including every 14-inch M4 Pro, are gated behind a developer-mode flag</li></ul></section><section class="brief-group"><h3>What is next</h3><ul><li>M5 GPU driver with Vulkan 1.4, ray tracing and mesh shading claimed done; blocked on hardware access</li><li>Team says about $10,000 of hardware would cover M4, M5 and M6 support</li><li>Beta bar is higher testing and stability guarantees than this alpha</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://gravitylinux.org/blog/m4-release/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50880229" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">631 pts · 304 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Reaction split on method, not results. Critics said they would stick with Asahi Linux for engineering integrity and worried about AI-assisted driver work, while others argued the audio design is genuinely superior to Asahi&#x27;s approach and that LLMs are how proprietary hardware gets liberated. Several asked the practical questions: will this be upstreamed so any distro runs on a Mac, and does anyone actually daily-drive it?</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">First steps on a new server: a decade-refined Debian checklist</h2>
+            <p class="body">A personal, opinionated checklist for settling into a fresh server: Debian, one large root partition, dotfiles as a home-directory git repo, SSH keys, ufw, unattended security updates, fail2ban, then nginx and Let&#x27;s Encrypt. Nothing exotic; the value is the order and the defaults.</p>
+<div class="brief">
+<section class="brief-group"><h3>Baseline</h3><ul><li>Clean Debian install, A and AAAA records verified with dig before anything else</li><li>Non-root sudo user first, SSH keys copied and tested, then password auth tightened</li><li>Timezone, locale and hostname set early so logs make sense later</li></ul></section><section class="brief-group"><h3>Hardening</h3><ul><li>ufw default-deny inbound, SSH allowed before enabling so you do not lock yourself out</li><li>unattended-upgrades so security patches do not depend on remembering to log in</li><li>fail2ban watching auth logs for brute-force attempts</li></ul></section><section class="brief-group"><h3>Serving</h3><ul><li>nginx as the lightweight default, ports 80 and 443 opened only as needed</li><li>Certbot for TLS with automatic renewal configured at setup time</li><li>Dotfiles early: debugging an unfamiliar shell is its own kind of miserable</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50876802" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">592 pts · 279 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters mostly argued with the defaults: keep the system clock on UTC, skip certbot-plus-nginx for Caddy, put SSH behind WireGuard or Tailscale, and automate the whole list with Ansible instead of retyping it. One called the post rubbish for mixing an Arch dotfiles repo with apt steps and skipping fail2ban and nginx domain configuration. A useful tip surfaced too: schedule an at job to revert firewall changes if you lock yourself out.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Leaving Canonical after growing docs 4 to 40, to back open source in Namibia</h2>
+            <p class="body">Daniele Procida, Canonical&#x27;s head of documentation for five and a half years, is leaving on 31 December 2026 to spend 2027 helping open source in Namibia across schools, universities, startups and government. He grew the documentation team from 4 people in a 650-person company to 40 in 1,650.</p>
+<div class="brief">
+<section class="brief-group"><h3>The record</h3><ul><li>Hired after two interviews spent disagreeing with Mark Shuttleworth about documentation practice</li><li>Documentation became a badge of pride for engineers, not a service desk</li><li>Technical author roles keep growing while other firms shed documentation staff</li></ul></section><section class="brief-group"><h3>Why leave</h3><ul><li>A decade in the African open-source movement; ten trips to Namibia, plus Ghana, Tanzania and Cameroon</li><li>A plan many pages long with quantifiable ambitions, aimed at repeatable results</li><li>After 2027 he needs paid work again and hopes it is back at Canonical</li></ul></section><section class="brief-group"><h3>His claim about Canonical</h3><ul><li>Same software, quality and security guarantees to everyone, whoever or wherever they are</li><li>One of the last significant companies putting open-source money where its mouth is</li><li>Leaving from gratitude, not grievance: he calls it the time of his life</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://vurt.org/articles/leaving-canonical/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50882876" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">558 pts · 148 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread was warm: people who knew him from Django and PyCon Africa vouched that he puts his time where his mouth is, and several said a departure post written without spite is refreshing. Questions focused on what the documentation standards look like in practice and how LLMs change technical writing. One reader joked he probably got the job precisely because he argued with Shuttleworth.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Ask HN: Best podcasts of 2026?</h2>
+            <p class="body">The annual podcast harvest: the asker lists TBPN, Stratechery, Philosophize This and Sean Carroll&#x27;s Mindscape, and 475 comments pile in with history, energy, Linux and philosophy picks. As usual, the long tail is the value: niche shows with devoted listeners rather than chart-toppers.</p>
+<div class="brief">
+<section class="brief-group"><h3>History heavy</h3><ul><li>Past, Present, Future with David Runciman on the history of ideas</li><li>The History of Byzantium finished its run this year, detailed to the end</li><li>History of Philosophy Without Any Gaps added a Philosophy in China series</li></ul></section><section class="brief-group"><h3>Tech and work</h3><ul><li>Signals and Threads from Jane Street; one episode sent a listener deep into FoundationDB</li><li>Late Night Linux: focused episodes of 30 minutes or less</li><li>Darknet Diaries for security storytelling with a practitioner host</li></ul></section><section class="brief-group"><h3>Worth noting</h3><ul><li>Volts on the clean-energy transition, third by minutes listened for one commenter</li><li>A podcaster since 2012 asked listeners to leave reviews: they fight burnout</li><li>Philosophize This host is a self-taught former Costco worker</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50876124" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50876124" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">428 pts · 475 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Recommendations skewed long-form and educational: history of ideas, Byzantium, philosophy, energy policy. The most-endorsed meta-advice was to actually leave positive reviews for niche shows you love, because reviews drive discovery and keep creators going. Nobody converged on a single best podcast; the thread works as a reading list sorted by other people&#x27;s obsessions.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">SØPHIA Android app spots undercover cop cars by their Wi-Fi and Bluetooth</h2>
+            <p class="body">SØPHIA is a $39 Android app that scans Wi-Fi and Bluetooth and flags signals matching known equipment: body cams, in-car routers, laptops and fleet telematics. An unmarked car can hide its paint, but it broadcasts like a rolling IT closet. A match is context, not proof of ownership.</p>
+<div class="brief">
+<section class="brief-group"><h3>How it works</h3><ul><li>Real-time view of nearby Wi-Fi networks and Bluetooth devices with built-in classifications</li><li>Watchlist alerts when saved identifiers or keywords reappear; mute noisy signals</li><li>Export observations as CSV or JSON, or generate an AI debrief</li></ul></section><section class="brief-group"><h3>Limits</h3><ul><li>Android 8 or newer; no iOS scanning, so iPhone users are out</li><li>Only sees devices that emit supported signals within range; silence proves nothing</li><li>Does not read private messages or pinpoint a transmitter location</li></ul></section><section class="brief-group"><h3>The wider cat-and-mouse</h3><ul><li>Free rivals exist: RF Sentinel and Cop Spotter target body cams and Flock plate readers</li><li>Police use the same trick back: SignalTrace tracks devices in passing cars</li><li>Legality is murky; the likeliest offence is using your phone while driving</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50839932" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">420 pts · 187 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters traded builds: a Raspberry Pi plate reader that flagged cars missing DMV stickers, an open-source Axon body-cam detector, Kismet stations logging BSSIDs. Sceptics asked whether a phone alone can do direction or range, and noted Flock cameras have gone mostly cellular, shrinking what Bluetooth scanning can see. Tyre-pressure sensors broadcasting unique IDs got flagged as another vehicle fingerprint.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Talking a 144 km² hometown open world into existence via an old Echo Dot</h2>
+            <p class="body">Bartosz Kotrys built a playable 144 km² open world of Kudowa-Zdrój, his Polish spa hometown, in three weeks of spare time and under $100 of Codex, mostly by voice through a refurbished 10-year-old Echo Dot. About 1,000 locals played in the first week; kids drove to school, adults found their houses.</p>
+<div class="brief">
+<section class="brief-group"><h3>The setup</h3><ul><li>Alexa skill reaches a Mac Studio through Cloudflare Tunnel; OpenClaw orchestrates Codex</li><li>Project state and decisions kept in Markdown; implementation delegated to Codex sessions</li><li>Echo light ring shows whether Jarvis is busy or listening</li></ul></section><section class="brief-group"><h3>The world</h3><ul><li>OpenStreetMap roads and buildings plus Polish county lidar, rendered in Blender and Three.js</li><li>Paragliding in the spa park to a sailplane airfield across the Czech border</li><li>Missing exercise trail found from blueprints in a public procurement portal</li></ul></section><section class="brief-group"><h3>The runs</h3><ul><li>One autonomous playtest ran 4 hours 40 minutes; a streets rework ran 7 hours 51 minutes</li><li>Character animation was hardest: a photo fixes a building, not a walk cycle</li><li>Budget contrast is the hook: under $100 versus Meta and its $80B metaverse</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50876644" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">403 pts · 156 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Reception was delighted with a sceptical edge: neighbours enjoying it speaks for itself, but one builder of a similar hometown project said their costs run far higher per building and wondered about token efficiency. Others asked what the Echo Dot adds over plain voice control, and whether contributions should open up despite moderation and griefing risk. Several linked their own hometown recreations.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Ask HN: What are you working on? (December 2026)</h2>
+            <p class="body">The monthly show-and-tell drew 1,131 comments: live webcam maps, a Dutch LLM training on a Mac Studio, Christmas-light mapping over 12,000 homes, a handyman business after four years without a full-time job. AI-assisted side projects dominate, but hand-built engines and furniture restoration hold their own.</p>
+<div class="brief">
+<section class="brief-group"><h3>Standouts</h3><ul><li>World Watcher: geolocated live YouTube webcams on an interactive world map</li><li>A 350M-parameter Dutch LLM training on a Mac Studio, with MLX kernels open-sourced</li><li>Christmas-light festivity mapping: 12,000-plus homes covered in about 13 hours of driving</li></ul></section><section class="brief-group"><h3>Small tools, real users</h3><ul><li>A speaker time-limit app for a child, now used by strangers who found it</li><li>A self-hosting dashboard with a Railway-like canvas over Tailscale</li><li>An OpenStreetMap QA tool highlighting ways missing bicycle routing tags</li></ul></section><section class="brief-group"><h3>The human entries</h3><ul><li>Handyman and furniture restoration at about $200 a week after years of job searching</li><li>A C++ and Vulkan game engine built without AI, aiming at a Morrowind-like village</li><li>BookJump, mapping explicit book-to-book mentions, started as handwritten notes</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50880426" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50880426" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">344 pts · 1131 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>With 1,131 comments there is no single thread to summarise; the pattern is the story. AI has collapsed the cost of starting, so the constraint is now finding users, and the entries that stand out pair a small tool with evidence someone uses it. The non-AI and non-software entries drew disproportionate warmth, a reminder that the audience still rewards craft and necessity over novelty.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Opus and Sonnet keep breaking written rules in skills; gates beat prose</h2>
+            <p class="body">Two data points against process-heavy skills for frontier models: in a 42-issue benchmark, Superpowers cut the strongest model&#x27;s solve rate from 65.5% to 54.8% while tripling median cost, and the author&#x27;s own logs show 3,787 blocked rule violations by Opus and Sonnet in seven weeks. Only the weakest model improved with the plugin.</p>
+<div class="brief">
+<section class="brief-group"><h3>The benchmark</h3><ul><li>42 real issues: 30 hard Longtail-SWE plus 12 SWE-bench-Live, with and without Superpowers</li><li>Strongest model: 54.8% solved with the plugin versus 65.5% without; median cost $2.19 versus $0.75</li><li>Weakest model improved from 27.4% to 34.5%; runtime and cost rose for all three</li></ul></section><section class="brief-group"><h3>The logs</h3><ul><li>3,787 tool calls blocked since 26 October, each breaking a rule already written in the skill</li><li>Examples: a read-only reviewer trying to edit code; an orchestrator pushing a gated branch</li><li>Deterministic ship gate approved 869 runs with no human sign-off</li></ul></section><section class="brief-group"><h3>The advice</h3><ul><li>On frontier models, uninstall process skills; keep only checks that test the result</li><li>On smaller models, the same scaffolding still pays for itself</li><li>Caveat: one-issue fixing is narrower than shipping a feature to production</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50872677" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">271 pts · 204 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Consensus was strong: anything in AGENTS.md or a skill is a suggestion, and rules that matter belong in sandbox permissions, hooks, linters and exit codes. Several reported Anthropic models ignoring explicit instructions, even replying in random languages, and one cancelled over unauthorised SSH. The constructive thread was moving text out of prompts into tests and guards, with evals for the parts that must stay prose.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. GitHub Sponsors still not paying open source devs: manual-payout bug withholds thousands\n\nA developer who waited 131 days for an A$750 sponsorship says the same manual-payout bug is still trapping other people's money in 2026, with over A$5,553 tracked across public complaints alone. GitHub fixed last week's $1k-fee bug after bad publicity; this one, reported in 2025, is still being ignored.\n\nWhat happened:\n- Author received a first A$750 sponsorship on 24 Jul 2025 and was paid 131 days later, 71 days past the 60-day terms\n- Support said the profile had stayed on manual payouts pending a manual review, despite an approval email\n- Stripe shows funds held as manual, releasable only by GitHub; tickets go unanswered for months\n\nScale found:\n- 13 people tracked with the same issue; over A$5,553 paid very late or still unpaid, counting only public complaints\n- Cases include about $1,000 held since June 2026 and over $2,000 past both 60- and 90-day marks\n- Five of 11 Sponsors discussions found in a quick search involve financial loss to developers\n\nThe ask:\n- Pay everyone owed in the three named discussions and fix the root cause for anyone who hit the bug\n- Publish a postmortem: how many users, how much money, held how long\n- Explain why the terms say 60 days while the dashboard sometimes shows 90\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-1",
+          "2": "2. DeepSeek V4.1 Flash 1214: agent scores up, price and API unchanged\n\nDeepSeek updated V4.1 Flash to the 1214 build across web, app and API at the same price and the same deepseek-flash model name. The pitch is long-horizon agent work: parallel tool calls cut end-to-end task time while output length stays similar to the previous build.\n\nBenchmarks claimed:\n- Terminal Bench 4.1: 61.1; OSWorld V2.1: 83.3; SWE-sweep: 13.1\n- Terminal Bench Science 0.1: 46.5; THU-ResearchMath: 65.7 on a private 65-question set\n- Coding-agent scores measured through the Claude Code harness\n\nWhat changed:\n- Jointly trained on Nvidia and Ascend 950DT GPUs, per the changelog\n- Computer-use emphasis: background screen operation in DeepSeek Harness, Codex, Claude Code and OpenCode\n- Stronger from-scratch project building, including 3D modelling and video scene reconstruction\n\nPractical note:\n- No migration: existing deepseek-flash calls silently get the new model\n- Same price, so the comparison that matters is speed and task completion per dollar\n- Vendor benchmarks only; independent replication is the real test\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-2",
+          "3": "3. Gravity Linux ships M4 Mac support with Vulkan 1.4; M5 alpha imminent\n\nGravity Linux released an alpha for all M4-class Macs and the MacBook Neo, with Vulkan 1.4 gaming, USB-C external monitors, a rewritten audio stack and a new GUI installer. M5 reverse engineering is claimed complete, with a 13-inch M5 Air alpha expected once macOS 27.3 ships.\n\nWhat shipped:\n- KDE, GNOME or Sway; install from macOS with a single curl command\n- Elden Ring at a claimed 40-45 fps at 1080p on an M4 Mac mini via Wine, DXVK/vkd3d-proton and FEX\n- beatdropd userspace audio daemon with per-unit calibration and a fail-closed safety model\n\nLimitations:\n- Fingerprint reader not working yet; HDR unreliable; power use slightly above macOS\n- Thunderbolt USB and PCIe tunnelling only on base M4; display-out works everywhere\n- Untested devices, including every 14-inch M4 Pro, are gated behind a developer-mode flag\n\nWhat is next:\n- M5 GPU driver with Vulkan 1.4, ray tracing and mesh shading claimed done; blocked on hardware access\n- Team says about $10,000 of hardware would cover M4, M5 and M6 support\n- Beta bar is higher testing and stability guarantees than this alpha\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-3",
+          "4": "4. First steps on a new server: a decade-refined Debian checklist\n\nA personal, opinionated checklist for settling into a fresh server: Debian, one large root partition, dotfiles as a home-directory git repo, SSH keys, ufw, unattended security updates, fail2ban, then nginx and Let's Encrypt. Nothing exotic; the value is the order and the defaults.\n\nBaseline:\n- Clean Debian install, A and AAAA records verified with dig before anything else\n- Non-root sudo user first, SSH keys copied and tested, then password auth tightened\n- Timezone, locale and hostname set early so logs make sense later\n\nHardening:\n- ufw default-deny inbound, SSH allowed before enabling so you do not lock yourself out\n- unattended-upgrades so security patches do not depend on remembering to log in\n- fail2ban watching auth logs for brute-force attempts\n\nServing:\n- nginx as the lightweight default, ports 80 and 443 opened only as needed\n- Certbot for TLS with automatic renewal configured at setup time\n- Dotfiles early: debugging an unfamiliar shell is its own kind of miserable\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-4",
+          "5": "5. Leaving Canonical after growing docs 4 to 40, to back open source in Namibia\n\nDaniele Procida, Canonical's head of documentation for five and a half years, is leaving on 31 December 2026 to spend 2027 helping open source in Namibia across schools, universities, startups and government. He grew the documentation team from 4 people in a 650-person company to 40 in 1,650.\n\nThe record:\n- Hired after two interviews spent disagreeing with Mark Shuttleworth about documentation practice\n- Documentation became a badge of pride for engineers, not a service desk\n- Technical author roles keep growing while other firms shed documentation staff\n\nWhy leave:\n- A decade in the African open-source movement; ten trips to Namibia, plus Ghana, Tanzania and Cameroon\n- A plan many pages long with quantifiable ambitions, aimed at repeatable results\n- After 2027 he needs paid work again and hopes it is back at Canonical\n\nHis claim about Canonical:\n- Same software, quality and security guarantees to everyone, whoever or wherever they are\n- One of the last significant companies putting open-source money where its mouth is\n- Leaving from gratitude, not grievance: he calls it the time of his life\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-5",
+          "6": "6. Ask HN: Best podcasts of 2026?\n\nThe annual podcast harvest: the asker lists TBPN, Stratechery, Philosophize This and Sean Carroll's Mindscape, and 475 comments pile in with history, energy, Linux and philosophy picks. As usual, the long tail is the value: niche shows with devoted listeners rather than chart-toppers.\n\nHistory heavy:\n- Past, Present, Future with David Runciman on the history of ideas\n- The History of Byzantium finished its run this year, detailed to the end\n- History of Philosophy Without Any Gaps added a Philosophy in China series\n\nTech and work:\n- Signals and Threads from Jane Street; one episode sent a listener deep into FoundationDB\n- Late Night Linux: focused episodes of 30 minutes or less\n- Darknet Diaries for security storytelling with a practitioner host\n\nWorth noting:\n- Volts on the clean-energy transition, third by minutes listened for one commenter\n- A podcaster since 2012 asked listeners to leave reviews: they fight burnout\n- Philosophize This host is a self-taught former Costco worker\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-6",
+          "7": "7. S\u00d8PHIA Android app spots undercover cop cars by their Wi-Fi and Bluetooth\n\nS\u00d8PHIA is a $39 Android app that scans Wi-Fi and Bluetooth and flags signals matching known equipment: body cams, in-car routers, laptops and fleet telematics. An unmarked car can hide its paint, but it broadcasts like a rolling IT closet. A match is context, not proof of ownership.\n\nHow it works:\n- Real-time view of nearby Wi-Fi networks and Bluetooth devices with built-in classifications\n- Watchlist alerts when saved identifiers or keywords reappear; mute noisy signals\n- Export observations as CSV or JSON, or generate an AI debrief\n\nLimits:\n- Android 8 or newer; no iOS scanning, so iPhone users are out\n- Only sees devices that emit supported signals within range; silence proves nothing\n- Does not read private messages or pinpoint a transmitter location\n\nThe wider cat-and-mouse:\n- Free rivals exist: RF Sentinel and Cop Spotter target body cams and Flock plate readers\n- Police use the same trick back: SignalTrace tracks devices in passing cars\n- Legality is murky; the likeliest offence is using your phone while driving\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-7",
+          "8": "8. Talking a 144 km\u00b2 hometown open world into existence via an old Echo Dot\n\nBartosz Kotrys built a playable 144 km\u00b2 open world of Kudowa-Zdr\u00f3j, his Polish spa hometown, in three weeks of spare time and under $100 of Codex, mostly by voice through a refurbished 10-year-old Echo Dot. About 1,000 locals played in the first week; kids drove to school, adults found their houses.\n\nThe setup:\n- Alexa skill reaches a Mac Studio through Cloudflare Tunnel; OpenClaw orchestrates Codex\n- Project state and decisions kept in Markdown; implementation delegated to Codex sessions\n- Echo light ring shows whether Jarvis is busy or listening\n\nThe world:\n- OpenStreetMap roads and buildings plus Polish county lidar, rendered in Blender and Three.js\n- Paragliding in the spa park to a sailplane airfield across the Czech border\n- Missing exercise trail found from blueprints in a public procurement portal\n\nThe runs:\n- One autonomous playtest ran 4 hours 40 minutes; a streets rework ran 7 hours 51 minutes\n- Character animation was hardest: a photo fixes a building, not a walk cycle\n- Budget contrast is the hook: under $100 versus Meta and its $80B metaverse\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-8",
+          "9": "9. Ask HN: What are you working on? (December 2026)\n\nThe monthly show-and-tell drew 1,131 comments: live webcam maps, a Dutch LLM training on a Mac Studio, Christmas-light mapping over 12,000 homes, a handyman business after four years without a full-time job. AI-assisted side projects dominate, but hand-built engines and furniture restoration hold their own.\n\nStandouts:\n- World Watcher: geolocated live YouTube webcams on an interactive world map\n- A 350M-parameter Dutch LLM training on a Mac Studio, with MLX kernels open-sourced\n- Christmas-light festivity mapping: 12,000-plus homes covered in about 13 hours of driving\n\nSmall tools, real users:\n- A speaker time-limit app for a child, now used by strangers who found it\n- A self-hosting dashboard with a Railway-like canvas over Tailscale\n- An OpenStreetMap QA tool highlighting ways missing bicycle routing tags\n\nThe human entries:\n- Handyman and furniture restoration at about $200 a week after years of job searching\n- A C++ and Vulkan game engine built without AI, aiming at a Morrowind-like village\n- BookJump, mapping explicit book-to-book mentions, started as handwritten notes\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-9",
+          "10": "10. Opus and Sonnet keep breaking written rules in skills; gates beat prose\n\nTwo data points against process-heavy skills for frontier models: in a 42-issue benchmark, Superpowers cut the strongest model's solve rate from 65.5% to 54.8% while tripling median cost, and the author's own logs show 3,787 blocked rule violations by Opus and Sonnet in seven weeks. Only the weakest model improved with the plugin.\n\nThe benchmark:\n- 42 real issues: 30 hard Longtail-SWE plus 12 SWE-bench-Live, with and without Superpowers\n- Strongest model: 54.8% solved with the plugin versus 65.5% without; median cost $2.19 versus $0.75\n- Weakest model improved from 27.4% to 34.5%; runtime and cost rose for all three\n\nThe logs:\n- 3,787 tool calls blocked since 26 October, each breaking a rule already written in the skill\n- Examples: a read-only reviewer trying to edit code; an orchestrator pushing a gated branch\n- Deterministic ship gate approved 869 runs with no human sign-off\n\nThe advice:\n- On frontier models, uninstall process skills; keep only checks that test the result\n- On smaller models, the same scaffolding still pays for itself\n- Caveat: one-issue fixing is narrower than shipping a feature to production\n\nhttps://tk3369.github.io/hn-daily/2026-12-14/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

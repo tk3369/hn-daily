@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Tuesday, December 15, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Tuesday, December 15, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-15 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">DeepSeek V4.1 Flash 1214 tops HN again: agent scores up, price unchanged</h2>
+            <p class="body">Second day at the top for DeepSeek&#x27;s 1214 build, now at 2,267 points: V4.1 Flash updated across web, app and API at the same price and deepseek-flash model name. The pitch is long-horizon agent work, with parallel tool calls cutting end-to-end task time at similar output length.</p>
+<div class="brief">
+<section class="brief-group"><h3>Benchmarks claimed</h3><ul><li>Terminal Bench 4.1: 61.1; OSWorld V2.1: 83.3 on the official offline subset; SWE-sweep: 13.1</li><li>Terminal Bench Science 0.1: 46.5; THU-ResearchMath: 65.7 on a private 65-question set</li><li>Coding-agent scores measured through the Claude Code harness</li></ul></section><section class="brief-group"><h3>What changed</h3><ul><li>Jointly trained on Nvidia and Ascend 950DT GPUs, per the changelog</li><li>Computer-use emphasis in DeepSeek Harness, Codex, Claude Code and OpenCode</li><li>Stronger from-scratch project building, including 3D modelling and video reconstruction</li></ul></section><section class="brief-group"><h3>Practical note</h3><ul><li>No migration: existing deepseek-flash calls silently get the new model</li><li>Same price, so speed and completion per dollar are the comparison that matters</li><li>Vendor benchmarks only; independent replication is the real test</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50889013" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">2267 pts · 962 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Testers kept reporting the same trade: one sample task ran about 2x faster and 32x cheaper than a frontier rival at similar quality, and a medicinal-chemistry comparison against a rival model was roughly even. The sharper point was methodological: benchmarks calibrate quality and throw away cost and speed, exactly where competent flash models win. Caveats were Claude Code cache mismatch making DeepSeek costlier than it should be, and verbose, winding written summaries.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">OpenAI Skydive: voice-driven computer use at 10x speed, live screen feed</h2>
+            <p class="body">Skydive turns words into desktop actions in the ChatGPT macOS app, by voice or text, claiming over 10x faster computer use than before. Instead of screenshot loops it streams live video of the desktop and audio tokens to the model, which OpenAI says are never stored.</p>
+<div class="brief">
+<section class="brief-group"><h3>Measured claims</h3><ul><li>Response time 17x faster on Default, 26x on Fastest, versus GPT-6.1 Terra computer use</li><li>OSWorld 2.1: about 2 minutes per task versus 11 before, similar accuracy; median human 1.6 hours</li><li>Usage allowance: Pro 100 gets 5 hours a week if spent entirely on Skydive; Pro 500 Fastest 2.7</li></ul></section><section class="brief-group"><h3>How it works</h3><ul><li>Overlay graphics annotate your screen; it can teach, circle where to click, restyle its own text</li><li>Starts on the first step while you are still describing the full request</li><li>Stop via on-screen button, double Escape, or shortcut; your mouse input always wins</li></ul></section><section class="brief-group"><h3>Availability and limits</h3><ul><li>Pro users outside EEA, UK and Switzerland, plus Business Premium globally; Windows later</li><li>Pauses for review before sending messages or permanently deleting files</li><li>Still bounded by slow apps and sites; transcripts may be retained if safety checks flag</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50895017" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1550 pts · 1325 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The demo drew Her comparisons and real unease in equal measure. Sceptics said creative work is hesitation and exploration, not confident commands, and that streaming your whole desktop, passwords included, to a vendor is glorified spyware however fast it is. Others saw the actual breakthrough: continuous video input plus much faster action, with obvious implications beyond desktops, and accessibility wins for people who cannot use keyboard and mouse precisely.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Arm grants permission: community Arm ISA reference site stays up</h2>
+            <p class="body">Jon&#x27;s Arm instruction-set reference is here to stay. After a takedown notice that would have discontinued the site on 4 December, community pressure got him to the right people at Arm, legal worked out terms, and permission was granted to keep running it.</p>
+<div class="brief">
+<section class="brief-group"><h3>What the site is</h3><ul><li>Community documentation for Armv8-A and Armv9-A, with fast search over instructions and registers</li><li>Browse listings: Base, SIMD, SVE and SME instructions; AArch64 and AArch32 registers</li><li>Search needs WebAssembly; Lockdown Mode users get a fallback note</li></ul></section><section class="brief-group"><h3>What changed</h3><ul><li>Landing page now carries Arm copyright lines and an explicit not-affiliated disclaimer</li><li>Version stamped 2026.09; original Arm documentation linked alongside</li><li>Author credits the person inside Arm who fought to make it right</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>A takedown became a licence once humans talked; no law required the heavy hand</li><li>Reference docs people actually use survive instead of rotting behind a portal</li><li>Feature requests welcome, the author jokes, unless you are a lawyer</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://arm.jonpalmisc.com/?date=20261214" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50894458" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">893 pts · 101 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Relief and credit where due: commenters thanked Arm for resolving it amicably and noted the only visible change is reasonable copyright wording plus a community-resource callout. Several pointed out permission was always an option, and wished they could read Arm&#x27;s internal side of the story. The earlier takedown thread, 296 comments in November, was linked as the before picture.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">GPT-6.3 Astra makes video and 3D by writing code, not generating frames</h2>
+            <p class="body">Simon Willison asked Astra for the most AI-slop video possible and got a 30-second animated short: six generated triptych images animated by a custom C++ engine the model wrote for the job. OpenAI retired Sora; Astra routes around that with code plus stills.</p>
+<div class="brief">
+<section class="brief-group"><h3>The build</h3><ul><li>1,635 lines of C++, 660 of Python, 158 of JavaScript, pushed to a public repo</li><li>Fluid simulation for tears, procedural coins and banknotes, pelican legs deformed to cycle</li><li>Narration via CMU Flite, score via FluidSynth, captions rendered by a Node script</li></ul></section><section class="brief-group"><h3>The tell</h3><ul><li>The pelican-on-a-bicycle came from ChatGPT memory injected invisibly into the session</li><li>Willison dislikes the memory feature; Astra called it a deliberate Easter egg</li><li>Image prompts extracted and published: maximalist CGI slop, on purpose</li></ul></section><section class="brief-group"><h3>Wider evidence</h3><ul><li>Twitter full of Astra 3D: 38,219-tree garden, Sutro Baths in Blender, Sagrada Familia timelapse</li><li>Code is now cheap and disposable, so code becomes the answer to everything</li><li>Disposable engines per artefact, not reusable pipelines</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50899404" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">766 pts · 353 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Builders corroborated: one said Astra displaced the previous best model for WW2 industrial 3D designs at a fraction of the token allowance, another spent a weekend making a 20-minute animated movie and warned it reaches low without a critic structure around it. The economic analogy was digital cameras: when anyone can produce, production stops being a living. Nobody disputed the capability jump; the argument was about taste, effort and livelihoods.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">HCP Terraform restored after weekend outage, auto-apply switched off</h2>
+            <p class="body">The thread title says still down; the status page now says HCP Terraform is fully restored after a security-driven suspension, with auto-apply turned off on all runs and workspaces so customers resume at their own discretion. Audit log retention is extended back to 26 November until 28 December.</p>
+<div class="brief">
+<section class="brief-group"><h3>What they did</h3><ul><li>Rotated cloud, service-to-service, source-control credentials and internal crypto keys</li><li>Rebuilt hosting and deployment infrastructure; tightened network segmentation and trust policies</li><li>Removed all bots from the HashiCorp GitHub organisation</li></ul></section><section class="brief-group"><h3>What they verified</h3><ul><li>No evidence signing keys were compromised or exfiltrated</li><li>No unauthorised release-signing from 4 to 12 December; published releases verified authentic</li><li>Official release channels checked, no tampering found; third-party providers out of scope</li></ul></section><section class="brief-group"><h3>Customer actions</h3><ul><li>Log in and re-enable auto-approve yourself; nothing resumes automatically</li><li>Standard and Premium tiers can pull audit trails back to 26 November via API</li><li>Support route is IBM MySupport, a reminder of who owns HashiCorp now</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://status.hashicorp.com" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50889233" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">679 pts · 422 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Anger, mostly about communication: an employee said staff want to talk and are being held back, customers could not get in to change configs or DNS to leave, and subscribe-to-updates emails never arrived. The durable lesson commenters took was architectural: keep a way to deploy when CI is down, because mandatory-until-it-is-not is the only sane posture. Speculation about attacker persistence filled the gap official updates left.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">Gemini agent: one continuous, proactive conversation, free in four countries</h2>
+            <p class="body">Google&#x27;s Gemini agent merges quick questions, ongoing plans and background tasks into one continuous chat that can act across Gmail, Calendar and Drive, flag conflicts and unpaid bills unprompted, and call local businesses in some regions. It is free, for personal accounts, in the US, Canada, Australia and South Korea.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it does</h3><ul><li>Morning brief from schedule, Gmail and Calendar; quiet unless something matters</li><li>Hands off several tasks at once: email to calendar, draft replies, compare prices</li><li>Asks for confirmation before sending, booking, editing or paying; progress is followable live</li></ul></section><section class="brief-group"><h3>Access</h3><ul><li>Select Agent at the top of the left menu; existing chats and Notebooks stay</li><li>Android, iOS, web, macOS and Windows; 18-plus personal accounts only</li><li>Business calling in US, Canada and Australia; Google Pay checkout in the US</li></ul></section><section class="brief-group"><h3>Open questions</h3><ul><li>Consumer first, not Workspace, and no third-party integrations or MCP mentioned</li><li>Outside launch countries the link just shows a generic Gemini page</li><li>Free now; limits apply and the pricing model is unstated</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://gemini.google/overview/agent/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50893169" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">587 pts · 289 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Early users were impressed and slightly spooked: one said it flagged a call-versus-comedy-night conflict and inferred a train journey from locations either side. Scepticism centred on Google&#x27;s usual confusion, Workspace users locked out, and whether this differs from a chat session with the right tools attached. One commenter landed the pragmatic case: Google already hosts their email, so wiring up its agent is not a big stretch.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">No home: a glowing microphone icon in a design tool, and permission fatigue</h2>
+            <p class="body">Ethan Marcotte was doing client design work when a modal appeared with a lit blue microphone icon. It was not recording; clicking it triggered the macOS permission prompt, which he furiously declined. The essay is about the exhaustion of triangulating against your own computer.</p>
+<div class="brief">
+<section class="brief-group"><h3>The incident</h3><ul><li>A tiny rectangle interrupting real work to suggest blogging about the work instead</li><li>Panic questions: where is audio stored, who accesses it, is it training data</li><li>He closed the laptop and went for a walk before investigating</li></ul></section><section class="brief-group"><h3>The argument</h3><ul><li>Every feature is a story about the organisation that shipped it and its priorities</li><li>Did anyone on the team object to building user surveillance, and were they heard</li><li>Endless permission prompts: no network devices, no camera, no precise location</li></ul></section><section class="brief-group"><h3>The line</h3><ul><li>Decades of strangers installing furniture in his home without asking</li><li>Now you check the chair for a microphone before sitting down</li><li>He wants an industry that would not even consider it an option</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://ethanmarcotte.com/wrote/no-home/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50894248" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">494 pts · 192 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters named the application he declined to name, Figma, and linked a demo of the feature. The thread split between agreement on permission fatigue and growth-metric product management, free-software evangelism, and one pushback that moral indignation outruns a modal that never recorded anything. His site design itself got compliments, simple and bold, which felt on brand.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Oxide RFD 801: technical review values, and no LLM-written comments</h2>
+            <p class="body">Bryan Cantrill&#x27;s RFD argues the artifact still matters in an LLM age: code, schematic, layout and supply chain all deserve human review, sized to the work. Values in priority order are responsibility, teamwork, rigor, empathy, versatility and curiosity.</p>
+<div class="brief">
+<section class="brief-group"><h3>Core claims</h3><ul><li>Self-review first: the responsible engineer reviews thoroughly before asking others</li><li>Rigor ranks third deliberately; provably correct work still benefits from shared ownership</li><li>Review comments are personal writing and must never be LLM-generated</li></ul></section><section class="brief-group"><h3>Practice</h3><ul><li>Big theory statements and reviewer orientation beat raw diff size</li><li>Ask reviewers for desired granularity; mis-sized review floods or drips</li><li>LLM-era diffs are larger, so orientation matters more, not less</li></ul></section><section class="brief-group"><h3>Anti-patterns</h3><ul><li>LLM-authored review comments, code comments and responses to comments</li><li>Writing prose is self-review; outsourcing it deprives author and reviewer alike</li><li>Empathy both ways: do not make reviewers sort machine-generated feedback</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://rfd.shared.oxide.computer/rfd/0801" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50895419" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">449 pts · 146 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Engineers compared notes from the opposite trenches: automated review with human sign-off only for critical modules, Claude scoring PR risk to decide if a human is needed, and one workplace where reading code is treated as the worst sin. An Oxide insider said the RFD came from real internal tension and invited other organisations to compare. The no-LLM-comments section drew the strongest agreement.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">keytremor: MacBook motion sensor reads keystrokes, no permission needed</h2>
+            <p class="body">Apple Silicon MacBooks stream accelerometer and gyroscope at 800 Hz to any app, no prompt, no indicator. keytremor trains a small network on 130 ms vibration windows per keystroke and recovers 87.9 percent of characters on unseen sessions, with key timing taken from the permission-free HIDIdleTime counter.</p>
+<div class="brief">
+<section class="brief-group"><h3>Measured results</h3><ul><li>First guess right 67.9 percent with both sensors, versus 3.2 percent blind</li><li>Accelerometer only: 38.4 percent first guess, 55.4 percent characters after language model</li><li>17,458 labelled keystrokes, leave-one-session-out across desk, lap and towel</li></ul></section><section class="brief-group"><h3>How timing leaks</h3><ul><li>HIDIdleTime resets on each key press and is readable by any process</li><li>Helper found 99.7 percent of presses at 99.7 percent precision in a 317-key test</li><li>No Input Monitoring or Accessibility API, so nothing shows in Privacy settings</li></ul></section><section class="brief-group"><h3>Caveats</h3><ul><li>One typist, one MacBook Air M5; cross-day performance not yet measured</li><li>Gyroscope gain audited: shuffling it destroys the advantage, so the signal is real</li><li>End-to-end with HIDIdleTime timing not yet measured; repo includes defenses</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/ds-kimi/keytremor" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50896804" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">403 pts · 132 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters asked why sensor access needs no permission given keylogging, location and fingerprinting uses, and traded prior art from phone accelerometers beside keyboards to acoustic keyloggers. One hoped Apple does not lock the IMU down entirely, since legitimate uses exist, and suggested characterising the surface under the laptop from the same vibrations. The BRUTUS paper that described the attack first was linked.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">GTA Online loading cut 70 percent: strlen in a JSON parser, quadratic dedupe</h2>
+            <p class="body">The 2021 classic returns: GTA Online took six minutes to load because a naive parser ran sscanf over a 10 MB, 63k-item JSON catalog, each call rescanning with strlen, then deduped items with a linear scan, about 2 billion comparisons. Two injected hooks cut loading to 1 minute 50 seconds.</p>
+<div class="brief">
+<section class="brief-group"><h3>Diagnosis</h3><ul><li>Story mode loaded in 70 seconds; online maxed one CPU core for four minutes, no disk or network</li><li>Stack sampling with Luke Stackwalker found two hot spots without symbols</li><li>Memory dump de-obfuscated the code enough to identify sscanf and strlen</li></ul></section><section class="brief-group"><h3>The fixes</h3><ul><li>Cache the long string length so strlen returns instantly inside its range</li><li>Skip duplicate checks entirely; catalog entries are already unique</li><li>Either patch alone helped: 4m30s and 2m50s; both together 1m50s, a 69.4 percent cut</li></ul></section><section class="brief-group"><h3>The ask</h3><ul><li>Rockstar could fix it in a day: hash map or skip dedupe, swap the JSON library</li><li>Hardware-dependent, so developers on fast machines never felt it</li><li>Frog-boiling performance: each catalog addition made it imperceptibly worse</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50893962" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">379 pts · 163 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Nostalgia plus recognition: commenters called it one of the top posts ever, noted the original hit 3,883 points in February 2021, and said GTA became synonymous with quadratic behaviour. Similar stories followed, from Guilty Gear Strive sequential HTTP requests to PHP serialize workarounds. The recurring disbelief was that nobody at Rockstar profiled a six-minute load.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. DeepSeek V4.1 Flash 1214 tops HN again: agent scores up, price unchanged\n\nSecond day at the top for DeepSeek's 1214 build, now at 2,267 points: V4.1 Flash updated across web, app and API at the same price and deepseek-flash model name. The pitch is long-horizon agent work, with parallel tool calls cutting end-to-end task time at similar output length.\n\nBenchmarks claimed:\n- Terminal Bench 4.1: 61.1; OSWorld V2.1: 83.3 on the official offline subset; SWE-sweep: 13.1\n- Terminal Bench Science 0.1: 46.5; THU-ResearchMath: 65.7 on a private 65-question set\n- Coding-agent scores measured through the Claude Code harness\n\nWhat changed:\n- Jointly trained on Nvidia and Ascend 950DT GPUs, per the changelog\n- Computer-use emphasis in DeepSeek Harness, Codex, Claude Code and OpenCode\n- Stronger from-scratch project building, including 3D modelling and video reconstruction\n\nPractical note:\n- No migration: existing deepseek-flash calls silently get the new model\n- Same price, so speed and completion per dollar are the comparison that matters\n- Vendor benchmarks only; independent replication is the real test\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-1",
+          "2": "2. OpenAI Skydive: voice-driven computer use at 10x speed, live screen feed\n\nSkydive turns words into desktop actions in the ChatGPT macOS app, by voice or text, claiming over 10x faster computer use than before. Instead of screenshot loops it streams live video of the desktop and audio tokens to the model, which OpenAI says are never stored.\n\nMeasured claims:\n- Response time 17x faster on Default, 26x on Fastest, versus GPT-6.1 Terra computer use\n- OSWorld 2.1: about 2 minutes per task versus 11 before, similar accuracy; median human 1.6 hours\n- Usage allowance: Pro 100 gets 5 hours a week if spent entirely on Skydive; Pro 500 Fastest 2.7\n\nHow it works:\n- Overlay graphics annotate your screen; it can teach, circle where to click, restyle its own text\n- Starts on the first step while you are still describing the full request\n- Stop via on-screen button, double Escape, or shortcut; your mouse input always wins\n\nAvailability and limits:\n- Pro users outside EEA, UK and Switzerland, plus Business Premium globally; Windows later\n- Pauses for review before sending messages or permanently deleting files\n- Still bounded by slow apps and sites; transcripts may be retained if safety checks flag\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-2",
+          "3": "3. Arm grants permission: community Arm ISA reference site stays up\n\nJon's Arm instruction-set reference is here to stay. After a takedown notice that would have discontinued the site on 4 December, community pressure got him to the right people at Arm, legal worked out terms, and permission was granted to keep running it.\n\nWhat the site is:\n- Community documentation for Armv8-A and Armv9-A, with fast search over instructions and registers\n- Browse listings: Base, SIMD, SVE and SME instructions; AArch64 and AArch32 registers\n- Search needs WebAssembly; Lockdown Mode users get a fallback note\n\nWhat changed:\n- Landing page now carries Arm copyright lines and an explicit not-affiliated disclaimer\n- Version stamped 2026.09; original Arm documentation linked alongside\n- Author credits the person inside Arm who fought to make it right\n\nWhy it matters:\n- A takedown became a licence once humans talked; no law required the heavy hand\n- Reference docs people actually use survive instead of rotting behind a portal\n- Feature requests welcome, the author jokes, unless you are a lawyer\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-3",
+          "4": "4. GPT-6.3 Astra makes video and 3D by writing code, not generating frames\n\nSimon Willison asked Astra for the most AI-slop video possible and got a 30-second animated short: six generated triptych images animated by a custom C++ engine the model wrote for the job. OpenAI retired Sora; Astra routes around that with code plus stills.\n\nThe build:\n- 1,635 lines of C++, 660 of Python, 158 of JavaScript, pushed to a public repo\n- Fluid simulation for tears, procedural coins and banknotes, pelican legs deformed to cycle\n- Narration via CMU Flite, score via FluidSynth, captions rendered by a Node script\n\nThe tell:\n- The pelican-on-a-bicycle came from ChatGPT memory injected invisibly into the session\n- Willison dislikes the memory feature; Astra called it a deliberate Easter egg\n- Image prompts extracted and published: maximalist CGI slop, on purpose\n\nWider evidence:\n- Twitter full of Astra 3D: 38,219-tree garden, Sutro Baths in Blender, Sagrada Familia timelapse\n- Code is now cheap and disposable, so code becomes the answer to everything\n- Disposable engines per artefact, not reusable pipelines\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-4",
+          "5": "5. HCP Terraform restored after weekend outage, auto-apply switched off\n\nThe thread title says still down; the status page now says HCP Terraform is fully restored after a security-driven suspension, with auto-apply turned off on all runs and workspaces so customers resume at their own discretion. Audit log retention is extended back to 26 November until 28 December.\n\nWhat they did:\n- Rotated cloud, service-to-service, source-control credentials and internal crypto keys\n- Rebuilt hosting and deployment infrastructure; tightened network segmentation and trust policies\n- Removed all bots from the HashiCorp GitHub organisation\n\nWhat they verified:\n- No evidence signing keys were compromised or exfiltrated\n- No unauthorised release-signing from 4 to 12 December; published releases verified authentic\n- Official release channels checked, no tampering found; third-party providers out of scope\n\nCustomer actions:\n- Log in and re-enable auto-approve yourself; nothing resumes automatically\n- Standard and Premium tiers can pull audit trails back to 26 November via API\n- Support route is IBM MySupport, a reminder of who owns HashiCorp now\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-5",
+          "6": "6. Gemini agent: one continuous, proactive conversation, free in four countries\n\nGoogle's Gemini agent merges quick questions, ongoing plans and background tasks into one continuous chat that can act across Gmail, Calendar and Drive, flag conflicts and unpaid bills unprompted, and call local businesses in some regions. It is free, for personal accounts, in the US, Canada, Australia and South Korea.\n\nWhat it does:\n- Morning brief from schedule, Gmail and Calendar; quiet unless something matters\n- Hands off several tasks at once: email to calendar, draft replies, compare prices\n- Asks for confirmation before sending, booking, editing or paying; progress is followable live\n\nAccess:\n- Select Agent at the top of the left menu; existing chats and Notebooks stay\n- Android, iOS, web, macOS and Windows; 18-plus personal accounts only\n- Business calling in US, Canada and Australia; Google Pay checkout in the US\n\nOpen questions:\n- Consumer first, not Workspace, and no third-party integrations or MCP mentioned\n- Outside launch countries the link just shows a generic Gemini page\n- Free now; limits apply and the pricing model is unstated\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-6",
+          "7": "7. No home: a glowing microphone icon in a design tool, and permission fatigue\n\nEthan Marcotte was doing client design work when a modal appeared with a lit blue microphone icon. It was not recording; clicking it triggered the macOS permission prompt, which he furiously declined. The essay is about the exhaustion of triangulating against your own computer.\n\nThe incident:\n- A tiny rectangle interrupting real work to suggest blogging about the work instead\n- Panic questions: where is audio stored, who accesses it, is it training data\n- He closed the laptop and went for a walk before investigating\n\nThe argument:\n- Every feature is a story about the organisation that shipped it and its priorities\n- Did anyone on the team object to building user surveillance, and were they heard\n- Endless permission prompts: no network devices, no camera, no precise location\n\nThe line:\n- Decades of strangers installing furniture in his home without asking\n- Now you check the chair for a microphone before sitting down\n- He wants an industry that would not even consider it an option\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-7",
+          "8": "8. Oxide RFD 801: technical review values, and no LLM-written comments\n\nBryan Cantrill's RFD argues the artifact still matters in an LLM age: code, schematic, layout and supply chain all deserve human review, sized to the work. Values in priority order are responsibility, teamwork, rigor, empathy, versatility and curiosity.\n\nCore claims:\n- Self-review first: the responsible engineer reviews thoroughly before asking others\n- Rigor ranks third deliberately; provably correct work still benefits from shared ownership\n- Review comments are personal writing and must never be LLM-generated\n\nPractice:\n- Big theory statements and reviewer orientation beat raw diff size\n- Ask reviewers for desired granularity; mis-sized review floods or drips\n- LLM-era diffs are larger, so orientation matters more, not less\n\nAnti-patterns:\n- LLM-authored review comments, code comments and responses to comments\n- Writing prose is self-review; outsourcing it deprives author and reviewer alike\n- Empathy both ways: do not make reviewers sort machine-generated feedback\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-8",
+          "9": "9. keytremor: MacBook motion sensor reads keystrokes, no permission needed\n\nApple Silicon MacBooks stream accelerometer and gyroscope at 800 Hz to any app, no prompt, no indicator. keytremor trains a small network on 130 ms vibration windows per keystroke and recovers 87.9 percent of characters on unseen sessions, with key timing taken from the permission-free HIDIdleTime counter.\n\nMeasured results:\n- First guess right 67.9 percent with both sensors, versus 3.2 percent blind\n- Accelerometer only: 38.4 percent first guess, 55.4 percent characters after language model\n- 17,458 labelled keystrokes, leave-one-session-out across desk, lap and towel\n\nHow timing leaks:\n- HIDIdleTime resets on each key press and is readable by any process\n- Helper found 99.7 percent of presses at 99.7 percent precision in a 317-key test\n- No Input Monitoring or Accessibility API, so nothing shows in Privacy settings\n\nCaveats:\n- One typist, one MacBook Air M5; cross-day performance not yet measured\n- Gyroscope gain audited: shuffling it destroys the advantage, so the signal is real\n- End-to-end with HIDIdleTime timing not yet measured; repo includes defenses\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-9",
+          "10": "10. GTA Online loading cut 70 percent: strlen in a JSON parser, quadratic dedupe\n\nThe 2021 classic returns: GTA Online took six minutes to load because a naive parser ran sscanf over a 10 MB, 63k-item JSON catalog, each call rescanning with strlen, then deduped items with a linear scan, about 2 billion comparisons. Two injected hooks cut loading to 1 minute 50 seconds.\n\nDiagnosis:\n- Story mode loaded in 70 seconds; online maxed one CPU core for four minutes, no disk or network\n- Stack sampling with Luke Stackwalker found two hot spots without symbols\n- Memory dump de-obfuscated the code enough to identify sscanf and strlen\n\nThe fixes:\n- Cache the long string length so strlen returns instantly inside its range\n- Skip duplicate checks entirely; catalog entries are already unique\n- Either patch alone helped: 4m30s and 2m50s; both together 1m50s, a 69.4 percent cut\n\nThe ask:\n- Rockstar could fix it in a day: hash map or skip dedupe, swap the JSON library\n- Hardware-dependent, so developers on fast machines never felt it\n- Frog-boiling performance: each catalog addition made it imperceptibly worse\n\nhttps://tk3369.github.io/hn-daily/2026-12-15/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
