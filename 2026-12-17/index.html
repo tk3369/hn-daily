@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HN Daily — Thursday, December 17, 2026</title>
+    <style>
+      :root {
+        --bg: #f3f1eb;
+        --surface: #fbf9f4;
+        --ink: #1c1a16;
+        --ink-soft: #4a463e;
+        --ink-faint: #6f6a5e;
+        --line: #d8d2c4;
+        --accent: #ff6600;
+        --accent-ink: #b34700;
+        --comment-bg: #efe9dc;
+        --focus: #b34700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16140f;
+          --surface: #1f1c16;
+          --ink: #f0ead9;
+          --ink-soft: #c9c2b0;
+          --ink-faint: #9a937f;
+          --line: #3a362b;
+          --accent: #ff7a1a;
+          --accent-ink: #ff9440;
+          --comment-bg: #262219;
+          --focus: #ff9440;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16140f;
+        --surface: #1f1c16;
+        --ink: #f0ead9;
+        --ink-soft: #c9c2b0;
+        --ink-faint: #9a937f;
+        --line: #3a362b;
+        --accent: #ff7a1a;
+        --accent-ink: #ff9440;
+        --comment-bg: #262219;
+        --focus: #ff9440;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header.masthead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 8px;
+      }
+      .masthead h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .masthead .subtitle {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .masthead .kicker {
+        margin: 0 0 10px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        width: 86px;
+        height: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+      .theme-toggle .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+
+      .story {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 4px 20px;
+        padding: 28px 0 26px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 16px;
+      }
+      .story .num {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      .story h2 {
+        margin: 0 0 10px;
+        font-size: clamp(21px, 3vw, 26px);
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .story .body { margin: 0 0 14px; color: var(--ink); max-width: 68ch; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .meta a { min-height: 36px; display: inline-flex; align-items: center; }
+      .meta .stats { color: var(--ink-faint); white-space: nowrap; }
+      .brief-group { margin-bottom: 12px; }
+      .brief-group h3 { margin: 0 0 6px; color: var(--accent-ink); font: 700 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+      .brief-group ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+      .brief-group li { margin-bottom: 5px; }
+      .copy-btn {
+        margin-left: auto;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .copy-btn.copied { border-color: var(--accent); color: var(--accent-ink); }
+
+      .commenters {
+        background: var(--comment-bg);
+        border-radius: 6px;
+        padding: 14px 18px;
+        max-width: 72ch;
+      }
+      .commenters .label {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-bottom: 6px;
+      }
+      .commenters p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 3px solid var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+      }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 600px) {
+        .wrap { padding: 22px 16px 48px; }
+        .story { grid-template-columns: 46px 1fr; gap: 2px 12px; padding: 22px 0 20px; }
+        .story .num { font-size: 28px; }
+        header.masthead { flex-wrap: wrap; }
+        .copy-btn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Hacker News · Daily Digest</p>
+          <h1>HN Daily — Thursday, December 17, 2026</h1>
+          <p class="subtitle">HN Top 10 — 2026-12-17 07:00 PT (hottest by points)</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <article class="story" id="story-1">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h2 class="tagline">The end of Anna&#x27;s Archive: the shadow library closes, the torrents remain</h2>
+            <p class="body">Anna&#x27;s Archive, the shadow library that aggregated Sci-Hub, LibGen and Z-Library collections, has announced its end. The site itself was unreachable from here, but the thread is unambiguous: the collection survives only as roughly 1.2 PB of torrents that volunteers still seed, plus a source-code download.</p>
+<div class="brief">
+<section class="brief-group"><h3>What is left</h3><ul><li>Torrents still alive for now, but seeding a 1.2 PB collection costs real money: one estimate puts storage alone near $52k</li><li>One commenter spent about 11,000 euro on a used Dell server with 18 22TB drives and seeds Sci-Hub, Z-Library and LibGen magazines</li><li>WeLib mirrored most of the collection, but Anna’s Archive itself advised extreme caution about it in 2025</li></ul></section><section class="brief-group"><h3>Trust problem</h3><ul><li>The farewell message was not signed with the project’s private key, which commenters flagged immediately</li><li>The key is reportedly stored offline for emergencies, so a signature may simply not be available yet</li><li>Anyone downloading the source ZIP was warned to delete .git/hooks before entering the directory</li></ul></section><section class="brief-group"><h3>Why it matters</h3><ul><li>Shadow libraries level access where books cannot be bought or shipped at any price, the top comment argues</li><li>Several readers said they skim there, then buy; losing the skim layer also loses sales</li><li>Z-Library and LibGen still cover much of the same ground, per other commenters</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://annas-archive.gl/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50924202" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">3584 pts · 904 comments</span>
+              <button class="copy-btn" type="button" data-copy="1">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Grief, mostly, and logistics. The top comment framed it as another step toward global inequality: growing up where money could not buy the books at all, then buying 50-plus a year as an adult after skimming them first. Others did the preservation maths out loud: 1.2 PB, about $25 per TB, five figures before electricity, and torrent categories too coarse to seed selectively. A careful minority worried the unsigned farewell could be a compromise, and warned about git hooks in the source download.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-2">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h2 class="tagline">Tell HN: Canada passed Bill C-22, and companies are already leaving</h2>
+            <p class="body">Canada’s Bill C-22, the Lawful Access Act, became law on 16 December. Per the Canadian Civil Liberties Association, it lets the government secretly order digital services to build surveillance capability and retain metadata on users for up to six months, without judicial authorisation. Windscribe announced its exit the same day.</p>
+<div class="brief">
+<section class="brief-group"><h3>The claim</h3><ul><li>Orders can target messaging apps, smart-home devices, laptops and phones, imposed in secret</li><li>Companies could be forced to track location, contacts and app use, kept up to six months</li><li>Opposed by all opposition parties, the poster notes; no recorded votes were visible yet</li></ul></section><section class="brief-group"><h3>The pushback in-thread</h3><ul><li>One reader said the bill text is about issuing warrants, not blanket spying, and urged reading it directly</li><li>Section 8 of the Charter (unreasonable search or seizure) makes court challenges likely</li><li>Salt Typhoon entered AT&amp;T and Verizon through mandated CALEA wiretap systems: access is attack surface</li></ul></section><section class="brief-group"><h3>Context</h3><ul><li>Windscribe’s CEO said the bill moved from March tabling to law in near media silence</li><li>C-8 and C-9 already passed in June 2026; age-verification bills C-34 and S-209 are next, commenters warn</li><li>Signal pulling out of Canada was the fear several commenters named</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://news.ycombinator.com/item?id=50927980" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50927980" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">2127 pts · 852 comments</span>
+              <button class="copy-btn" type="button" data-copy="2">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Anger with a fact-check fight inside it. Windscribe’s Yegor showed up to say the real lesson is timing: tabled in March, passed in silence, outrage only when it was too late. Others emailed their MPs and listed the surrounding bills. The dissenting reader who had read the bill insisted it is about warrants and that the CCLA framing misleads, which the thread mostly answered with the Charter and Salt Typhoon: mandated access gets breached, secret orders remove the judge.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-3">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h2 class="tagline">Own Your Phone: an EU citizens’ initiative for unlocked bootloaders</h2>
+            <p class="body">Own Your Phone is preparing a European Citizens’ Initiative demanding binding EU law: unconditional bootloader unlocking, a ban on closed hardware attestation like Play Integrity, and guaranteed independent software maintenance. The trigger is banking, identity and public-service apps excluding non-factory systems.</p>
+<div class="brief">
+<section class="brief-group"><h3>The three asks</h3><ul><li>Unlock and relock bootloaders with custom keys, no manufacturer permission, no warranty loss</li><li>Ban closed attestation that blocks alternative operating systems and custom ROMs</li><li>Software repairability: maintain and update devices independently of the vendor</li></ul></section><section class="brief-group"><h3>The argument</h3><ul><li>Locked bootloaders force replacement of working hardware: planned obsolescence and e-waste</li><li>EU developers cannot ship alternative OSes if US and Asian hardware giants lock them out</li><li>If you cannot modify the foundational software, you are renting, not owning</li></ul></section><section class="brief-group"><h3>Status</h3><ul><li>Still drafting technical demands and the legal petition; EU registration is next</li><li>Then one million verified signatures across the EU before Parliament debates it</li><li>Registering interest on the site is not signing the official petition</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.ownyourphone.org/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50925154" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">1508 pts · 425 comments</span>
+              <button class="copy-btn" type="button" data-copy="3">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Support was broad, with one honest tension. A cybersecurity engineer asked how to keep strong tamper guarantees for work laptops and anti-cheat for games without corporate gatekeeping, and got no clean answer. A banking customer reported First Direct’s app blocking access over his installed keyboard, which landed as Exhibit A. Several signups hit a 500 error on the register endpoint, which the thread noted with some sympathy and some irony.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-4">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h2 class="tagline">Windscribe is leaving Canada after 11 years over Bill C-22</h2>
+            <p class="body">Windscribe, a no-logs VPN with 115 million users, says Bill C-22 lets Canada secretly order it to store up to six months of user metadata, so headquarters is moving abroad. Since 2018 it has answered 671 law-enforcement requests with: we store nothing. The destination is researched but not yet named.</p>
+<div class="brief">
+<section class="brief-group"><h3>Why leave</h3><ul><li>Chosen in 2016 for strong no-logs protections; C-22 inverts that, Windscribe says</li><li>Orders can compel metadata collection plus silence; the warrant canary is the only tell</li><li>The relevant parts are not in effect yet, and an order would still be needed; they are not waiting</li></ul></section><section class="brief-group"><h3>The move</h3><ul><li>Planning began when C-22 started moving; lawyers worked while the CEO testified to senators</li><li>New home has no law requiring VPN log retention; country not announced yet</li><li>Service, policy and pricing should be unchanged for users, including Canadians</li></ul></section><section class="brief-group"><h3>Wider frame</h3><ul><li>Apple, Meta, legal experts and the public opposed the bill, per Windscribe</li><li>C-8, C-9 passed in June; C-34 and S-209 age verification are the named next fights</li><li>Leaving Canada to protect Canadians is the company’s closing line</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://windscribe.com/blog/windscribe-is-leaving-canada/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50926931" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">651 pts · 143 comments</span>
+              <button class="copy-btn" type="button" data-copy="4">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Commenters liked the company and worried about the precedent. The sharpest point was secrecy: a search you are never told about, with no judge to convince. Others asked the practical questions: does moving the entity dodge C-22 while Canadian exit nodes remain, and which jurisdiction is actually safe now? One sceptic linked a long critique of commercial VPNs generally, and another noted this is happening across Western countries at once.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-5">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h2 class="tagline">Opensky: open-source Skydive alternative that can run fully offline</h2>
+            <p class="body">Opensky is a free, MIT-licensed desktop agent for macOS, Windows and Linux that opens apps, points, clicks, scrolls and types from voice or text. Bring ChatGPT, an API key, your own Ollama-style server, or a 1.9 GB local download after which nothing leaves the machine. Version 0.9.0, 4.3k stars.</p>
+<div class="brief">
+<section class="brief-group"><h3>What it does</h3><ul><li>Voice included on Mac and Windows; speech becomes text on-device by default</li><li>Asks before sending, buying, deleting, moving or recording; paying and deleting need a click</li><li>Local control lookup can point or click without sending a new screenshot to the model</li></ul></section><section class="brief-group"><h3>Options</h3><ul><li>ChatGPT sign-in, keys for OpenAI/Google/OpenRouter/DeepSeek and others, or any OpenAI-compatible server</li><li>Linux via AppImage or tar.gz; Hyprland, GNOME Wayland, niri and Sway have guides, some experimental</li><li>Signed Mac and Windows builds; Mac app notarised; checksums published</li></ul></section><section class="brief-group"><h3>Caveats</h3><ul><li>A live conversation shares mic and primary screen with the chosen provider, even when silent</li><li>Demo video is sped up: 73 seconds of work shown in 33, commenters noted</li><li>Sequential transcription steps cannot match a model consuming audio and video streams directly</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50920909" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">568 pts · 149 comments</span>
+              <button class="copy-btn" type="button" data-copy="5">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The speed of the build impressed people more than any single feature: hundreds of substantive commits in days, from multiple contributors, with the obvious question of what it looks like in six months. Accessibility users and privacy holdouts were the keenest, both conditional on real local inference. Sceptics pressed on latency and the sped-up demo, and on whether anything sequential can compete with Skydive acting mid-sentence.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-6">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h2 class="tagline">AI undermines problem-solving research: finding the problem is the hard part</h2>
+            <p class="body">Rachel Thomas argues 50 years of research in art, molecular biology and industrial design says the hard part is finding the right problem, while current AI takes a well-defined problem and outputs a solution. Optimising confidently in the wrong subspace is the failure mode. From her NeurIPS 2026 Education keynote.</p>
+<div class="brief">
+<section class="brief-group"><h3>The evidence</h3><ul><li>1960s art students who spent up to 50 of 60 minutes exploring arrangements produced better-rated work and careers</li><li>Biology participants who reframed activator-gene problems as what explains the anomaly found the inhibition answer</li><li>Industrial designers co-evolve problem and solution spaces; neither starts well-defined</li></ul></section><section class="brief-group"><h3>Automation vs collaboration</h3><ul><li>Delegation agents suit specifiable tasks; collaboration suits evolving goals</li><li>Narayanan: reliability that helps automation can hinder collaboration; train and evaluate them differently</li><li>fast.ai has argued against pure AutoML since 2018 on the same grounds</li></ul></section><section class="brief-group"><h3>The stakes</h3><ul><li>Doing the right task beats data, compute and algorithms: the bitterest lesson, per Diogo Almeida</li><li>Industry chose automation by executive decision, not technical necessity, Thomas argues</li><li>Part 2 covers the parallel claim about human happiness research</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.fast.ai/posts/2026-12-09-problem-finding/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50921804" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">563 pts · 234 comments</span>
+              <button class="copy-btn" type="button" data-copy="6">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>The thread largely agreed and then argued about the title: AI neglects this research more than undermines it. Practitioners recognised their own jobs shifting toward discovery, requirements and proof-of-concept work as building got cheap. The counterpoint was that frontier models, used collaboratively with real guidance, are excellent problem-finding tools precisely because they check hypotheses fast. Several called it an indictment of usage, not capability.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-7">
+          <div class="num" aria-hidden="true">7</div>
+          <div>
+            <h2 class="tagline">Dirty Wrap: Linux privilege escalation on every kernel since v4.20</h2>
+            <p class="body">CVE-2026-145930, Dirty Wrap, is a kTLS bug letting any unprivileged user overwrite the page cache of a read-only file and take root, confirmed on six major distros with default configs. Introduced in v4.20 (2018), fixed in v7.4-rc6 and stable releases shipped 14 December. Container escape confirmed on Ubuntu and SLES.</p>
+<div class="brief">
+<section class="brief-group"><h3>The bug</h3><ul><li>kTLS records mix copied buffers with spliced page-cache pages; a bookkeeping cursor is never checked</li><li>Align send() memory with the last entry and the copy wraps into the spliced file’s page cache</li><li>Overwrite /bin/su in cache and the next runner gets root; deterministic on v6.5+, winnable race before</li></ul></section><section class="brief-group"><h3>Exposure</h3><ul><li>Ubuntu 22.04/24.04 and SLES 16.1 on AWS load tls at boot or login, reachable inside containers</li><li>Backports widen the range: RHEL 8.10 on a 4.18 kernel is exploitable</li><li>Android does not typically enable kTLS, commenters noted</li></ul></section><section class="brief-group"><h3>Mitigation</h3><ul><li>Install the fixed kernel: 6.1.195, 6.6.165, 6.12.122, 6.18.68 or 7.3.9</li><li>Until then block the module with install tls /bin/false; plain blacklisting is not enough</li><li>That breaks bonded interfaces, since bonding pulls tls in; those hosts must patch</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://seclists.org/oss-sec/2026/q4/1214" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50928210" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">543 pts · 226 comments</span>
+              <button class="copy-btn" type="button" data-copy="7">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Serious and a little weary. One commenter confirmed the PoC works out of the box and puzzled over the container-escape path; another warned the mitigation breaks bonding. The recurring theme was architectural: the networking stack keeps producing these, page-cache write access should not be reachable from a TLS module, and an unprivileged account is itself a privilege that implies trust. Patch, do not blacklist.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-8">
+          <div class="num" aria-hidden="true">8</div>
+          <div>
+            <h2 class="tagline">Allstate says AI tools have attacked it almost continuously for weeks</h2>
+            <p class="body">Allstate’s CEO posted an unusually plain service update: AI tools have attacked the company almost continuously for several weeks, forcing rolling outages of systems including customer service. Late fees were reversed, expired policies reinstated, and further customer losses will be remediated. It closes by advocating AI regulation.</p>
+<div class="brief">
+<section class="brief-group"><h3>What Allstate says</h3><ul><li>Attacks designed to break into or disable technology systems, aggressively defended</li><li>Rolling outages were required to strengthen defences; backup plans handled claims and service</li><li>Customers will not be left financially harmed or unprotected, even where unrelated to the disruption</li></ul></section><section class="brief-group"><h3>The ask</h3><ul><li>Appropriate regulation of artificial intelligence, from a leading financial institution</li><li>Cyberattacks are now daily, from healthcare to investments to unemployment benefits</li><li>Signed by Chair, President and CEO Tom Wilson, no euphemisms about system upgrades</li></ul></section><section class="brief-group"><h3>HN context</h3><ul><li>Defenders say every large company sees this; Allstate is just more honest</li><li>Bots already bypass enterprise edge firewalls in many cases, one practitioner reported</li><li>Scale up two orders of magnitude in two months, per a Polish CERT account cited in-thread</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.allstate.com/serviceupdate" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50921788" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">534 pts · 389 comments</span>
+              <button class="copy-btn" type="button" data-copy="8">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Credit for honesty was the consensus, with a shrug underneath: everything with a public IP has been attacked continuously for decades, and fail2ban logs proved it fifteen years ago. What is new is dynamic vulnerability discovery and exploitation at machine pace, which several defenders said is already routine and will force runtime AI defence in 2027. One commenter wondered whether remediation duties like Allstate’s become regulation, airline-style.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-9">
+          <div class="num" aria-hidden="true">9</div>
+          <div>
+            <h2 class="tagline">Tapping Don&#x27;t Allow did not stop an iOS app from getting camera frames</h2>
+            <p class="body">CVE-2026-86990: a sandboxed iOS app with camera permission denied received live frames by presenting the sourceToken of a camera source created for Apple’s Measure app. The camera daemon stored permission on the source and never checked the sender owned it. Apple fixed it on 26 October 2026 across iOS, macOS and visionOS.</p>
+<div class="brief">
+<section class="brief-group"><h3>The mechanism</h3><ul><li>FigCaptureSourceServerCopySourceForToken looks up a global list by token only, no owner check</li><li>Permission answer is stored on the source at creation, using the owner’s audit token</li><li>Tokens come from one sequential counter; bracket Measure’s by reading the counter before and after</li></ul></section><section class="brief-group"><h3>The PoC</h3><ul><li>No entitlements, permission reads denied throughout, thousands of non-black frames received</li><li>Green indicator showed for Measure, then went off while frames kept coming to the PoC</li><li>Requires the user to return to the attacking app; it cannot foreground itself or read in background</li></ul></section><section class="brief-group"><h3>Fix</h3><ul><li>iOS/iPadOS 27.2, 26.7.2 and 18.7.11; macOS 27.2 and 26.7.2; visionOS 27.2</li><li>Measure has no camera permission setting to revoke; it accesses regardless</li><li>Indicator is software-driven on most models, commenters noted; tape still works</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50924548" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">533 pts · 142 comments</span>
+              <button class="copy-btn" type="button" data-copy="9">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Admiration for the write-up, alarm at the design. Commenters distilled the hack to three steps and noted the fix date deserved top billing. A former FaceTime engineer said the green dot was historically controlled by the capturing process itself. Others discovered Measure cannot be permission-revoked at all, and the tape-over-camera and dummy-plug crowd felt vindicated. Update and the hole is closed.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story" id="story-10">
+          <div class="num" aria-hidden="true">10</div>
+          <div>
+            <h2 class="tagline">Micron and Apple expand partnership: $8.5B for American-made modem memory</h2>
+            <p class="body">Micron and Apple announced strategic agreements centred on memory for Apple’s in-house 5G modems, built at Micron’s Manassas, Virginia fab, with about $8.5 billion in direct commitments. It is the first LPDDR5X production in the US, starting 2028 and running beyond 2030. Micron adds over $1 billion of Virginia capacity.</p>
+<div class="brief">
+<section class="brief-group"><h3>The deal</h3><ul><li>Memory integrated into Apple cellular modems, on Micron’s 1-alpha process</li><li>Most advanced low-power DRAM ever manufactured domestically, per the release</li><li>Total Micron Virginia investment over $3.5 billion, supporting 3,100-plus jobs</li></ul></section><section class="brief-group"><h3>The frame</h3><ul><li>Part of Apple’s $600 billion US commitment and American Manufacturing Program</li><li>Micron joins AMP partners across wafers to advanced packaging</li><li>Micron cites over $250 billion in planned US memory manufacturing and R&amp;D</li></ul></section><section class="brief-group"><h3>Caveats</h3><ul><li>Production starts 2028; consumer-product memory remains constrained meanwhile, Apple concedes</li><li>Scope is modem memory, not main device RAM</li><li>LPDDR5X in 2028 may lag a move to LPDDR6, commenters asked</li></ul></section>
+</div>
+            <div class="meta">
+              <a class="source" href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/" target="_blank" rel="noopener">Source</a>
+              <a class="discuss" href="https://news.ycombinator.com/item?id=50920167" target="_blank" rel="noopener">HN Discuss</a>
+              <span class="stats">501 pts · 244 comments</span>
+              <button class="copy-btn" type="button" data-copy="10">Copy</button>
+            </div>
+            <div class="commenters">
+              <span class="label">What HN commenters are saying</span>
+              <p>Supply-chain realists approved and press-release readers discounted. Several asked what Apple itself commits beyond buying pricier American chips, and whether end-to-end supply chain means much when most silicon is excluded. Others argued domestic memory is national-security infrastructure now, post-Covid, and Europe should copy it. The 2028 start date and LPDDR5X generation drew the sharpest technical questions, plus whether new fabs risk overcapacity if demand cools.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="../">&larr; HN Daily archive</a>
+        <a href="https://tk3369.github.io/hn-daily/">tk3369.github.io/hn-daily</a>
+        <span>Press T to toggle theme.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "hn-daily-theme";
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+
+        function storedTheme() {
+          try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function systemDark() {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function isDark() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return systemDark();
+        }
+        function render() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+        function setTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+          render();
+        }
+        function flip() {
+          setTheme(isDark() ? "light" : "dark");
+        }
+
+        var saved = storedTheme();
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+        render();
+
+        toggle.addEventListener("click", flip);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "t" || e.key === "T") {
+            var tag = (e.target && e.target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            flip();
+          }
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", render);
+        }
+
+        // Copy buttons: number + tagline + body + source + HN link + points/comments.
+        // The "What HN commenters are saying" paragraph is deliberately excluded.
+        var copyData = {
+          "1": "1. The end of Anna's Archive: the shadow library closes, the torrents remain\n\nAnna's Archive, the shadow library that aggregated Sci-Hub, LibGen and Z-Library collections, has announced its end. The site itself was unreachable from here, but the thread is unambiguous: the collection survives only as roughly 1.2 PB of torrents that volunteers still seed, plus a source-code download.\n\nWhat is left:\n- Torrents still alive for now, but seeding a 1.2 PB collection costs real money: one estimate puts storage alone near $52k\n- One commenter spent about 11,000 euro on a used Dell server with 18 22TB drives and seeds Sci-Hub, Z-Library and LibGen magazines\n- WeLib mirrored most of the collection, but Anna\u2019s Archive itself advised extreme caution about it in 2025\n\nTrust problem:\n- The farewell message was not signed with the project\u2019s private key, which commenters flagged immediately\n- The key is reportedly stored offline for emergencies, so a signature may simply not be available yet\n- Anyone downloading the source ZIP was warned to delete .git/hooks before entering the directory\n\nWhy it matters:\n- Shadow libraries level access where books cannot be bought or shipped at any price, the top comment argues\n- Several readers said they skim there, then buy; losing the skim layer also loses sales\n- Z-Library and LibGen still cover much of the same ground, per other commenters\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-1",
+          "2": "2. Tell HN: Canada passed Bill C-22, and companies are already leaving\n\nCanada\u2019s Bill C-22, the Lawful Access Act, became law on 16 December. Per the Canadian Civil Liberties Association, it lets the government secretly order digital services to build surveillance capability and retain metadata on users for up to six months, without judicial authorisation. Windscribe announced its exit the same day.\n\nThe claim:\n- Orders can target messaging apps, smart-home devices, laptops and phones, imposed in secret\n- Companies could be forced to track location, contacts and app use, kept up to six months\n- Opposed by all opposition parties, the poster notes; no recorded votes were visible yet\n\nThe pushback in-thread:\n- One reader said the bill text is about issuing warrants, not blanket spying, and urged reading it directly\n- Section 8 of the Charter (unreasonable search or seizure) makes court challenges likely\n- Salt Typhoon entered AT&T and Verizon through mandated CALEA wiretap systems: access is attack surface\n\nContext:\n- Windscribe\u2019s CEO said the bill moved from March tabling to law in near media silence\n- C-8 and C-9 already passed in June 2026; age-verification bills C-34 and S-209 are next, commenters warn\n- Signal pulling out of Canada was the fear several commenters named\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-2",
+          "3": "3. Own Your Phone: an EU citizens\u2019 initiative for unlocked bootloaders\n\nOwn Your Phone is preparing a European Citizens\u2019 Initiative demanding binding EU law: unconditional bootloader unlocking, a ban on closed hardware attestation like Play Integrity, and guaranteed independent software maintenance. The trigger is banking, identity and public-service apps excluding non-factory systems.\n\nThe three asks:\n- Unlock and relock bootloaders with custom keys, no manufacturer permission, no warranty loss\n- Ban closed attestation that blocks alternative operating systems and custom ROMs\n- Software repairability: maintain and update devices independently of the vendor\n\nThe argument:\n- Locked bootloaders force replacement of working hardware: planned obsolescence and e-waste\n- EU developers cannot ship alternative OSes if US and Asian hardware giants lock them out\n- If you cannot modify the foundational software, you are renting, not owning\n\nStatus:\n- Still drafting technical demands and the legal petition; EU registration is next\n- Then one million verified signatures across the EU before Parliament debates it\n- Registering interest on the site is not signing the official petition\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-3",
+          "4": "4. Windscribe is leaving Canada after 11 years over Bill C-22\n\nWindscribe, a no-logs VPN with 115 million users, says Bill C-22 lets Canada secretly order it to store up to six months of user metadata, so headquarters is moving abroad. Since 2018 it has answered 671 law-enforcement requests with: we store nothing. The destination is researched but not yet named.\n\nWhy leave:\n- Chosen in 2016 for strong no-logs protections; C-22 inverts that, Windscribe says\n- Orders can compel metadata collection plus silence; the warrant canary is the only tell\n- The relevant parts are not in effect yet, and an order would still be needed; they are not waiting\n\nThe move:\n- Planning began when C-22 started moving; lawyers worked while the CEO testified to senators\n- New home has no law requiring VPN log retention; country not announced yet\n- Service, policy and pricing should be unchanged for users, including Canadians\n\nWider frame:\n- Apple, Meta, legal experts and the public opposed the bill, per Windscribe\n- C-8, C-9 passed in June; C-34 and S-209 age verification are the named next fights\n- Leaving Canada to protect Canadians is the company\u2019s closing line\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-4",
+          "5": "5. Opensky: open-source Skydive alternative that can run fully offline\n\nOpensky is a free, MIT-licensed desktop agent for macOS, Windows and Linux that opens apps, points, clicks, scrolls and types from voice or text. Bring ChatGPT, an API key, your own Ollama-style server, or a 1.9 GB local download after which nothing leaves the machine. Version 0.9.0, 4.3k stars.\n\nWhat it does:\n- Voice included on Mac and Windows; speech becomes text on-device by default\n- Asks before sending, buying, deleting, moving or recording; paying and deleting need a click\n- Local control lookup can point or click without sending a new screenshot to the model\n\nOptions:\n- ChatGPT sign-in, keys for OpenAI/Google/OpenRouter/DeepSeek and others, or any OpenAI-compatible server\n- Linux via AppImage or tar.gz; Hyprland, GNOME Wayland, niri and Sway have guides, some experimental\n- Signed Mac and Windows builds; Mac app notarised; checksums published\n\nCaveats:\n- A live conversation shares mic and primary screen with the chosen provider, even when silent\n- Demo video is sped up: 73 seconds of work shown in 33, commenters noted\n- Sequential transcription steps cannot match a model consuming audio and video streams directly\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-5",
+          "6": "6. AI undermines problem-solving research: finding the problem is the hard part\n\nRachel Thomas argues 50 years of research in art, molecular biology and industrial design says the hard part is finding the right problem, while current AI takes a well-defined problem and outputs a solution. Optimising confidently in the wrong subspace is the failure mode. From her NeurIPS 2026 Education keynote.\n\nThe evidence:\n- 1960s art students who spent up to 50 of 60 minutes exploring arrangements produced better-rated work and careers\n- Biology participants who reframed activator-gene problems as what explains the anomaly found the inhibition answer\n- Industrial designers co-evolve problem and solution spaces; neither starts well-defined\n\nAutomation vs collaboration:\n- Delegation agents suit specifiable tasks; collaboration suits evolving goals\n- Narayanan: reliability that helps automation can hinder collaboration; train and evaluate them differently\n- fast.ai has argued against pure AutoML since 2018 on the same grounds\n\nThe stakes:\n- Doing the right task beats data, compute and algorithms: the bitterest lesson, per Diogo Almeida\n- Industry chose automation by executive decision, not technical necessity, Thomas argues\n- Part 2 covers the parallel claim about human happiness research\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-6",
+          "7": "7. Dirty Wrap: Linux privilege escalation on every kernel since v4.20\n\nCVE-2026-145930, Dirty Wrap, is a kTLS bug letting any unprivileged user overwrite the page cache of a read-only file and take root, confirmed on six major distros with default configs. Introduced in v4.20 (2018), fixed in v7.4-rc6 and stable releases shipped 14 December. Container escape confirmed on Ubuntu and SLES.\n\nThe bug:\n- kTLS records mix copied buffers with spliced page-cache pages; a bookkeeping cursor is never checked\n- Align send() memory with the last entry and the copy wraps into the spliced file\u2019s page cache\n- Overwrite /bin/su in cache and the next runner gets root; deterministic on v6.5+, winnable race before\n\nExposure:\n- Ubuntu 22.04/24.04 and SLES 16.1 on AWS load tls at boot or login, reachable inside containers\n- Backports widen the range: RHEL 8.10 on a 4.18 kernel is exploitable\n- Android does not typically enable kTLS, commenters noted\n\nMitigation:\n- Install the fixed kernel: 6.1.195, 6.6.165, 6.12.122, 6.18.68 or 7.3.9\n- Until then block the module with install tls /bin/false; plain blacklisting is not enough\n- That breaks bonded interfaces, since bonding pulls tls in; those hosts must patch\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-7",
+          "8": "8. Allstate says AI tools have attacked it almost continuously for weeks\n\nAllstate\u2019s CEO posted an unusually plain service update: AI tools have attacked the company almost continuously for several weeks, forcing rolling outages of systems including customer service. Late fees were reversed, expired policies reinstated, and further customer losses will be remediated. It closes by advocating AI regulation.\n\nWhat Allstate says:\n- Attacks designed to break into or disable technology systems, aggressively defended\n- Rolling outages were required to strengthen defences; backup plans handled claims and service\n- Customers will not be left financially harmed or unprotected, even where unrelated to the disruption\n\nThe ask:\n- Appropriate regulation of artificial intelligence, from a leading financial institution\n- Cyberattacks are now daily, from healthcare to investments to unemployment benefits\n- Signed by Chair, President and CEO Tom Wilson, no euphemisms about system upgrades\n\nHN context:\n- Defenders say every large company sees this; Allstate is just more honest\n- Bots already bypass enterprise edge firewalls in many cases, one practitioner reported\n- Scale up two orders of magnitude in two months, per a Polish CERT account cited in-thread\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-8",
+          "9": "9. Tapping Don't Allow did not stop an iOS app from getting camera frames\n\nCVE-2026-86990: a sandboxed iOS app with camera permission denied received live frames by presenting the sourceToken of a camera source created for Apple\u2019s Measure app. The camera daemon stored permission on the source and never checked the sender owned it. Apple fixed it on 26 October 2026 across iOS, macOS and visionOS.\n\nThe mechanism:\n- FigCaptureSourceServerCopySourceForToken looks up a global list by token only, no owner check\n- Permission answer is stored on the source at creation, using the owner\u2019s audit token\n- Tokens come from one sequential counter; bracket Measure\u2019s by reading the counter before and after\n\nThe PoC:\n- No entitlements, permission reads denied throughout, thousands of non-black frames received\n- Green indicator showed for Measure, then went off while frames kept coming to the PoC\n- Requires the user to return to the attacking app; it cannot foreground itself or read in background\n\nFix:\n- iOS/iPadOS 27.2, 26.7.2 and 18.7.11; macOS 27.2 and 26.7.2; visionOS 27.2\n- Measure has no camera permission setting to revoke; it accesses regardless\n- Indicator is software-driven on most models, commenters noted; tape still works\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-9",
+          "10": "10. Micron and Apple expand partnership: $8.5B for American-made modem memory\n\nMicron and Apple announced strategic agreements centred on memory for Apple\u2019s in-house 5G modems, built at Micron\u2019s Manassas, Virginia fab, with about $8.5 billion in direct commitments. It is the first LPDDR5X production in the US, starting 2028 and running beyond 2030. Micron adds over $1 billion of Virginia capacity.\n\nThe deal:\n- Memory integrated into Apple cellular modems, on Micron\u2019s 1-alpha process\n- Most advanced low-power DRAM ever manufactured domestically, per the release\n- Total Micron Virginia investment over $3.5 billion, supporting 3,100-plus jobs\n\nThe frame:\n- Part of Apple\u2019s $600 billion US commitment and American Manufacturing Program\n- Micron joins AMP partners across wafers to advanced packaging\n- Micron cites over $250 billion in planned US memory manufacturing and R&D\n\nCaveats:\n- Production starts 2028; consumer-product memory remains constrained meanwhile, Apple concedes\n- Scope is modem memory, not main device RAM\n- LPDDR5X in 2028 may lag a move to LPDDR6, commenters asked\n\nhttps://tk3369.github.io/hn-daily/2026-12-17/#story-10"
+};
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        var buttons = document.querySelectorAll(".copy-btn");
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var text = copyData[btn.getAttribute("data-copy")] || "";
+            function done() {
+              var original = "Copy";
+              btn.textContent = "Copied ✓";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {
+                if (fallbackCopy(text)) done();
+              });
+            } else if (fallbackCopy(text)) {
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
